@@ -116,7 +116,6 @@ const config = {
       "react-dom": path.resolve(__dirname, "node_modules/react-dom"),
       "react-helmet-async": path.resolve(__dirname, "node_modules/react-helmet-async"),
       "react-intl": path.resolve(__dirname, "node_modules/react-intl"),
-      "recoil": path.resolve(__dirname, "node_modules/recoil"),
     },
     fallback: {
       "stream": require.resolve("stream-browserify"),

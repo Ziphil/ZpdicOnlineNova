@@ -1,9 +1,9 @@
 //
 
+import {Provider as JotaiProvider} from "jotai";
 import {ReactElement, ReactNode} from "react";
 import {ErrorBoundary} from "react-error-boundary";
 import {QueryClientProvider} from "react-query";
-import {RecoilRoot} from "recoil";
 import {create} from "/client/component/create";
 import {queryClient} from "/client/hook/request";
 
@@ -19,9 +19,9 @@ export const ProviderRoot = create(
     return (
       <ErrorBoundary fallbackRender={() => <div>Please Reload</div>}>
         <QueryClientProvider client={queryClient}>
-          <RecoilRoot>
+          <JotaiProvider>
             {children}
-          </RecoilRoot>
+          </JotaiProvider>
         </QueryClientProvider>
       </ErrorBoundary>
     );
