@@ -49,7 +49,7 @@
 }
 
 .unit {
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: space("blank");
   color: var(--glob-mute-text-color);
   .value:not([data-size="large"]) & {
     font-size: 3.5zu;

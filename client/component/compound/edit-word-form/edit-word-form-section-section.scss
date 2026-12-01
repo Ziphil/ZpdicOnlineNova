@@ -39,7 +39,7 @@
 .button {
   font-size: 3.5zu;
   color: var(--button-text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   transition: 0.1s color;
   &:hover {
     color: var(--hover-button-text-color);

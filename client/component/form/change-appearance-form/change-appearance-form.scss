@@ -19,14 +19,14 @@
 }
 
 .label {
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: space("blank");
   @include device("mobile") {
     display: none;
   }
 }
 
 .angle {
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: space("blank");
 }
 
 .item {

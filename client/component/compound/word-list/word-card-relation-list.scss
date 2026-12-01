@@ -11,7 +11,7 @@
 }
 
 .item {
-  column-gap: var(--glob-blank-gap);
+  column-gap: space("blank");
   display: flex;
   align-items: baseline;
 }

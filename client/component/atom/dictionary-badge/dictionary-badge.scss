@@ -15,14 +15,14 @@
   padding-inline: 1.5zu;
   font-size: 3.5zu;
   line-height: 1;
-  border-radius: 1000px;
+  border-radius: border-radius("max");
   background-color: var(--background-color);
   display: flex;
   align-items: center;
 }
 
 .avatar {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
   color: var(--icon-color);
 }
 

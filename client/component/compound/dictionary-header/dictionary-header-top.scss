@@ -40,7 +40,7 @@
 }
 
 .avatar {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
 }
 
 .user-count {
@@ -51,7 +51,7 @@
 }
 
 .plus {
-  margin-inline-end: calc(var(--glob-blank-gap) * 0.5);
+  margin-inline-end: calc(space("blank") * 0.5);
 }
 
 .operation {

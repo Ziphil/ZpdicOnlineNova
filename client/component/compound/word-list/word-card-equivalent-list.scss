@@ -22,7 +22,7 @@
   inset-block-end: 1.5zx;
   color: var(--glob-mute-text-color);
   border: solid 1zx var(--glob-mute-text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   line-height: 1;
   display: inline-flex;
   align-items: center;

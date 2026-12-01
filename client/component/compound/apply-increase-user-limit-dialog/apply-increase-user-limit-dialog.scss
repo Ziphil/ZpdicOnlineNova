@@ -70,6 +70,6 @@
 
 .arrow {
   font-size: 3.5zu;
-  margin-inline: var(--glob-blank-gap);
+  margin-inline: space("blank");
   color: var(--glob-mute-text-color);
 }

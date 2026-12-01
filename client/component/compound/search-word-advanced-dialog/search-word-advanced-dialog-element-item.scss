@@ -6,7 +6,7 @@
 .root {
   padding-block: 3zu;
   padding-inline: 3zu;
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   border: solid 1zx var(--glob-border-color);
   display: flex;
 }

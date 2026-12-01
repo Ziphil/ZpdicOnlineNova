@@ -7,7 +7,7 @@
 }
 
 .pronunciation {
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: space("blank");
   font-size: 3zu;
   color: var(--glob-mute-text-color);
   word-break: break-all;

@@ -26,7 +26,7 @@
 }
 
 .icon {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
 }
 
 .table {
@@ -41,7 +41,7 @@
 
 .table-label {
   &::after {
-    margin-inline: var(--glob-blank-gap);
+    margin-inline: space("blank");
     content: "—";
   }
 }

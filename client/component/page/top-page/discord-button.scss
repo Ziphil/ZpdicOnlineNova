@@ -42,7 +42,7 @@
 
 .channel {
   font-size: 3.5zu;
-  column-gap: var(--glob-blank-gap);
+  column-gap: space("blank");
   display: flex;
   align-items: center;
 }

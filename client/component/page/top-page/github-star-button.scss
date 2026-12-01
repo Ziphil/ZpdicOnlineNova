@@ -40,7 +40,7 @@
   column-gap: 1zu;
   font-size: 6zu;
   border: solid 1zx var(--border-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   display: flex;
   position: relative;
 }
@@ -51,7 +51,7 @@
   width: 2zu;
   height: 2zu;
   background-color: var(--background-color);
-  border-start-start-radius: var(--glob-border-radius);
+  border-start-start-radius: border-radius("normal");
   border-block-start: solid 1zx var(--border-color);
   border-inline-start: solid 1zx var(--border-color);
   position: absolute;

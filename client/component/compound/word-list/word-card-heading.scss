@@ -20,7 +20,7 @@
 
 .spelling-container {
   column-gap: 2zu;
-  row-gap: calc(4zu * (var(--glob-line-height-narrow) - 1)); 
+  row-gap: calc(4zu * (line-height("narrow") - 1)); 
   display: flex;
   flex-direction: row;
   align-items: baseline;
