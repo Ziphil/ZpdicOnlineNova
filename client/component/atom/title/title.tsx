@@ -1,7 +1,7 @@
 //
 
 import {ReactElement} from "react";
-import {Helmet} from "react-helmet";
+import {Helmet} from "react-helmet-async";
 import {create} from "/client/component/create";
 
 

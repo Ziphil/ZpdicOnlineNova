@@ -19,14 +19,12 @@ export const Root = create(
   }): ReactElement {
 
     return (
-      <>
-        {(!!ANALYTICS_ID) && <GoogleAnalytics measurementId={ANALYTICS_ID}/>}
-        <ProviderRoot>
-          <AppearanceRoot>
-            <Routing/>
-          </AppearanceRoot>
-        </ProviderRoot>
-      </>
+      <ProviderRoot>
+        <AppearanceRoot>
+          {(!!ANALYTICS_ID) && <GoogleAnalytics measurementId={ANALYTICS_ID}/>}
+          <Routing/>
+        </AppearanceRoot>
+      </ProviderRoot>
     );
 
   }

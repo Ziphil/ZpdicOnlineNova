@@ -114,7 +114,7 @@ const config = {
       "/worker": path.resolve(__dirname, "worker"),
       "react": path.resolve(__dirname, "node_modules/react"),
       "react-dom": path.resolve(__dirname, "node_modules/react-dom"),
-      "react-helmet": path.resolve(__dirname, "node_modules/react-helmet"),
+      "react-helmet-async": path.resolve(__dirname, "node_modules/react-helmet-async"),
       "react-intl": path.resolve(__dirname, "node_modules/react-intl"),
       "recoil": path.resolve(__dirname, "node_modules/recoil"),
     },
