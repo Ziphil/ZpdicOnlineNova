@@ -3,11 +3,11 @@
 @use "zographia/source/component/function.scss" as *;
 
 
-:root {
-  --glob-primary-heading-hover-text-color: #{leveled-color("primary", 6)};
-  --glob-secondary-heading-hover-text-color: #{leveled-color("secondary", 6)};
-  --glob-red-heading-text-color: #{leveled-color("red", 5)};
-  --glob-small-heading-text-color: #{leveled-color("gray", 7)};
+body {
+  @include theme("light") {
+    --zog-color-primary-text-heading-hover: #{leveled-color("primary", 6)};
+    --zog-color-red-text-heading: #{leveled-color("red", 5)};
+  }
 }
 
 body {

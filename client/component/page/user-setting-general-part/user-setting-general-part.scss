@@ -19,7 +19,7 @@
   font-size: 5zu;
   font-weight: bold;
   &[data-danger] {
-    color: var(--glob-red-heading-text-color);
+    color: leveled-color("red", "text-heading");
   }
   &:not([data-danger]) {
     color: leveled-color("primary", "text-heading");

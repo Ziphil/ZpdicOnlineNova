@@ -27,7 +27,7 @@
   color: leveled-color("primary", "text-heading");
   align-self: flex-start;
   &:hover {
-    color: var(--glob-primary-heading-hover-text-color);
+    color: leveled-color("primary", "text-heading-hover");
   }
 }
 
