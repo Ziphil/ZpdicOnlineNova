@@ -1,6 +1,6 @@
 //
 
-import {ColorDefinitions, StyleDefinitions, createColor, createColorDefinition} from "zographia";
+import {ColorDefinitions, PartialStyleDefinitions, createColor, createColorDefinition} from "zographia";
 import {LiteralType, LiteralUtilType} from "/server/util/literal-type";
 
 
@@ -16,13 +16,13 @@ export const COLOR_DEFINITIONS = {
     cyan: createColorDefinition("oklch(70% 30% 215)", "oklch(35% 20% 215)"),
     orange: createColorDefinition("oklch(70% 40% 55)", "oklch(35% 20% 55)"),
     gray: createColorDefinition("oklch(65% 2% 58)", "oklch(35% 2% 58)"),
-    white: createColor("oklch(100% 0% 58)"),
-    black: createColor("black"),
+    white: createColor("white"),
+    black: createColor("oklch(20% 2% 58)"),
     textLight: createColor("oklch(22% 5% 58)"),
     textDark: createColor("oklch(99% 2% 58)"),
     backgroundLight: createColor("oklch(99% 0% 58)"),
     stainLight: createColor("oklch(63% 18% 58)"),
-    backgroundDark: createColor("oklch(30% 10% 58)"),
+    backgroundDark: createColor("oklch(25% 2% 58)"),
     stainDark: createColor("black")
   },
   dimmed: {
@@ -37,12 +37,12 @@ export const COLOR_DEFINITIONS = {
     orange: createColorDefinition("oklch(60% 35% 55)", "oklch(30% 15% 55)"),
     gray: createColorDefinition("oklch(55% 2% 58)", "oklch(30% 2% 58)"),
     white: createColor("oklch(98% 0% 58)"),
-    black: createColor("black"),
+    black: createColor("oklch(20% 2% 58)"),
     textLight: createColor("oklch(22% 5% 58)"),
     textDark: createColor("oklch(99% 2% 58)"),
     backgroundLight: createColor("oklch(97% 0% 58)"),
     stainLight: createColor("oklch(63% 18% 58)"),
-    backgroundDark: createColor("oklch(30% 10% 58)"),
+    backgroundDark: createColor("oklch(25% 2% 58)"),
     stainDark: createColor("black")
   }
 } as unknown as Record<string, ColorDefinitions>;
@@ -51,18 +51,16 @@ export const STYLE_DEFINITIONS = {
   sans: {
     fontFamily: {
       main: "'Noto Sans', 'Noto Sans JP', sans-serif",
-      bold: "'Noto Sans', 'Noto Sans JP', sans-serif",
       monospace: "'Noto Sans Mono', 'Noto Sans JP', monospace"
     }
   },
   serif: {
     fontFamily: {
       main: "'Noto Serif', 'Noto Serif JP', serif",
-      bold: "'Noto Serif', 'Noto Serif JP', serif",
       monospace: "'Noto Sans Mono', 'Noto Sans JP', monospace"
     }
   }
-} satisfies Record<string, Partial<StyleDefinitions>>;
+} satisfies Record<string, PartialStyleDefinitions>;
 
 export type Appearance = {
   theme: Theme,

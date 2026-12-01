@@ -2,7 +2,7 @@
 
 import {useCallback} from "react";
 import {atom, useRecoilValue, useSetRecoilState} from "recoil";
-import {ColorDefinitions, StyleDefinitions, useChangeTheme, useTheme} from "zographia";
+import {ColorDefinitions, PartialStyleDefinitions, useChangeTheme, useTheme} from "zographia";
 import {Appearance, AppearanceFontUtil, AppearanceSchemeUtil, COLOR_DEFINITIONS, STYLE_DEFINITIONS, Theme} from "/client/constant/appearance";
 
 
@@ -19,7 +19,7 @@ export function useColorDefinitions(): ColorDefinitions {
   return COLOR_DEFINITIONS[appearance.scheme];
 }
 
-export function useStyleDefinitions(): Partial<StyleDefinitions> {
+export function useStyleDefinitions(): PartialStyleDefinitions {
   const appearance = useRecoilValue(appearanceAtom);
   return STYLE_DEFINITIONS[appearance.font];
 }
