@@ -7,7 +7,7 @@
   padding-block: 3zu;
   padding-inline: 3zu;
   border-radius: border-radius("normal");
-  border: solid 1zx var(--glob-border-color);
+  border: solid 1zx single-color("border");
   display: flex;
 }
 

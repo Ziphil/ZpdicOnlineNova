@@ -50,20 +50,20 @@
   margin-block-end: 4zu; 
   font-size: 6zu;
   font-weight: bold;
-  color: var(--glob-secondary-heading-text-color);
+  color: leveled-color("secondary", "text-heading");
 }
 
 .subheading {
   margin-block-end: 3zu; 
   font-size: 5zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
 }
 
 .description {
   margin-block-end: 4zu;
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .message {
@@ -80,5 +80,5 @@
 }
 
 .separator {
-  border-block-start: 1px solid var(--glob-border-color);
+  border-block-start: 1px solid single-color("border");
 }

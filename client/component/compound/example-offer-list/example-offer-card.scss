@@ -23,13 +23,13 @@
 
 .author {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .date {
   margin-block-end: 2zu;
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .translation {
@@ -44,7 +44,7 @@
 .supplement {
   margin-block-start: 2zu;
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .list {

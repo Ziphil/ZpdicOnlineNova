@@ -47,7 +47,7 @@
   column-gap: 2zu;
   font-size: 3zu;
   letter-spacing: 0.1em;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: flex;
   align-items: center;
   text-transform: uppercase;

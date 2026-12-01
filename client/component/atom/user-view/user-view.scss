@@ -12,7 +12,7 @@
     padding-inline-start: 0.5zu;
     padding-inline-end: 1.5zu;
     border-radius: border-radius("max");
-    border: 1zx solid var(--glob-border-color);  
+    border: 1zx solid single-color("border");  
   }
   &[data-subvariant="simple"] {
   }

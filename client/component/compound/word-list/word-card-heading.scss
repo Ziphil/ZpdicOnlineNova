@@ -30,19 +30,19 @@
 .spelling {
   font-size: 6zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   overflow-wrap: break-word;
 }
 
 .small-spelling {
   font-size: 4zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   overflow-wrap: break-word;
 }
 
 .pronunciation {
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   word-break: break-all;
 }

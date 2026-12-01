@@ -6,8 +6,8 @@
 .root {
   margin-inline: space("page-horizontal");
   padding-block: 3zu;
-  color: var(--glob-mute-text-color);
-  border-block-start: solid 1zx var(--glob-border-color);
+  color: single-color("text-muted");
+  border-block-start: solid 1zx single-color("border");
   display: flex;
   flex: 0 0 auto;
   @include device("desktop") {
@@ -46,7 +46,7 @@
   padding-inline: 1zu;
   font-size: 3zu;
   border-radius: border-radius("normal");
-  border: solid 1zx var(--glob-border-color);
+  border: solid 1zx single-color("border");
 }
 
 .copyright {

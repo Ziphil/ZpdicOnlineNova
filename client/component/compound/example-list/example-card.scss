@@ -19,7 +19,7 @@
 
 .number {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: flex;
   align-items: center;
 }
@@ -51,7 +51,7 @@
 }
 
 .icon {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   flex: 0 0 auto;
 }
 
@@ -60,11 +60,11 @@
 }
 
 .punctuation {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .absent {
-  color: var(--glob-mute-text-color); 
+  color: single-color("text-muted"); 
 }
 
 .footer {

@@ -59,12 +59,12 @@
 .screen-name {
   font-size: 8zu;
   font-weight: bold;
-  color: var(--glob-secondary-heading-text-color);
+  color: leveled-color("secondary", "text-heading");
 }
 
 .name {
   font-size: 4zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .tab-list {

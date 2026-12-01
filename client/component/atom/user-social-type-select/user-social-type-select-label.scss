@@ -11,7 +11,7 @@
 .icon {
   width: 1.1em;
   margin-inline-end: space("blank");
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: inline-block;
   text-align: center;
 }

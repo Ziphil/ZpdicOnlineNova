@@ -14,8 +14,8 @@
   padding-block-start: 1zu;
   padding-inline-end: 2zu;
   font-weight: bold;
-  color: var(--glob-mute-text-color);
-  border-inline-end: double 3zx var(--glob-border-color);
+  color: single-color("text-muted");
+  border-inline-end: double 3zx single-color("border");
   flex: 0 0 auto;
 }
 

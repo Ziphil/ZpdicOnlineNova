@@ -36,11 +36,11 @@
 
 .axis :global(.recharts-cartesian-axis-line),
 .axis :global(.recharts-cartesian-axis-tick-line) {
-  stroke: var(--glob-mute-text-color);
+  stroke: single-color("text-muted");
 }
 
 .axis :global(.recharts-cartesian-axis-tick-value) {
-  fill: var(--glob-mute-text-color);
+  fill: single-color("text-muted");
 }
 
 .root :global(.recharts-active-dot) circle {

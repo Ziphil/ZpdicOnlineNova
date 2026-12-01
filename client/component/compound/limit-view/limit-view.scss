@@ -61,11 +61,11 @@
 .slash {
   margin-inline: space("blank");
   font-size: 4zu;  
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .unit {
   margin-inline-start: space("blank");
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }

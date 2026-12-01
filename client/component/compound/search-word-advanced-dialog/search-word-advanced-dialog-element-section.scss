@@ -13,9 +13,9 @@
   min-height: 8zu;
   padding-block: 3zu;
   padding-inline: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   border-radius: border-radius("normal");
-  border: solid 1zx var(--glob-border-color);
+  border: solid 1zx single-color("border");
   display: flex;
   flex-direction: column;
   align-items: center;

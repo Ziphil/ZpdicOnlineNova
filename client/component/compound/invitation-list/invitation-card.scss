@@ -24,7 +24,7 @@
 .name {
   font-size: 5zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   align-self: flex-start;
   &:hover {
     color: var(--glob-primary-heading-hover-text-color);
@@ -33,7 +33,7 @@
 
 .date {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .explanation {

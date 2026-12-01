@@ -8,7 +8,7 @@
     --text-color: #{leveled-color("gray", 7)};
     --link-text-color: #{leveled-color("secondary", 5)};
     --link-hover-text-color: #{leveled-color("secondary", 6)};
-    --border-color: var(--glob-border-color);
+    --border-color: #{single-color("border")};
     --background-color: #{single-color("background-light")};
   }
 }

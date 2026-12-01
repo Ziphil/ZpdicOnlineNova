@@ -6,7 +6,7 @@
 .button {
   margin-block-start: 8zu;
   padding-block-start: 3zu;
-  border-block-start: solid 1zx var(--glob-border-color);
+  border-block-start: solid 1zx single-color("border");
   display: flex;  
   align-items: center;
 }

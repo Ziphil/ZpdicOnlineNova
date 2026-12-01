@@ -39,6 +39,6 @@
 .heading {
   font-size: 6zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   letter-spacing: 0.1em;
 }

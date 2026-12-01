@@ -30,14 +30,14 @@
   margin-inline-end: 2zu;
   padding-block-start: 0.25zu;
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   text-align: center;
 }
 
 .section-main {
   row-gap: 3zu;
   padding-inline-start: 2zu;
-  border-inline-start: double 3zx var(--glob-border-color);
+  border-inline-start: double 3zx single-color("border");
   display: flex;
   flex-direction: column;
   &:not([data-has-number]) {

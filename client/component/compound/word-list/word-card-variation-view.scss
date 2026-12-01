@@ -9,6 +9,6 @@
 .pronunciation {
   margin-inline-start: space("blank");
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   word-break: break-all;
 }

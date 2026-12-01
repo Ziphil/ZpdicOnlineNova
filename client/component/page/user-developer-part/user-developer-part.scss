@@ -22,7 +22,7 @@
     color: var(--glob-red-heading-text-color);
   }
   &:not([data-danger]) {
-    color: var(--glob-primary-heading-text-color);
+    color: leveled-color("primary", "text-heading");
   }
 }
 
@@ -30,7 +30,7 @@
   margin-block-start: -1zu;
   margin-block-end: 4zu;
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .callout {

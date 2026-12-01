@@ -28,7 +28,7 @@
 }
 
 .icon {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   flex: 0 0 auto;
 }
 
@@ -38,5 +38,5 @@
 
 .mute {
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }

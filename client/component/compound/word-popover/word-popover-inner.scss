@@ -12,7 +12,7 @@
 
 .root-loading {
   font-size: 6zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: flex;
   align-items: center;
   justify-content: center;
@@ -31,14 +31,14 @@
 .spelling {
   font-size: 5zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   overflow-wrap: break-word;
 }
 
 .small-spelling {
   font-size: 4zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   overflow-wrap: break-word;
 }
 
@@ -50,7 +50,7 @@
 }
 
 .punctuation {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .tag {
@@ -63,13 +63,13 @@
 
 .ignored {
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .footer {
   padding-block-start: 2zu;
   column-gap: 2zu;
   font-size: 3.5zu;
-  border-block-start: solid 1zx var(--glob-border-color);
+  border-block-start: solid 1zx single-color("border");
   display: flex;
 }

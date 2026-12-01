@@ -20,8 +20,8 @@
   width: 4zu;
   font-size: 3zu;
   inset-block-end: 1.5zx;
-  color: var(--glob-mute-text-color);
-  border: solid 1zx var(--glob-mute-text-color);
+  color: single-color("text-muted");
+  border: solid 1zx single-color("text-muted");
   border-radius: border-radius("normal");
   line-height: 1;
   display: inline-flex;
@@ -32,7 +32,7 @@
 }
 
 .punctuation {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .tag {
@@ -45,5 +45,5 @@
 
 .ignored {
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }

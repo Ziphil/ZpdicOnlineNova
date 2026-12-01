@@ -6,6 +6,6 @@
 .root {
   width: 100%;
   border-radius: border-radius("normal");
-  background-image: linear-gradient(-45deg, transparent 25%, var(--glob-border-color) 25%, var(--glob-border-color) 50%, transparent 50%, transparent 75%, var(--glob-border-color) 75%, var(--glob-border-color));
+  background-image: linear-gradient(-45deg, transparent 25%, single-color("border") 25%, single-color("border") 50%, transparent 50%, transparent 75%, single-color("border") 75%, single-color("border"));
   background-size: 4zu 4zu;
 }

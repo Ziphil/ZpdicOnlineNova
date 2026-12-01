@@ -78,7 +78,7 @@
 
 .label-helper {
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .button {
@@ -90,7 +90,7 @@
   margin-block-end: 6zu;
   font-size: 6zu;
   font-weight: bold;
-  color: var(--glob-secondary-heading-text-color);
+  color: leveled-color("secondary", "text-heading");
   display: flex;
   flex-direction: column;
   align-items: center;

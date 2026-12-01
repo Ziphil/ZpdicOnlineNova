@@ -50,7 +50,7 @@
 
 .unit {
   margin-inline-start: space("blank");
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   .value:not([data-size="large"]) & {
     font-size: 3.5zu;
   }

@@ -35,7 +35,7 @@
 .icon {
   font-size: 10zu;
   &[data-status="processing"] {
-    color: var(--glob-mute-text-color);
+    color: single-color("text-muted");
   }
   &[data-status="success"] {
     color: var(--success-icon-color);

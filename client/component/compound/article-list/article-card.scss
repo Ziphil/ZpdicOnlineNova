@@ -25,7 +25,7 @@
 
 .number {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: flex;
   align-items: center;
 }
@@ -43,13 +43,13 @@
 .title {
   font-size: 6zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   overflow-wrap: break-word;
 }
 
 .date {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .collapsible {

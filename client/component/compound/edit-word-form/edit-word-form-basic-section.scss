@@ -7,7 +7,7 @@
   margin-block-end: 3zu;
   font-size: 5zu;
   font-weight: bold;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
 }
 
 .field-list {
