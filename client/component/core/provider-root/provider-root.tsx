@@ -1,9 +1,9 @@
 //
 
+import {QueryClientProvider} from "@tanstack/react-query";
 import {Provider as JotaiProvider} from "jotai";
 import {ReactElement, ReactNode} from "react";
 import {ErrorBoundary} from "react-error-boundary";
-import {QueryClientProvider} from "react-query";
 import {create} from "/client/component/create";
 import {queryClient} from "/client/hook/request";
 

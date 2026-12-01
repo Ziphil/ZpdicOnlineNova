@@ -24,7 +24,7 @@ export const DictionaryProposalPart = create(
     const dictionary = useDictionary();
 
     const [page, setPage] = useState(0);
-    const [[hitProposals, hitSize]] = useSuspenseResponse("fetchProposals", {number: dictionary.number, ...calcOffsetSpec(page, 50)}, {keepPreviousData: true});
+    const [[hitProposals, hitSize]] = useSuspenseResponse("fetchProposals", {number: dictionary.number, ...calcOffsetSpec(page, 50)});
 
     return (
       <div styleName="root" {...rest}>

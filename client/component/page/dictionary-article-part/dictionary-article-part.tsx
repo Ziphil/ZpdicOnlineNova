@@ -27,7 +27,7 @@ export const DictionaryArticlePart = create(
     const [authorities] = useSuspenseResponse("fecthMyDictionaryAuthorities", {identifier: dictionary.number});
 
     const [page, setPage] = useState(0);
-    const [[hitArticles, hitSize], {isFetching}] = useSuspenseResponse("searchArticles", {number: dictionary.number, ...calcOffsetSpec(page, 50)}, {keepPreviousData: true});
+    const [[hitArticles, hitSize], {isFetching}] = useSuspenseResponse("searchArticles", {number: dictionary.number, ...calcOffsetSpec(page, 50)});
 
     return (
       <div styleName="root" {...rest}>

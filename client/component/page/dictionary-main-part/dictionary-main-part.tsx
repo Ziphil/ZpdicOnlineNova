@@ -34,7 +34,7 @@ export const DictionaryMainPart = create(
     const [authorities] = useSuspenseResponse("fecthMyDictionaryAuthorities", {identifier: dictionary.number});
 
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [hitResult, {isFetching}] = useSuspenseResponse("searchWords", {number: dictionary.number, parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, {keepPreviousData: true});
+    const [hitResult, {isFetching}] = useSuspenseResponse("searchWords", {number: dictionary.number, parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
     const [hitWords, hitSize] = hitResult.words;
     const hitSuggestions = hitResult.suggestions;
 

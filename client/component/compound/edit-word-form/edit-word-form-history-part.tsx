@@ -1,5 +1,6 @@
 //
 
+import {keepPreviousData} from "@tanstack/react-query";
 import {ReactElement, useCallback, useMemo, useState} from "react";
 import {AdditionalProps} from "zographia";
 import {WordList} from "/client/component/compound/word-list";
@@ -29,7 +30,7 @@ export const EditWordFormHistoryPart = create(
     const wordNumber = form.watch("number");
 
     const [page, setPage] = useState(0);
-    const [[words, hitSize] = []] = useResponse("fetchOldWords", (wordNumber !== null) && {number: dictionary.number, wordNumber, ...calcOffsetSpec(page, 50)}, {keepPreviousData: true});
+    const [[words, hitSize] = []] = useResponse("fetchOldWords", (wordNumber !== null) && {number: dictionary.number, wordNumber, ...calcOffsetSpec(page, 50)}, {placeholderData: keepPreviousData});
     const oldWords = useMemo(() => words?.map((word, index) => ({...word, precedence: page * 50 + index + 1})), [words, page]);
 
     const handleSelect = useCallback(function (word: Word): void {

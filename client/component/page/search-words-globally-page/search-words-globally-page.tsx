@@ -25,7 +25,7 @@ export const SearchWordsGloballyPage = create(
     const {trans, transNumber} = useTrans("searchWordsGloballyPage");
 
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [[hitWords, hitSize], {isFetching}] = useSuspenseResponse("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, {keepPreviousData: true});
+    const [[hitWords, hitSize], {isFetching}] = useSuspenseResponse("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
 
     const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
       setQuery({parameter, page: 0}, {replace: true});

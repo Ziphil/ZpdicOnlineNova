@@ -24,7 +24,7 @@ export const ExampleOfferListPage = create(
     const {trans} = useTrans("exampleOfferListPage");
 
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [[hitOffers, hitSize]] = useSuspenseResponse("searchExampleOffers", {parameter: query.parameter, ...calcOffsetSpec(query.page, 10)}, {keepPreviousData: true});
+    const [[hitOffers, hitSize]] = useSuspenseResponse("searchExampleOffers", {parameter: query.parameter, ...calcOffsetSpec(query.page, 10)});
 
     const handleParameterCommit = useCallback(function (parameter: ExampleOfferParameter): void {
       setQuery({parameter, page: 0}, {replace: true});

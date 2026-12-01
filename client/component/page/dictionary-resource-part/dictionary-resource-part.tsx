@@ -22,7 +22,7 @@ export const DictionaryResourcePart = create(
     const dictionary = useDictionary();
 
     const number = dictionary.number;
-    const [[resources]] = useSuspenseResponse("fetchResources", {number}, {keepPreviousData: true});
+    const [[resources]] = useSuspenseResponse("fetchResources", {number});
 
     return (
       <div styleName="root" {...rest}>

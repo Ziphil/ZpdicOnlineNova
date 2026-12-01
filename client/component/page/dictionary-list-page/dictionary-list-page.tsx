@@ -25,7 +25,7 @@ export const DictionaryListPage = create(
     const {trans, transNumber} = useTrans("dictionaryListPage");
 
     const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [[hitDictionaries, hitSize], {isFetching}] = useSuspenseResponse("searchDictionaries", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, {keepPreviousData: true});
+    const [[hitDictionaries, hitSize], {isFetching}] = useSuspenseResponse("searchDictionaries", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
 
     const handleParameterCommit = useCallback(function (parameter: DictionaryParameter): void {
       setQuery({parameter, page: 0}, {replace: true});

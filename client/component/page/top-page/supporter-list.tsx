@@ -1,8 +1,8 @@
 //
 
 import {faUser} from "@fortawesome/sharp-regular-svg-icons";
+import {useQuery} from "@tanstack/react-query";
 import {ReactElement} from "react";
-import {useQuery} from "react-query";
 import {AdditionalProps, Avatar, AvatarFallbackIconContainer, GeneralIcon} from "zographia";
 import {Link} from "/client/component/atom/link";
 import {create} from "/client/component/create";
@@ -18,15 +18,19 @@ export const SupporterList = create(
     className?: string
   } & AdditionalProps): ReactElement {
 
-    const {data: resolvedSupporters} = useQuery(["supporters", supporters], async () => {
-      const resolvedSupporters = await Promise.all(supporters.map(async (supporter) => {
-        const name = supporter.name;
-        const linkUrl = await resolveLinkUrl(supporter.linkUrl);
-        const avatarUrl = await resolveAvatarUrl(supporter.avatarUrl);
-        return {name, linkUrl, avatarUrl};
-      }));
-      return resolvedSupporters;
-    }, RESPONSE_CONFIG);
+    const {data: resolvedSupporters} = useQuery({
+      ...RESPONSE_CONFIG,
+      queryKey: ["supporters", supporters],
+      queryFn: async () => {
+        const resolvedSupporters = await Promise.all(supporters.map(async (supporter) => {
+          const name = supporter.name;
+          const linkUrl = await resolveLinkUrl(supporter.linkUrl);
+          const avatarUrl = await resolveAvatarUrl(supporter.avatarUrl);
+          return {name, linkUrl, avatarUrl};
+        }));
+        return resolvedSupporters;
+      }
+    });
 
     return (
       <ul styleName="root" {...rest}>
@@ -92,7 +96,7 @@ export type SupporterLinkUrl = string | {type: "github", name: string} | {type: 
 export type SupporterAvatarUrl = string | {type: "github", name: string};
 
 const RESPONSE_CONFIG = {
-  cacheTime: 1 / 0,
+  gcTime: 1 / 0,
   staleTime: 1 / 0,
   refetchOnWindowFocus: false,
   refetchOnMount: false,

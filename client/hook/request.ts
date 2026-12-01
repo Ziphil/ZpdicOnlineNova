@@ -1,7 +1,7 @@
 //
 
+import {QueryClient, UseQueryOptions, UseQueryResult, UseSuspenseQueryOptions, UseSuspenseQueryResult, useQuery as useRawQuery, useSuspenseQuery as useRawSuspenseQuery} from "@tanstack/react-query";
 import {useCallback} from "react";
-import {QueryClient, UseQueryOptions, UseQueryResult, useQuery as useRawQuery} from "react-query";
 import {useToast} from "/client/hook/toast";
 import {
   CommonResponse,
@@ -19,7 +19,7 @@ import type {ProcessName, RequestData, ResponseData, SuccessResponseData} from "
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      cacheTime: 1000 * 60 * 60,
+      gcTime: 1000 * 60 * 60,
       staleTime: 1000 * 60 * 10,
       refetchOnWindowFocus: false,
       refetchOnMount: false,
@@ -55,60 +55,71 @@ export function useRequestFile(): typeof doRequestFile {
 }
 
 export function useResponse<N extends ProcessName>(name: N, data: RequestData<N> | FalsyData, config: ResponseConfig<N> = {}): [SuccessResponseData<N> | undefined, unknown, ResponseRest<N>] {
-  const responseResult = useRawQuery<ResponseData<N>>([name, data], async () => {
-    if (data) {
+  const responseResult = useRawQuery<ResponseData<N>>({
+    ...config,
+    queryKey: [name, data],
+    queryFn: async () => {
+      if (data) {
+        const response = await doRequest(name, data, config);
+        return switchResponse(response, (data) => {
+          return data;
+        }, () => {
+          throw new ResponseError(name, data, response);
+        });
+      } else {
+        throw new Error("cannot happen");
+      }
+    },
+    enabled: !!data
+  });
+  const responseData = responseResult.data;
+  const responseError = responseResult.error;
+  return [responseData, responseError, responseResult];
+}
+
+export function useSuspenseResponse<N extends ProcessName>(name: N, data: RequestData<N>, config: SuspenseResponseConfig<N> = {}): [SuccessResponseData<N>, SuspenseResponseRest<N>] {
+  const responseResult = useRawSuspenseQuery<SuccessResponseData<N>>({
+    ...config,
+    queryKey: [name, data],
+    queryFn: async () => {
       const response = await doRequest(name, data, config);
       return switchResponse(response, (data) => {
         return data;
       }, () => {
         throw new ResponseError(name, data, response);
       });
-    } else {
-      throw new Error("cannot happen");
     }
-  }, {...config, enabled: !!data});
+  });
   const responseData = responseResult.data;
-  const responseError = responseResult.error;
-  return [responseData, responseError, responseResult];
-}
-
-export function useSuspenseResponse<N extends ProcessName>(name: N, data: RequestData<N>, config: ResponseConfig<N> = {}): [SuccessResponseData<N>, ResponseRest<N>] {
-  const responseResult = useRawQuery<SuccessResponseData<N>>([name, data], async () => {
-    const response = await doRequest(name, data, config);
-    return switchResponse(response, (data) => {
-      return data;
-    }, () => {
-      throw new ResponseError(name, data, response);
-    });
-  }, {suspense: true, ...config});
-  const responseData = responseResult.data;
-  if (responseData !== undefined) {
-    return [responseData, responseResult];
-  } else {
-    throw new Error("suspensed query returns undefined");
-  }
+  return [responseData, responseResult];
 }
 
 export async function fetchResponse<N extends ProcessName>(name: N, data: RequestData<N>, config: RequestConfig = {}): Promise<SuccessResponseData<N>> {
-  const responseResult = await queryClient.fetchQuery([name, data], async () => {
-    const response = await doRequest(name, data, config);
-    return switchResponse(response, (data) => {
-      return data;
-    }, () => {
-      throw new ResponseError(name, data, response);
-    });
+  const responseResult = await queryClient.fetchQuery({
+    queryKey: [name, data],
+    queryFn: async () => {
+      const response = await doRequest(name, data, config);
+      return switchResponse(response, (data) => {
+        return data;
+      }, () => {
+        throw new ResponseError(name, data, response);
+      });
+    }
   });
   return responseResult;
 }
 
 export async function prefetchResponse<N extends ProcessName>(name: N, data: RequestData<N>, config: RequestConfig = {}): Promise<void> {
-  await queryClient.prefetchQuery([name, data], async () => {
-    const response = await doRequest(name, data, config);
-    return switchResponse(response, (data) => {
-      return data;
-    }, () => {
-      throw new ResponseError(name, data, response);
-    });
+  await queryClient.prefetchQuery({
+    queryKey: [name, data],
+    queryFn: async () => {
+      const response = await doRequest(name, data, config);
+      return switchResponse(response, (data) => {
+        return data;
+      }, () => {
+        throw new ResponseError(name, data, response);
+      });
+    }
   });
 }
 
@@ -126,7 +137,9 @@ export async function invalidateAllResponses(): Promise<void> {
   await queryClient.invalidateQueries();
 }
 
-type ResponseConfig<N extends ProcessName> = RequestConfig & UseQueryOptions<ResponseData<N>>;
+type ResponseConfig<N extends ProcessName> = RequestConfig & Omit<UseQueryOptions<ResponseData<N>>, "queryKey" | "queryFn">;
+type SuspenseResponseConfig<N extends ProcessName> = RequestConfig & Omit<UseSuspenseQueryOptions<SuccessResponseData<N>>, "queryKey" | "queryFn">;
 type ResponseRest<N extends ProcessName> = Omit<UseQueryResult<ResponseData<N>>, "data" | "error">;
+type SuspenseResponseRest<N extends ProcessName> = Omit<UseSuspenseQueryResult<SuccessResponseData<N>>, "data" | "error">;
 
 type FalsyData = undefined | null | false;
