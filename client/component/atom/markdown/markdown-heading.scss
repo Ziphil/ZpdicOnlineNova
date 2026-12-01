@@ -4,7 +4,7 @@
 
 
 .root {
-  @include bold-font;
+  font-weight: bold;
   color: var(--glob-mute-text-color);
   &[data-level="1"] {
     font-size: 5zu;

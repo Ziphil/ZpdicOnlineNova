@@ -52,8 +52,8 @@
 }
 
 .count {
-  @include bold-font;
   font-size: 10zu;
+  font-weight: bold;
   letter-spacing: 0.1em;
   text-indent: 0.1em;
   @include device("mobile") {

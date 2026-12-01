@@ -28,15 +28,15 @@
 }
 
 .spelling {
-  @include bold-font;
   font-size: 6zu;
+  font-weight: bold;
   color: var(--glob-primary-heading-text-color);
   overflow-wrap: break-word;
 }
 
 .small-spelling {
-  @include bold-font;
   font-size: 4zu;
+  font-weight: bold;
   color: var(--glob-primary-heading-text-color);
   overflow-wrap: break-word;
 }

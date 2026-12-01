@@ -22,8 +22,8 @@
 }
 
 .name {
-  @include bold-font;
   font-size: 5zu;
+  font-weight: bold;
   color: var(--glob-primary-heading-text-color);
   align-self: flex-start;
   &:hover {

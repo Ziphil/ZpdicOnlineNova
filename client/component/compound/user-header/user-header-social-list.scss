@@ -8,7 +8,6 @@
     --border-color: #{leveled-color("gray", 2)};
     --background-color: transparent;
     --hover-background-color: #{leveled-color("gray", 0)};
-    --focus-color: #{leveled-color("gray", 5, var(--glob-focus-alpha))};
   }
 }
 
@@ -39,6 +38,7 @@
     background-color: var(--hover-background-color);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
   }
 }

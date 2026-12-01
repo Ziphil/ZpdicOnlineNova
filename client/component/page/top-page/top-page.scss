@@ -47,16 +47,16 @@
 }
 
 .heading {
-  @include bold-font;
   margin-block-end: 4zu; 
   font-size: 6zu;
+  font-weight: bold;
   color: var(--glob-secondary-heading-text-color);
 }
 
 .subheading {
-  @include bold-font;
   margin-block-end: 3zu; 
   font-size: 5zu;
+  font-weight: bold;
   color: var(--glob-primary-heading-text-color);
 }
 

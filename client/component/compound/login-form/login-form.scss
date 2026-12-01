@@ -6,7 +6,7 @@
 .root {
   @include theme("light") {
     --border-color: #{leveled-color("gray", 1)};
-    --box-shadow-color: #{leveled-color("gray", 5, 0.2)};
+    --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
   }
 }
 

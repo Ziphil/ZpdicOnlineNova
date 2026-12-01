@@ -23,8 +23,8 @@
 }
 
 .code {
-  @include bold-font;
   font-size: 16zu;
+  font-weight: bold;
   color: var(--text-color);
   display: flex;
   justify-content: flex-end;
@@ -32,8 +32,8 @@
 }
 
 .heading {
-  @include bold-font;
   font-size: 6zu;
+  font-weight: bold;
   color: var(--text-color);
   white-space: pre-wrap;
   font-variant-caps: small-caps;

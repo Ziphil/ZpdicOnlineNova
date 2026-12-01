@@ -11,9 +11,9 @@
 }
 
 .heading {
-  @include bold-font;
   padding-block-start: 1zu;
   padding-inline-end: 2zu;
+  font-weight: bold;
   color: var(--glob-mute-text-color);
   border-inline-end: double 3zx var(--glob-border-color);
   flex: 0 0 auto;
@@ -45,7 +45,8 @@
     color: var(--hover-button-text-color);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
   }
   &:disabled {
     display: none;

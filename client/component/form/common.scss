@@ -87,9 +87,9 @@
 }
 
 .dialog-heading {
-  @include bold-font;
   margin-block-end: 6zu;
   font-size: 6zu;
+  font-weight: bold;
   color: var(--glob-secondary-heading-text-color);
   display: flex;
   flex-direction: column;

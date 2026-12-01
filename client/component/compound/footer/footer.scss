@@ -37,8 +37,8 @@
 }
 
 .title {
-  @include bold-font;
   font-size: 4.5zu;
+  font-weight: bold;
 }
 
 .version {

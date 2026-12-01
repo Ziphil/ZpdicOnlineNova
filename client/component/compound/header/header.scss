@@ -10,7 +10,7 @@
     --link-hover-text-color: #{leveled-color("primary", 8)};
     --border-color: #{leveled-color("primary", 3)};
     --background-color: #{leveled-color("primary", 0)};
-    --stain-color: #{single-color("stain-light", 0.1)};
+    --stain-color: #{alpha(single-color("stain-light"), 0.1)};
   }
 }
 

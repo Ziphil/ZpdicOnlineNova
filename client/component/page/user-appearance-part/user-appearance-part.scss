@@ -15,9 +15,9 @@
 }
 
 .heading {
-  @include bold-font;
   margin-block-end: 4zu;
   font-size: 5zu;
+  font-weight: bold;
   &[data-danger] {
     color: var(--glob-red-heading-text-color);
   }
