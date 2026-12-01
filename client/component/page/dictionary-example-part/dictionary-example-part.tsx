@@ -31,8 +31,8 @@ export const DictionaryExamplePart = create(
     const [authorities] = useSuspenseResponse("fecthMyDictionaryAuthorities", {identifier: dictionary.number});
     const canEdit = authorities?.includes("edit");
 
-    const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [[hitExamples, hitSize], {isFetching}] = useSuspenseResponse("searchExamples", {number: dictionary.number, parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
+    const [query, setQuery, pending] = useSearchQuery({serializeQuery, deserializeQuery});
+    const [[hitExamples, hitSize]] = useSuspenseResponse("searchExamples", {number: dictionary.number, parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
 
     const [[offers] = []] = useResponse("searchExampleOffers", (canEdit) && {parameter: NormalExampleOfferParameter.DAILY, size: 1, offset: 0});
     const [[offerExamples] = []] = useResponse("fetchExamplesByOffer", (canEdit && offers !== undefined && offers.length > 0) && {number: dictionary.number, offer: offers[0], size: 1, offset: 0});
@@ -79,7 +79,7 @@ export const DictionaryExamplePart = create(
                 <div/>
               )}
               <div styleName="size">
-                {(isFetching) ? <LoadingIcon/> : transNumber(hitSize)}
+                {(pending) ? <LoadingIcon/> : transNumber(hitSize)}
               </div>
             </div>
             <ExampleList dictionary={dictionary} examples={hitExamples} pageSpec={{size: 50, hitSize, page: query.page, onPageSet: handlePageSet}} showInfo={true}/>

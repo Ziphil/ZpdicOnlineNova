@@ -24,8 +24,8 @@ export const DictionaryListPage = create(
 
     const {trans, transNumber} = useTrans("dictionaryListPage");
 
-    const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [[hitDictionaries, hitSize], {isFetching}] = useSuspenseResponse("searchDictionaries", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
+    const [query, setQuery, pending] = useSearchQuery({serializeQuery, deserializeQuery});
+    const [[hitDictionaries, hitSize]] = useSuspenseResponse("searchDictionaries", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
 
     const handleParameterCommit = useCallback(function (parameter: DictionaryParameter): void {
       setQuery({parameter, page: 0}, {replace: true});
@@ -49,7 +49,7 @@ export const DictionaryListPage = create(
             <div styleName="content">
               <div styleName="header">
                 <div styleName="size">
-                  {(isFetching) ? <LoadingIcon/> : transNumber(hitSize)}
+                  {(pending) ? <LoadingIcon/> : transNumber(hitSize)}
                 </div>
               </div>
               <DictionaryList dictionaries={hitDictionaries} type="all" pageSpec={{size: 50, hitSize, page: query.page, onPageSet: handlePageSet}} showUser={true} showChart={true}/>

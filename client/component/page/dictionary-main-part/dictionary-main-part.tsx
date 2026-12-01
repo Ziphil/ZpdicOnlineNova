@@ -33,8 +33,8 @@ export const DictionaryMainPart = create(
 
     const [authorities] = useSuspenseResponse("fecthMyDictionaryAuthorities", {identifier: dictionary.number});
 
-    const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [hitResult, {isFetching}] = useSuspenseResponse("searchWords", {number: dictionary.number, parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
+    const [query, setQuery, pending] = useSearchQuery({serializeQuery, deserializeQuery});
+    const [hitResult] = useSuspenseResponse("searchWords", {number: dictionary.number, parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
     const [hitWords, hitSize] = hitResult.words;
     const hitSuggestions = hitResult.suggestions;
 
@@ -78,7 +78,7 @@ export const DictionaryMainPart = create(
                 <div/>
               )}
               <div styleName="size">
-                {(isFetching) ? <LoadingIcon/> : (showHitSizeCap) ? <>{transNumber(50)}+</> : transNumber(hitSize)}
+                {(pending) ? <LoadingIcon/> : (showHitSizeCap) ? <>{transNumber(50)}+</> : transNumber(hitSize)}
               </div>
             </div>
             <SuggestionCard dictionary={dictionary} suggestions={hitSuggestions}/>

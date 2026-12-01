@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-closing-bracket-location */
 
-import {ReactElement, useState} from "react";
+import {ReactElement, useCallback, useState, useTransition} from "react";
 import {AdditionalProps, Button, ButtonIconbag, GeneralIcon, LoadingIcon, useTrans} from "zographia";
 import {GoogleAdsense} from "/client/component/atom/google-adsense";
 import {fakScrollCirclePlus} from "/client/component/atom/icon";
@@ -27,7 +27,14 @@ export const DictionaryArticlePart = create(
     const [authorities] = useSuspenseResponse("fecthMyDictionaryAuthorities", {identifier: dictionary.number});
 
     const [page, setPage] = useState(0);
-    const [[hitArticles, hitSize], {isFetching}] = useSuspenseResponse("searchArticles", {number: dictionary.number, ...calcOffsetSpec(page, 50)});
+    const [pending, startTransition] = useTransition();
+    const [[hitArticles, hitSize]] = useSuspenseResponse("searchArticles", {number: dictionary.number, ...calcOffsetSpec(page, 50)});
+
+    const handlePageSet = useCallback(function (page: number): void {
+      startTransition(() => {
+        setPage(page);
+      });
+    }, []);
 
     return (
       <div styleName="root" {...rest}>
@@ -45,10 +52,10 @@ export const DictionaryArticlePart = create(
               <div/>
             )}
             <div styleName="size">
-              {(isFetching) ? <LoadingIcon/> : transNumber(hitSize)}
+              {(pending) ? <LoadingIcon/> : transNumber(hitSize)}
             </div>
           </div>
-          <ArticleList dictionary={dictionary} articles={hitArticles} pageSpec={{size: 50, hitSize, page, onPageSet: setPage}}/>
+          <ArticleList dictionary={dictionary} articles={hitArticles} pageSpec={{size: 50, hitSize, page, onPageSet: handlePageSet}}/>
         </div>
       </div>
     );

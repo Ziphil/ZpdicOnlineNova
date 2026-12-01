@@ -24,8 +24,8 @@ export const SearchWordsGloballyPage = create(
 
     const {trans, transNumber} = useTrans("searchWordsGloballyPage");
 
-    const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [[hitWords, hitSize], {isFetching}] = useSuspenseResponse("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
+    const [query, setQuery, pending] = useSearchQuery({serializeQuery, deserializeQuery});
+    const [[hitWords, hitSize]] = useSuspenseResponse("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
 
     const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
       setQuery({parameter, page: 0}, {replace: true});
@@ -49,7 +49,7 @@ export const SearchWordsGloballyPage = create(
             <div styleName="content">
               <div styleName="header">
                 <div styleName="size">
-                  {(isFetching) ? <LoadingIcon/> : transNumber(hitSize)}
+                  {(pending) ? <LoadingIcon/> : transNumber(hitSize)}
                 </div>
               </div>
               <SimpleWordList
