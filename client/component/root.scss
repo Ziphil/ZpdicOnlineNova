@@ -8,6 +8,10 @@ body {
     --zog-color-primary-text-heading-hover: #{leveled-color("primary", 6)};
     --zog-color-red-text-heading: #{leveled-color("red", 5)};
   }
+  @include theme("dark") {
+    --zog-color-primary-text-heading-hover: #{leveled-color("primary", 3)};
+    --zog-color-red-text-heading: #{leveled-color("red", 4)};
+  }
 }
 
 body {
