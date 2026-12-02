@@ -29,7 +29,7 @@ export const ExecuteAkrantiainDialog = create(
     sourceForm,
     ...rest
   }: {
-    trigger: ReactElement,
+    trigger: ReactElement<any>,
     defaultSource?: string,
     sourceForm?: UseFormReturn<{source?: string}>,
     className?: string

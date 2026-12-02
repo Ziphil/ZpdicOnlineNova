@@ -31,7 +31,7 @@ export const EditTemplateWordDialog = create(
   }: {
     dictionary: DictionaryWithExecutors,
     initialData: EditTemplateWordInitialData | null,
-    trigger: ReactElement,
+    trigger: ReactElement<any>,
     formRef?: RefObject<UseFormReturn<EditTemplateWordFormValue>>,
     className?: string
   }): ReactElement {

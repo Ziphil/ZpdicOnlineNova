@@ -39,7 +39,7 @@ export const EditArticleDialog = create(
   }: {
     dictionary: Dictionary,
     initialData: EditArticleInitialData | null,
-    trigger: ReactElement,
+    trigger: ReactElement<any>,
     formRef?: RefObject<UseFormReturn<EditArticleFormValue>>,
     className?: string
   }): ReactElement {

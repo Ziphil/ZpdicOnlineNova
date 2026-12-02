@@ -1,6 +1,6 @@
-//
+/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 
-import {FunctionComponent, Ref, forwardRef, memo} from "react";
+import {FunctionComponent, ReactNode, Ref, forwardRef, memo} from "react";
 import cssModules from "react-css-modules";
 
 
@@ -19,7 +19,7 @@ export function createWithRef<C extends FunctionComponentWithRef<any, any>>(css:
   if (css !== null && css !== undefined) {
     component = cssModules(component, css.default, {allowMultiple: true, handleNotFoundStyleName: "ignore"});
   }
-  let forwardedComponent = forwardRef((props, ref) => component({...props, ref}));
+  let forwardedComponent = forwardRef((props, ref) => component({...props, ref}) as ReactNode);
   if (options?.memo) {
     forwardedComponent = memo(forwardedComponent) as any;
   }

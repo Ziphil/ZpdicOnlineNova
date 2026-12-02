@@ -31,7 +31,7 @@ export const AddProposalDialog = create(
     ...rest
   }: {
     dictionary: DictionaryWithExecutors,
-    trigger: ReactElement,
+    trigger: ReactElement<any>,
     className?: string
   }): ReactElement {
 

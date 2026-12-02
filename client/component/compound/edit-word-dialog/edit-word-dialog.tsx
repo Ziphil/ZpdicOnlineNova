@@ -39,7 +39,7 @@ export const EditWordDialog = create(
   }: {
     dictionary: DictionaryWithExecutors,
     initialData: EditWordInitialData | null,
-    trigger: ReactElement | Ref<(initialData: EditWordInitialData | null, event: MouseEvent<HTMLButtonElement>) => void>,
+    trigger: ReactElement<any> | Ref<(initialData: EditWordInitialData | null, event: MouseEvent<HTMLButtonElement>) => void>,
     formRef?: RefObject<UseFormReturn<EditWordFormValue>>,
     className?: string
   }): ReactElement {
