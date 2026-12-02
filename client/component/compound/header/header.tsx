@@ -73,7 +73,7 @@ export const Header = create(
             </div>
             <div styleName="rightmost">
               {(me !== null) ? (
-                <SimpleLink href={`/user/${me.name}`}>
+                <SimpleLink styleName="avatar-link" href={`/user/${me.name}`}>
                   <UserAvatar styleName="avatar" user={me} insertAlt={true}/>
                 </SimpleLink>
               ) : (

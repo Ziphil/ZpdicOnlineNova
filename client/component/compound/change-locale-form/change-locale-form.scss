@@ -20,6 +20,10 @@
   &:hover {
     color: var(--hover-text-color);
   }
+  &:focus-visible {
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
+  }
 }
 
 .label {

@@ -81,6 +81,15 @@
   display: flex;
 }
 
+.avatar-link {
+  border-radius: border-radius("max");
+  display: block;
+  &:focus-visible {
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
+  }
+}
+
 .avatar {
   font-size: 7zu;
   display: block;
