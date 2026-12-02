@@ -16,7 +16,7 @@ import {
 } from "zographia";
 import {ControlErrorMessage} from "/client/component/atom/control-container";
 import {create} from "/client/component/create";
-import {APPEARANCE_FONTS, APPEARANCE_SCHEME_THEMES} from "/client/constant/appearance";
+import {APPEARANCE_FONTS, APPEARANCE_SCHEME_THEMES, Theme} from "/client/constant/appearance";
 import {useChangeAppearance} from "./change-appearance-form-hook";
 
 
@@ -43,7 +43,10 @@ export const ChangeAppearanceForm = create(
                 <Radio value={`${scheme}-${theme}`} {...register("theme")}/>
                 <CheckableCardBody styleName="card-body">
                   <div styleName="label">
-                    <div styleName="label-main">{trans(`label.scheme.${scheme}`)} · {trans(`label.theme.${theme}`)}</div>
+                    <div styleName="label-main">
+                      {trans(`label.theme.${theme}`)}
+                      {(hasMultipleSchemes(theme)) && <> · {trans(`label.scheme.${scheme}`)}</>}
+                    </div>
                   </div>
                 </CheckableCardBody>
               </CheckableCard>
@@ -78,3 +81,9 @@ export const ChangeAppearanceForm = create(
 
   }
 );
+
+
+function hasMultipleSchemes(theme: Theme): boolean {
+  const schemeThemes = APPEARANCE_SCHEME_THEMES.filter((schemeTheme) => schemeTheme.theme === theme);
+  return schemeThemes.length > 1;
+}
