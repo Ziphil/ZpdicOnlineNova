@@ -9,6 +9,11 @@
     --area-stroke-color: #{leveled-color("primary", 5)};
     --cursor-stroke-color: #{leveled-color("primary", 3)};
   }
+  @include theme("dark") {
+    --area-fill-color: #{leveled-color("primary", 8)};
+    --area-stroke-color: #{leveled-color("primary", 4)};
+    --cursor-stroke-color: #{leveled-color("primary", 6)};
+  }
 }
 
 .root {

@@ -2,14 +2,14 @@
 
 import {BaseSyntheticEvent, useMemo} from "react";
 import {Asserts, object, string} from "yup";
-import {APPEARANCE_FONTS, APPEARANCE_SCHEMES, AppearanceFont, AppearanceScheme, THEMES, Theme} from "/client/constant/appearance";
+import {APPEARANCE_FONTS, APPEARANCE_SCHEME_THEMES, AppearanceFont, AppearanceScheme, Theme} from "/client/constant/appearance";
 import {useAppearance, useChangeAppearance as useRawChangeAppearance} from "/client/hook/appearance";
 import {UseFormReturn, useForm} from "/client/hook/form";
 import {useToast} from "/client/hook/toast";
 
 
 const SCHEMA = object({
-  theme: string().oneOf(APPEARANCE_SCHEMES.map((scheme) => THEMES.map((theme) => `${scheme}-${theme}` as const)).flat()).required(),
+  theme: string().oneOf(APPEARANCE_SCHEME_THEMES.map(({scheme, theme}) => `${scheme}-${theme}` as const)).required(),
   font: string().oneOf(APPEARANCE_FONTS).required()
 });
 type FormValue = Asserts<typeof SCHEMA>;

@@ -8,6 +8,10 @@
     --link-text-color: #{leveled-color("secondary", 5)};
     --link-hover-text-color: #{leveled-color("secondary", 6)};
   }
+  @include theme("dark") {
+    --link-text-color: #{leveled-color("secondary", 4)};
+    --link-hover-text-color: #{leveled-color("secondary", 3)};
+  }
 }
 
 .root {

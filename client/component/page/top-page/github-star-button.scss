@@ -10,6 +10,15 @@
     --link-hover-text-color: #{leveled-color("secondary", 6)};
     --border-color: #{single-color("border")};
     --background-color: #{single-color("background-light")};
+    --github-icon-color: #1B1F24;
+  }
+  @include theme("dark") {
+    --text-color: #{leveled-color("gray", 2)};
+    --link-text-color: #{leveled-color("secondary", 4)};
+    --link-hover-text-color: #{leveled-color("secondary", 3)};
+    --border-color: #{single-color("border")};
+    --background-color: #{single-color("background-dark")};
+    --github-icon-color: #{single-color("text-dark")};
   }
 }
 
@@ -31,7 +40,7 @@
 
 .github-icon {
   font-size: 10zu;
-  color: #1B1F24;
+  color: var(--github-icon-color);
 }
 
 .balloon {

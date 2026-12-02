@@ -76,5 +76,12 @@ export const APPEARANCE_FONTS = ["sans", "serif"] as const;
 export type AppearanceFont = LiteralType<typeof APPEARANCE_FONTS>;
 export const AppearanceFontUtil = LiteralUtilType.create(APPEARANCE_FONTS);
 
-export const THEMES = ["light"] as const;
-export type Theme = (typeof THEMES)[number];
+export const THEMES = ["light", "dark"] as const;
+export type Theme = LiteralType<typeof THEMES>;
+export const ThemeUtil = LiteralUtilType.create(THEMES);
+
+export const APPEARANCE_SCHEME_THEMES = [
+  {scheme: "normal", theme: "light"},
+  {scheme: "dimmed", theme: "light"},
+  {scheme: "normal", theme: "dark"}
+] as const satisfies ReadonlyArray<{scheme: AppearanceScheme, theme: Theme}>;

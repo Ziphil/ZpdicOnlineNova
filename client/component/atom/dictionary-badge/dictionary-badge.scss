@@ -8,6 +8,10 @@
     --background-color: #{leveled-color("gray", 1)};
     --icon-color: #{leveled-color("gray", 5)};
   }
+  @include theme("dark") {
+    --background-color: #{leveled-color("gray", 8)};
+    --icon-color: #{leveled-color("gray", 4)};
+  }
 }
 
 .root {

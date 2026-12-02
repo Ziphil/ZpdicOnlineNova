@@ -9,6 +9,11 @@
     --button-text-color: #{leveled-color("gray", 5)};
     --hover-button-text-color: #{leveled-color("gray", 6)};
   }
+  @include theme("dark") {
+    --background-color: #{single-color("background-dark")};
+    --button-text-color: #{leveled-color("gray", 4)};
+    --hover-button-text-color: #{leveled-color("gray", 3)};
+  }
 }
 
 .root {

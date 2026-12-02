@@ -16,7 +16,7 @@ import {
 } from "zographia";
 import {ControlErrorMessage} from "/client/component/atom/control-container";
 import {create} from "/client/component/create";
-import {APPEARANCE_FONTS, APPEARANCE_SCHEMES, THEMES} from "/client/constant/appearance";
+import {APPEARANCE_FONTS, APPEARANCE_SCHEME_THEMES} from "/client/constant/appearance";
 import {useChangeAppearance} from "./change-appearance-form-hook";
 
 
@@ -38,7 +38,7 @@ export const ChangeAppearanceForm = create(
         <ControlContainer label={false}>
           <ControlLabel>{trans("label.theme.label")}</ControlLabel>
           <div styleName="card-group">
-            {APPEARANCE_SCHEMES.map((scheme) => THEMES.map((theme) => (
+            {APPEARANCE_SCHEME_THEMES.map(({scheme, theme}) => (
               <CheckableCard styleName="card" key={`${scheme}-${theme}`}>
                 <Radio value={`${scheme}-${theme}`} {...register("theme")}/>
                 <CheckableCardBody styleName="card-body">
@@ -47,7 +47,7 @@ export const ChangeAppearanceForm = create(
                   </div>
                 </CheckableCardBody>
               </CheckableCard>
-            )))}
+            ))}
           </div>
           <ControlErrorMessage name="theme" form={form} trans={trans}/>
         </ControlContainer>

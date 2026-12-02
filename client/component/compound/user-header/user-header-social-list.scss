@@ -9,6 +9,11 @@
     --background-color: transparent;
     --hover-background-color: #{leveled-color("gray", 0)};
   }
+  @include theme("dark") {
+    --border-color: #{leveled-color("gray", 7)};
+    --background-color: transparent;
+    --hover-background-color: #{leveled-color("gray", 8)};
+  }
 }
 
 .root {

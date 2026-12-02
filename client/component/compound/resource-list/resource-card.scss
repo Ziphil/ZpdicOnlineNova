@@ -7,6 +7,9 @@
   @include theme("light") {
     --code-background-color: #{leveled-color("gray", 1)};
   }
+  @include theme("dark") {
+    --code-background-color: #{leveled-color("gray", 8)};
+  }
 }
 
 .image-container {

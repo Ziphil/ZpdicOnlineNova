@@ -7,6 +7,9 @@
   @include theme("light") {
     --block-background-color: #{leveled-color("gray", 0)};
   }
+  @include theme("dark") {
+    --block-background-color: #{leveled-color("gray", 9)};
+  }
 }
 
 .root {

@@ -12,6 +12,14 @@
     --background-color: #{leveled-color("primary", 0)};
     --stain-color: #{alpha(single-color("stain-light"), 0.1)};
   }
+  @include theme("dark") {
+    --logo-text-color: #{leveled-color("primary", 2)};
+    --link-text-color: #{leveled-color("primary", 2)};
+    --link-hover-text-color: #{leveled-color("primary", 1)};
+    --border-color: #{leveled-color("primary", 6)};
+    --background-color: #{leveled-color("primary", 9)};
+    --stain-color: #{alpha(single-color("stain-dark"), 0.25)};
+  }
 }
 
 .root {

@@ -9,6 +9,11 @@
     --text-color: #{leveled-color("primary", 5)};
     --error-background-color: #{leveled-color("gray", 1)};
   }
+  @include theme("dark") {
+    --icon-color: #{leveled-color("primary", 2)};
+    --text-color: #{leveled-color("primary", 4)};
+    --error-background-color: #{leveled-color("gray", 8)};
+  }
 }
 
 .root {

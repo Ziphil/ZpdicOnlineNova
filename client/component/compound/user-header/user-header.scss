@@ -10,6 +10,12 @@
     --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
     --stain-color: #{alpha(single-color("stain-light"), 0.05)};
   }
+  @include theme("dark") {
+    --border-color: #{leveled-color("gray", 8)};
+    --background-color: #{leveled-color("gray", 9)};
+    --box-shadow-color: #{alpha(single-color("black"), 0.2)};
+    --stain-color: #{alpha(single-color("stain-dark"), 0.125)};
+  }
 }
 
 .root {

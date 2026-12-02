@@ -7,6 +7,9 @@
   @include theme("light") {
     --logo-color: #{leveled-color("primary", 7)};
   }
+  @include theme("dark") {
+    --logo-color: #{leveled-color("primary", 2)};
+  }
 }
 
 .root >main {

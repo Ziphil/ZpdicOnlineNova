@@ -10,6 +10,12 @@
     --success-icon-color: #{leveled-color("blue", 5)};
     --error-icon-color: #{leveled-color("red", 5)};
   }
+  @include theme("dark") {
+    --border-color: #{leveled-color("gray", 8)};
+    --box-shadow-color: #{alpha(single-color("black"), 0.2)};
+    --success-icon-color: #{leveled-color("blue", 4)};
+    --error-icon-color: #{leveled-color("red", 4)};
+  }
 }
 
 .root {

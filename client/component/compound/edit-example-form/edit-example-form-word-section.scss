@@ -8,6 +8,10 @@
     --border-color: #{leveled-color("gray", 1)};
     --background-color: #{single-color("background-light")};
   }
+  @include theme("dark") {
+    --border-color: #{leveled-color("gray", 8)};
+    --background-color: #{single-color("background-dark")};
+  }
 }
 
 .heading {

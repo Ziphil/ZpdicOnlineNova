@@ -9,6 +9,11 @@
     --normal-bar-color: #{leveled-color("primary", 5)};
     --danger-bar-color: #{leveled-color("red", 5)};
   }
+  @include theme("dark") {
+    --background-color: #{leveled-color("gray", 8)};
+    --normal-bar-color: #{leveled-color("primary", 4)};
+    --danger-bar-color: #{leveled-color("red", 4)};
+  }
 }
 
 .root {

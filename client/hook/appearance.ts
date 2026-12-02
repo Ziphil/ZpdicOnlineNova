@@ -3,7 +3,7 @@
 import {atom, useAtomValue, useSetAtom} from "jotai";
 import {useCallback} from "react";
 import {ColorDefinitions, PartialStyleDefinitions, useChangeTheme, useTheme} from "zographia";
-import {Appearance, AppearanceFontUtil, AppearanceSchemeUtil, COLOR_DEFINITIONS, STYLE_DEFINITIONS, Theme} from "/client/constant/appearance";
+import {Appearance, AppearanceFontUtil, AppearanceSchemeUtil, COLOR_DEFINITIONS, STYLE_DEFINITIONS, ThemeUtil} from "/client/constant/appearance";
 
 
 const appearanceAtom = atom<Omit<Appearance, "theme">>({
@@ -23,7 +23,7 @@ export function useStyleDefinitions(): PartialStyleDefinitions {
 
 export function useAppearance(): Appearance {
   const appearance = useAtomValue(appearanceAtom);
-  const theme = useTheme() as Theme;
+  const theme = ThemeUtil.cast(useTheme());
   return {...appearance, theme};
 }
 

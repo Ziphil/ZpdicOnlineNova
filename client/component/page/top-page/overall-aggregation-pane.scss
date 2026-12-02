@@ -8,6 +8,10 @@
     --text-color: #{leveled-color("primary", 1)};
     --background-color: #{leveled-color("primary", 9)};
   }
+  @include theme("dark") {
+    --text-color: #{leveled-color("primary", 1)};
+    --background-color: #{single-color("black")};
+  }
 }
 
 .root {
