@@ -28,7 +28,7 @@ export const SearchWordsGloballyPage = create(
     const [[hitWords, hitSize]] = useSuspenseResponse("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
 
     const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
-      setQuery({parameter, page: 0}, {replace: true});
+      setQuery({parameter, page: 0});
     }, [setQuery]);
 
     const handlePageSet = useCallback(function (page: number): void {

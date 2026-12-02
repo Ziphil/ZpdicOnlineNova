@@ -6,6 +6,9 @@ import {useDebouncedCallback} from "zographia";
 import {UseFormReturn, useForm} from "/client/hook/form";
 
 
+/** 検索フォームの状態を管理します。
+ * フォームの値が変化すると、`debouncedNames` に挙げた項目はデバウンス後に、それ以外は即座に `onCommit` が呼ばれます。
+ * 検索内容が実際に変化したときにしか `onCommit` を呼ばないため、呼び出し側は履歴への追加を伴う遷移を行って構いません。*/
 export function useSearchForm<P, V extends FieldValues>({
   parameter,
   debouncedNames,
@@ -24,10 +27,14 @@ export function useSearchForm<P, V extends FieldValues>({
   onChangeRef.current = onChange;
   formRef.current = form;
   const runCommit = useCallback(function (): void {
-    const nextParameter = fromFormValue(getValues());
-    lastCommittedParameterRef.current = nextParameter;
-    onCommit(nextParameter);
-  }, [fromFormValue, getValues, onCommit]);
+    const nextValue = getValues();
+    const echo = JSON.stringify(nextValue) === JSON.stringify(toFormValue(lastCommittedParameterRef.current));
+    if (!echo) {
+      const nextParameter = fromFormValue(nextValue);
+      lastCommittedParameterRef.current = nextParameter;
+      onCommit(nextParameter);
+    }
+  }, [toFormValue, fromFormValue, getValues, onCommit]);
   const commitShortly = useDebouncedCallback(runCommit, 500, [runCommit]);
   const commit = useCallback(function (): void {
     commitShortly.cancel();

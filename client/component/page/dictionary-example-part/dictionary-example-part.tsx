@@ -39,7 +39,7 @@ export const DictionaryExamplePart = create(
     const showOffer = canEdit && offers !== undefined && offerExamples !== undefined && offerExamples.length <= 0;
 
     const handleParameterCommit = useCallback(function (parameter: ExampleParameter): void {
-      setQuery({parameter, page: 0}, {replace: true});
+      setQuery({parameter, page: 0});
     }, [setQuery]);
 
     const handlePageSet = useCallback(function (page: number): void {

@@ -41,7 +41,7 @@ export const DictionaryMainPart = create(
     const showHitSizeCap = query.parameter.kind === "normal" && query.parameter.options.shuffleSeed !== null && hitSize >= 50;
 
     const handleParameterCommit = useCallback(function (parameter: WordParameter): void {
-      setQuery({parameter, page: 0, showExplanation: false}, {replace: true});
+      setQuery({parameter, page: 0, showExplanation: false});
     }, [setQuery]);
 
     const handlePageSet = useCallback(function (page: number): void {

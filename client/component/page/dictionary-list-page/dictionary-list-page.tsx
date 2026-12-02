@@ -28,7 +28,7 @@ export const DictionaryListPage = create(
     const [[hitDictionaries, hitSize]] = useSuspenseResponse("searchDictionaries", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
 
     const handleParameterCommit = useCallback(function (parameter: DictionaryParameter): void {
-      setQuery({parameter, page: 0}, {replace: true});
+      setQuery({parameter, page: 0});
     }, [setQuery]);
 
     const handlePageSet = useCallback(function (page: number): void {
