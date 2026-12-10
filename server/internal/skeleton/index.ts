@@ -38,6 +38,7 @@ export * from "./aggregation";
 export * from "./article";
 export * from "./common";
 export * from "./error";
+export * from "./example-proposal";
 export * from "./history";
 export * from "./invitation";
 export * from "./member";

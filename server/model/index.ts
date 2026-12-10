@@ -55,6 +55,7 @@ export * from "./article/article";
 export * from "./article/old-article";
 export * from "./constant";
 export * from "./error";
+export * from "./example-proposal";
 export * from "./history";
 export * from "./invitation";
 export * from "./notification";

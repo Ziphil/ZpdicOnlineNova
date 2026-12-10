@@ -28,6 +28,7 @@ export * from "./word/word";
 export * from "./word-parameter/normal-word-parameter";
 export * from "./word-parameter/word-parameter";
 export * from "./article";
+export * from "./example-proposal";
 export * from "./history";
 export * from "./invitation";
 export * from "./member";

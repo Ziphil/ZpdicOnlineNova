@@ -46,6 +46,10 @@ export const DICTIONARY_LIMITS = {
   wordProposal: {
     termLength: 200,
     commentLength: 1000
+  },
+  exampleProposal: {
+    translationLength: 500,
+    commentLength: 1000
   }
 } as const;
 

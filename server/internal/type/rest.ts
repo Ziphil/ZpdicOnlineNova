@@ -21,6 +21,7 @@ import type {
   ExampleOffer,
   ExampleOfferParameter,
   ExampleParameter,
+  ExampleProposal,
   ExampleWithDictionary,
   History,
   Invitation,
@@ -206,6 +207,27 @@ type ServerSpecs = {
     request: {number: number, offset?: number, size?: number},
     response: {
       success: WithSize<WordProposal>,
+      error: CustomError<"noSuchDictionary">
+    }
+  },
+  addExampleProposal: {
+    request: WithRecaptcha<{number: number, translation: string, comment?: string}>,
+    response: {
+      success: ExampleProposal,
+      error: CustomError<"noSuchDictionary" | "emptyExampleProposalTranslation" | "invalidExampleProposal">
+    }
+  },
+  discardExampleProposal: {
+    request: {number: number, id: ObjectId},
+    response: {
+      success: ExampleProposal,
+      error: CustomError<"noSuchDictionary" | "noSuchExampleProposal">
+    }
+  },
+  fetchExampleProposals: {
+    request: {number: number, offset?: number, size?: number},
+    response: {
+      success: WithSize<ExampleProposal>,
       error: CustomError<"noSuchDictionary">
     }
   },
