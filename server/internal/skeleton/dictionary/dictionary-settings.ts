@@ -19,7 +19,7 @@ export interface DictionarySettings {
   exampleTitle: string;
   markdownFeatures: Array<MarkdownFeature>;
   enableAdvancedWord: boolean;
-  enableProposal: boolean;
+  enableWordProposal: boolean;
   enableDuplicateName: boolean;
   showVariationPronunciation: boolean;
   showOrdinarySpelling: boolean;

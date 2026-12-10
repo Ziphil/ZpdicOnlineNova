@@ -64,15 +64,15 @@ export const ChangeDictionarySettingsForm = create(
               </CheckableCard>
             </div>
           </ControlContainer>
-        ) : (propertyName === "enableProposal") ? (
+        ) : (propertyName === "enableWordProposal") ? (
           <ControlContainer label={false}>
             <div styleName="card-group">
               <CheckableCard styleName="card">
                 <Radio value="true" {...register("value")}/>
                 <CheckableCardBody styleName="card-body">
                   <div styleName="label">
-                    <div styleName="label-main">{trans("label.enableProposal.true")}</div>
-                    <MultiLineText styleName="label-helper" lineHeight="narrow">{trans("labelHelper.enableProposal.true")}</MultiLineText>
+                    <div styleName="label-main">{trans("label.enableWordProposal.true")}</div>
+                    <MultiLineText styleName="label-helper" lineHeight="narrow">{trans("labelHelper.enableWordProposal.true")}</MultiLineText>
                   </div>
                 </CheckableCardBody>
               </CheckableCard>
@@ -80,8 +80,8 @@ export const ChangeDictionarySettingsForm = create(
                 <Radio value="false" {...register("value")}/>
                 <CheckableCardBody styleName="card-body">
                   <div styleName="label">
-                    <div styleName="label-main">{trans("label.enableProposal.false")}</div>
-                    <MultiLineText styleName="label-helper" lineHeight="narrow">{trans("labelHelper.enableProposal.false")}</MultiLineText>
+                    <div styleName="label-main">{trans("label.enableWordProposal.false")}</div>
+                    <MultiLineText styleName="label-helper" lineHeight="narrow">{trans("labelHelper.enableWordProposal.false")}</MultiLineText>
                   </div>
                 </CheckableCardBody>
               </CheckableCard>

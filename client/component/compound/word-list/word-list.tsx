@@ -65,7 +65,7 @@ export const WordList = create(
                       {trans("button.create")}
                     </Button>
                   )}/>
-                ) : (emptyType === "wordProposal" && dictionary.settings.enableProposal) ? (
+                ) : (emptyType === "wordProposal" && dictionary.settings.enableWordProposal) ? (
                   <AddWordProposalDialog dictionary={dictionary} trigger={(
                     <Button scheme="gray" variant="light">
                       <ButtonIconbag><GeneralIcon icon={faCommentQuestion}/></ButtonIconbag>

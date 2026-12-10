@@ -26,7 +26,7 @@ export namespace DictionarySettingsCreator {
       exampleTitle: raw.exampleTitle ?? "例文",
       markdownFeatures: raw.markdownFeatures as any ?? [],
       enableAdvancedWord: raw.enableAdvancedWord ?? false,
-      enableProposal: raw.enableProposal ?? true,
+      enableWordProposal: raw.enableWordProposal ?? true,
       enableDuplicateName: raw.enableDuplicateName,
       showVariationPronunciation: raw.showVariationPronunciation ?? true,
       showOrdinarySpelling: raw.showOrdinarySpelling ?? false,

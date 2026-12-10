@@ -33,7 +33,7 @@ toast:
         La agordo ŝanĝitas.
       enableAdvancedWord: |-
         La agordo ŝanĝitas.
-      enableProposal: |-
+      enableWordProposal: |-
         La agordo ŝanĝitas.
       enableDuplicateName: |-
         La agordo ŝanĝitas.
@@ -1140,7 +1140,7 @@ changeDictionarySettingsForm:
     enableAdvancedWord:
       true: "Ebligita"
       false: "Malebligita"
-    enableProposal:
+    enableWordProposal:
       true: "Akcepti"
       false: "Ne akcepti"
     enableMarkdown:
@@ -1158,7 +1158,7 @@ changeDictionarySettingsForm:
         Vi povos registri plurajn sekciojn en vorto, ĉiu el kiu enhavas informojn de tradukaĵoj ĝis rilataj vortoj.
       false: >-
         Ĉiu vorto povos nur havi unu sekcion.
-    enableProposal:
+    enableWordProposal:
       true: >-
         Akcepti petojn pri novaj vortoj de aliaj uzantoj.
       false: >-
@@ -1471,7 +1471,7 @@ dictionarySettingGeneralPart:
     paramName: "Identigilo por retadreso"
     explanation: "Priskribo"
     visibility: "Videbleco"
-    enableProposal: "Petoj"
+    enableWordProposal: "Petoj"
     discard: "Forigi"
   description:
     paramName: >-
@@ -1482,7 +1482,7 @@ dictionarySettingGeneralPart:
     visibility: >-
       Se vi agordos tiun al “Nelistigita”, la vortaro ne aperos en listoj de vortaroj.
       Tamen ĉiu kiu scias la retadreson de la paĝo de la vortaro povas ankoraŭ rekte aliri ĝin.
-    enableProposal: >-
+    enableWordProposal: >-
       Vi povas agordi ĉu akcepti petojn de aliaj uzantoj por krei novajn vortojn.
   callout:
     discard: >-

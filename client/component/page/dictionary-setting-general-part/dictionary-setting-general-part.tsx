@@ -51,8 +51,8 @@ export const DictionarySettingGeneralPart = create(
           <ChangeDictionaryVisibilityForm dictionary={dictionary}/>
         </section>
         <section styleName="section">
-          <h3 styleName="heading">{trans("heading.enableProposal")}</h3>
-          <ChangeDictionarySettingsForm dictionary={dictionary} propertyName="enableProposal"/>
+          <h3 styleName="heading">{trans("heading.enableWordProposal")}</h3>
+          <ChangeDictionarySettingsForm dictionary={dictionary} propertyName="enableWordProposal"/>
         </section>
         <section styleName="section">
           <h3 styleName="heading" {...data({danger: true})}>{trans("heading.discard")}</h3>

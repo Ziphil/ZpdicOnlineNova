@@ -33,7 +33,7 @@ toast:
         設定を変更しました。
       enableAdvancedWord: |-
         設定を変更しました。
-      enableProposal: |-
+      enableWordProposal: |-
         設定を変更しました。
       enableDuplicateName: |-
         設定を変更しました。
@@ -1139,7 +1139,7 @@ changeDictionarySettingsForm:
     enableAdvancedWord:
       true: "有効"
       false: "無効"
-    enableProposal:
+    enableWordProposal:
       true: "受け付ける"
       false: "受け付けない"
     enableMarkdown:
@@ -1157,7 +1157,7 @@ changeDictionarySettingsForm:
         訳語から関連語までを 1 つのセクションとして、単語データに複数のセクションを登録できるようになります。
       false: >-
         単語データには 1 つのセクションのみを登録できます。
-    enableProposal:
+    enableWordProposal:
       true: >-
         他のユーザーからの造語依頼を受け付けます。
       false: >-
@@ -1474,7 +1474,7 @@ dictionarySettingGeneralPart:
     paramName: "URL 用識別子"
     explanation: "説明"
     visibility: "公開範囲"
-    enableProposal: "造語依頼"
+    enableWordProposal: "造語依頼"
     discard: "削除"
   description:
     paramName: >-
@@ -1485,7 +1485,7 @@ dictionarySettingGeneralPart:
     visibility: >-
       これを「限定公開」に設定すると、この辞書が辞書一覧に表示されなくなります。
       ただし、辞書ページの URL を知っている人は直接アクセスすることができます。
-    enableProposal: >-
+    enableWordProposal: >-
       他のユーザーからの造語依頼を受け付けるかどうかを設定できます。
   callout:
     discard: >-
