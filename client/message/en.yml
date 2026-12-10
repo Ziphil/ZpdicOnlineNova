@@ -683,6 +683,8 @@ exampleList:
     edit: "Edit"
     discard: "Delete"
     share: "Share"
+    create: "Create"
+    proposal: "Request creation"
     info: "Details"
   table:
     updatedDate: "Updated at"
@@ -997,7 +999,7 @@ wordList:
     share: "Share"
     select: "Revert to this version"
     create: "Create"
-    wordProposal: "Request creation"
+    proposal: "Request creation"
     info: "Details"
   exampleListButton:
     hide: "Hide examples"
@@ -1410,6 +1412,7 @@ dictionaryExamplePart:
     offer: "Today’s sentence"
   button:
     addExample: "Create sentence"
+    addExampleProposal: "Request"
 dictionaryExampleProposalPart:
   button:
     addExampleProposal: "Create request"

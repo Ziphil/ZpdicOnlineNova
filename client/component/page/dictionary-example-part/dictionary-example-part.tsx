@@ -1,9 +1,11 @@
 /* eslint-disable react/jsx-closing-bracket-location */
 
+import {faCommentQuestion} from "@fortawesome/sharp-regular-svg-icons";
 import {ReactElement, useCallback} from "react";
 import {AdditionalProps, Button, ButtonIconbag, GeneralIcon, Indicator, LoadingIcon, SingleLineText, useTrans} from "zographia";
 import {GoogleAdsense} from "/client/component/atom/google-adsense";
 import {fakQuotesCirclePlus} from "/client/component/atom/icon";
+import {AddExampleProposalDialog} from "/client/component/compound/add-example-proposal-dialog";
 import {EditExampleDialog} from "/client/component/compound/edit-example-dialog";
 import {ExampleList} from "/client/component/compound/example-list";
 import {ExampleOfferList} from "/client/component/compound/example-offer-list";
@@ -75,6 +77,13 @@ export const DictionaryExamplePart = create(
                     {trans("button.addExample")}
                   </Button>
                 )}/>
+              ) : (dictionary.settings.enableExampleProposal) ? (
+                <AddExampleProposalDialog dictionary={dictionary} trigger={(
+                  <Button scheme="gray" variant="light">
+                    <ButtonIconbag><GeneralIcon icon={faCommentQuestion}/></ButtonIconbag>
+                    {trans("button.addExampleProposal")}
+                  </Button>
+                )}/>
               ) : (
                 <div/>
               )}
@@ -82,7 +91,13 @@ export const DictionaryExamplePart = create(
                 {(pending) ? <LoadingIcon/> : transNumber(hitSize)}
               </div>
             </div>
-            <ExampleList dictionary={dictionary} examples={hitExamples} pageSpec={{size: 50, hitSize, page: query.page, onPageSet: handlePageSet}} showInfo={true}/>
+            <ExampleList
+              dictionary={dictionary}
+              examples={hitExamples}
+              showInfo={true}
+              emptyType={(canEdit) ? "create" : "proposal"}
+              pageSpec={{size: 50, hitSize, page: query.page, onPageSet: handlePageSet}}
+            />
           </div>
         </div>
       </div>

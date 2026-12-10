@@ -27,7 +27,7 @@ export const WordList = create(
     dictionary: DictionaryWithExecutors,
     words?: Array<Word | OldWord | WordWithExamples>,
     pageSpec: PageSpec,
-    emptyType: "create" | "wordProposal" | "history" | "none",
+    emptyType: "create" | "proposal" | "history" | "none",
     showHeader?: boolean,
     showInfo?: boolean,
     showSelectButton?: boolean,
@@ -65,11 +65,11 @@ export const WordList = create(
                       {trans("button.create")}
                     </Button>
                   )}/>
-                ) : (emptyType === "wordProposal" && dictionary.settings.enableWordProposal) ? (
+                ) : (emptyType === "proposal" && dictionary.settings.enableWordProposal) ? (
                   <AddWordProposalDialog dictionary={dictionary} trigger={(
                     <Button scheme="gray" variant="light">
                       <ButtonIconbag><GeneralIcon icon={faCommentQuestion}/></ButtonIconbag>
-                      {trans("button.wordProposal")}
+                      {trans("button.proposal")}
                     </Button>
                   )}/>
                 ) : null}

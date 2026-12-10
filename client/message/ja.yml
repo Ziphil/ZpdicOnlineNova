@@ -684,6 +684,8 @@ exampleList:
     edit: "編集"
     discard: "削除"
     share: "共有"
+    create: "作成"
+    proposal: "作成依頼"
     info: "詳細"
   table:
     updatedDate: "更新日時"
@@ -997,7 +999,7 @@ wordList:
     share: "共有"
     select: "この版に戻す"
     create: "作成"
-    wordProposal: "単語作成依頼"
+    proposal: "作成依頼"
     info: "詳細"
   exampleListButton:
     hide: "例文を隠す"
@@ -1412,6 +1414,7 @@ dictionaryExamplePart:
     offer: "今日の例文"
   button:
     addExample: "例文を作成"
+    addExampleProposal: "作成依頼"
 dictionaryExampleProposalPart:
   button:
     addExampleProposal: "例文作成依頼"
@@ -1431,7 +1434,7 @@ dictionaryMainPart:
   button:
     addWord: "単語を作成"
     addWordFromTemplate: "テンプレートから単語を作成"
-    addWordProposal: "単語作成依頼"
+    addWordProposal: "作成依頼"
 dictionaryWordProposalPart:
   button:
     addWordProposal: "単語作成依頼"

@@ -683,6 +683,8 @@ exampleList:
     edit: "Redakti"
     discard: "Forigi"
     share: "Kunhavigi"
+    create: "Krei"
+    proposal: "Peti kreadon"
     info: "Detaloj"
   table:
     updatedDate: "Ĝisdatigita je"
@@ -997,7 +999,7 @@ wordList:
     share: "Kunhavigi"
     select: "Reveni al tiu versio"
     create: "Krei"
-    wordProposal: "Peti kreadon"
+    proposal: "Peti kreadon"
     info: "Detaloj"
   exampleListButton:
     hide: "Kaŝi frazojn"
@@ -1410,6 +1412,7 @@ dictionaryExamplePart:
     offer: "Hodiaŭa frazo"
   button:
     addExample: "Krei frazon"
+    addExampleProposal: "Peti"
 dictionaryExampleProposalPart:
   button:
     addExampleProposal: "Krei peton"
