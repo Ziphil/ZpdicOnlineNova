@@ -3,7 +3,7 @@
 import {DateString, ObjectId} from "/server/internal/skeleton/common";
 
 
-export interface Proposal {
+export interface WordProposal {
 
   id: ObjectId;
   term: string;

@@ -7,21 +7,21 @@ import {useCommonAlert} from "/client/component/atom/common-alert";
 import {invalidateResponses, useRequest} from "/client/hook/request";
 import {useToast} from "/client/hook/toast";
 import {switchResponse} from "/client/util/response";
-import {Dictionary, Proposal} from "/server/internal/skeleton";
+import {Dictionary, WordProposal} from "/server/internal/skeleton";
 
 
-export function useDiscardProposal(dictionary: Dictionary, proposal: Proposal): () => void {
-  const {trans} = useTrans("proposalList");
+export function useDiscardWordProposal(dictionary: Dictionary, proposal: WordProposal): () => void {
+  const {trans} = useTrans("wordProposalList");
   const request = useRequest();
   const openAlert = useCommonAlert();
   const {dispatchSuccessToast} = useToast();
   const doRequest = useCallback(async function (): Promise<void> {
     const number = dictionary.number;
     const id = proposal.id;
-    const response = await request("discardProposal", {number, id});
+    const response = await request("discardWordProposal", {number, id});
     await switchResponse(response, async () => {
-      await invalidateResponses("fetchProposals", (query) => query.number === dictionary.number);
-      dispatchSuccessToast("discardProposal");
+      await invalidateResponses("fetchWordProposals", (query) => query.number === dictionary.number);
+      dispatchSuccessToast("discardWordProposal");
     });
   }, [dictionary.number, proposal.id, request, dispatchSuccessToast]);
   const execute = useCallback(function (): void {

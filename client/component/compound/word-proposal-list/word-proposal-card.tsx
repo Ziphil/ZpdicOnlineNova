@@ -6,27 +6,27 @@ import {ReactElement, useMemo} from "react";
 import {AdditionalProps, Button, ButtonIconbag, Card, CardBody, CardFooter, GeneralIcon, MultiLineText, useTrans} from "zographia";
 import {EditWordDialog} from "/client/component/compound/edit-word-dialog";
 import {create} from "/client/component/create";
-import {DictionaryWithExecutors, EditableWord, Proposal} from "/server/internal/skeleton";
-import {useDiscardProposal} from "./proposal-card-hook";
+import {DictionaryWithExecutors, EditableWord, WordProposal} from "/server/internal/skeleton";
+import {useDiscardWordProposal} from "./word-proposal-card-hook";
 
 
-export const ProposalCard = create(
-  require("./proposal-card.scss"), "ProposalCard",
+export const WordProposalCard = create(
+  require("./word-proposal-card.scss"), "WordProposalCard",
   function ({
     dictionary,
     proposal,
     ...rest
   }: {
     dictionary: DictionaryWithExecutors,
-    proposal: Proposal,
+    proposal: WordProposal,
     className?: string
   } & AdditionalProps): ReactElement {
 
-    const {trans, transDate} = useTrans("proposalList");
+    const {trans, transDate} = useTrans("wordProposalList");
 
     const word = useMemo(() => getWord(proposal), [proposal]);
 
-    const discardProposal = useDiscardProposal(dictionary, proposal);
+    const discardProposal = useDiscardWordProposal(dictionary, proposal);
 
     return (
       <Card styleName="root" {...rest}>
@@ -62,7 +62,7 @@ export const ProposalCard = create(
 );
 
 
-function getWord(proposal: Proposal): EditableWord {
+function getWord(proposal: WordProposal): EditableWord {
   const word = {
     number: null,
     spelling: "",

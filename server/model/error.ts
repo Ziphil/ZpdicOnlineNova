@@ -31,7 +31,7 @@ export const LIMIT_ERROR_TYPES = [
   "articleCountExceeded",
   "articleSizeExceeded",
   "invalidArticle",
-  "invalidProposal"
+  "invalidWordProposal"
 ] as const;
 export type LimitErrorType = LiteralType<typeof LIMIT_ERROR_TYPES>;
 export const LimitErrorTypeUtil = LiteralUtilType.create(LIMIT_ERROR_TYPES);

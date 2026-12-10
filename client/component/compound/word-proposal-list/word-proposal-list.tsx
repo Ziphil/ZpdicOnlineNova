@@ -3,12 +3,12 @@
 import {ReactElement} from "react";
 import {AdditionalProps, List, ListBody, ListEmptyView, ListLoadingView, ListPagination, PageSpec, useTrans} from "zographia";
 import {create} from "/client/component/create";
-import {DictionaryWithExecutors, Proposal} from "/server/internal/skeleton";
-import {ProposalCard} from "./proposal-card";
+import {DictionaryWithExecutors, WordProposal} from "/server/internal/skeleton";
+import {WordProposalCard} from "./word-proposal-card";
 
 
-export const ProposalList = create(
-  require("./proposal-list.scss"), "ProposalList",
+export const WordProposalList = create(
+  require("./word-proposal-list.scss"), "WordProposalList",
   function ({
     dictionary,
     proposals,
@@ -16,17 +16,17 @@ export const ProposalList = create(
     ...rest
   }: {
     dictionary: DictionaryWithExecutors,
-    proposals: Array<Proposal>,
+    proposals: Array<WordProposal>,
     pageSpec: PageSpec,
     className?: string
   } & AdditionalProps): ReactElement {
 
-    const {trans} = useTrans("proposalList");
+    const {trans} = useTrans("wordProposalList");
 
     return (
       <List styleName="root" items={proposals} pageSpec={pageSpec} {...rest}>
         <ListBody styleName="body">
-          {(proposal) => <ProposalCard key={proposal.id} dictionary={dictionary} proposal={proposal}/>}
+          {(proposal) => <WordProposalCard key={proposal.id} dictionary={dictionary} proposal={proposal}/>}
           <ListLoadingView styleName="loading"/>
           <ListEmptyView styleName="loading">
             {trans("empty")}

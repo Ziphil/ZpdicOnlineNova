@@ -75,9 +75,9 @@ toast:
       The article has been edited.
     discardArticle: |-
       The article has been deleted.
-    addProposal: |-
+    addWordProposal: |-
       A new request has been sent.
-    discardProposal: |-
+    discardWordProposal: |-
       The request has been deleted.
     addResource: |-
       An image has been uploaded.
@@ -229,11 +229,11 @@ toast:
       This invitation does not exist.
     noSuchMember: |-
       The user does not have the permission.
-    emptyProposalName: |-
+    emptyWordProposalName: |-
       The word to request is empty.
-    noSuchProposal: |-
+    noSuchWordProposal: |-
       This request does not exist.
-    invalidProposal: |-
+    invalidWordProposal: |-
       One of the fields of the request exceeds its limit.
     emptyContactText: |-
       The message is empty.
@@ -337,7 +337,7 @@ wordTypeSelect:
     regular: "Regex"
 
 # compound
-addProposalDialog:
+addWordProposalDialog:
   heading: "Request word creation"
   label:
     name: "Word"
@@ -456,7 +456,7 @@ dictionaryHeader:
     article: "Articles"
     resource: "Images"
     information: "Details"
-    proposal: "Requests"
+    wordProposal: "Requests"
     setting: "Settings"
   table:
     updatedDate: "Updated at"
@@ -471,7 +471,7 @@ dictionaryHeader:
     addArticle:
       long: "Create article"
       short: "Article"
-    addProposal: "Request"
+    addWordProposal: "Request"
     download: "Download"
   userCount: "<plus>+</plus>{count, number}"
 dictionaryList:
@@ -784,7 +784,7 @@ orderModeSelect:
   custom: "Custom"
   updatedDate: "Update time"
   createdDate: "Creation time"
-proposalList:
+wordProposalList:
   empty: "No words are requested"
   button:
     add: "Create"
@@ -962,7 +962,7 @@ wordList:
     share: "Share"
     select: "Revert to this version"
     create: "Create"
-    proposal: "Request creation"
+    wordProposal: "Request creation"
     info: "Details"
   exampleListButton:
     hide: "Hide examples"
@@ -1382,10 +1382,10 @@ dictionaryMainPart:
   button:
     addWord: "Create word"
     addWordFromTemplate: "Create word from template"
-    addProposal: "Request"
-dictionaryProposalPart:
+    addWordProposal: "Request"
+dictionaryWordProposalPart:
   button:
-    addProposal: "Create request"
+    addWordProposal: "Create request"
 dictionaryResourcePart:
   explanation: >-
     You can use the uploaded images in the description of the dictionary and the content of words.

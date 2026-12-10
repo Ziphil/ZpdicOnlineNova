@@ -43,7 +43,7 @@ export const DICTIONARY_LIMITS = {
   templateWord: {
     titleLength: 100
   },
-  proposal: {
+  wordProposal: {
     termLength: 200,
     commentLength: 1000
   }

@@ -75,9 +75,9 @@ toast:
       記事を編集しました。
     discardArticle: |-
       記事を削除しました。
-    addProposal: |-
+    addWordProposal: |-
       造語依頼を行いました。
-    discardProposal: |-
+    discardWordProposal: |-
       造語依頼を削除しました。
     addResource: |-
       画像をアップロードしました。
@@ -229,11 +229,11 @@ toast:
       この招待は存在しません。
     noSuchMember: |-
       そのユーザーは権限を保有していません。
-    emptyProposalName: |-
+    emptyWordProposalName: |-
       造語依頼する単語が空です。
-    noSuchProposal: |-
+    noSuchWordProposal: |-
       その造語依頼は存在しません。
-    invalidProposal: |-
+    invalidWordProposal: |-
       造語依頼のいずれかの項目が上限を超えています。
     emptyContactText: |-
       お問い合わせ内容が空です。
@@ -337,7 +337,7 @@ wordTypeSelect:
     regular: "正規"
 
 # compound
-addProposalDialog:
+addWordProposalDialog:
   heading: "造語依頼"
   label:
     name: "単語"
@@ -457,7 +457,7 @@ dictionaryHeader:
     article: "記事"
     resource: "画像"
     information: "詳細情報"
-    proposal: "造語依頼"
+    wordProposal: "造語依頼"
     setting: "設定"
   table:
     updatedDate: "更新日時"
@@ -472,7 +472,7 @@ dictionaryHeader:
     addArticle: 
       long: "記事を作成"
       short: "記事"
-    addProposal: "造語依頼"
+    addWordProposal: "造語依頼"
     download: "ダウンロード"
   userCount: "<plus>+</plus>{count, number}"
 dictionaryList:
@@ -785,7 +785,7 @@ orderModeSelect:
   custom: "独自順"
   updatedDate: "更新日時"
   createdDate: "作成日時"
-proposalList:
+wordProposalList:
   empty: "造語依頼はされていません"
   button:
     add: "造語"
@@ -962,7 +962,7 @@ wordList:
     share: "共有"
     select: "この版に戻す"
     create: "作成"
-    proposal: "造語依頼"
+    wordProposal: "造語依頼"
     info: "詳細"
   exampleListButton:
     hide: "例文を隠す"
@@ -1384,10 +1384,10 @@ dictionaryMainPart:
   button:
     addWord: "単語を作成"
     addWordFromTemplate: "テンプレートから単語を作成"
-    addProposal: "造語依頼"
-dictionaryProposalPart:
+    addWordProposal: "造語依頼"
+dictionaryWordProposalPart:
   button:
-    addProposal: "造語依頼"
+    addWordProposal: "造語依頼"
 dictionaryResourcePart:
   explanation: >-
     アップロードした画像は、辞書の説明欄や単語の内容欄で使用することができます。

@@ -5,7 +5,7 @@ import {ReactElement, useCallback} from "react";
 import {AdditionalProps, Button, ButtonIconbag, GeneralIcon, LoadingIcon, useTrans} from "zographia";
 import {GoogleAdsense} from "/client/component/atom/google-adsense";
 import {Markdown} from "/client/component/atom/markdown";
-import {AddProposalDialog} from "/client/component/compound/add-proposal-dialog";
+import {AddWordProposalDialog} from "/client/component/compound/add-word-proposal-dialog";
 import {SearchWordForm} from "/client/component/compound/search-word-form";
 import {SuggestionCard} from "/client/component/compound/suggestion-card";
 import {WordList} from "/client/component/compound/word-list";
@@ -68,10 +68,10 @@ export const DictionaryMainPart = create(
               {(authorities?.includes("edit")) ? (
                 <AddWordButton dictionary={dictionary}/>
               ) : (dictionary.settings.enableProposal) ? (
-                <AddProposalDialog dictionary={dictionary} trigger={(
+                <AddWordProposalDialog dictionary={dictionary} trigger={(
                   <Button scheme="gray" variant="light">
                     <ButtonIconbag><GeneralIcon icon={faCommentQuestion}/></ButtonIconbag>
-                    {trans("button.addProposal")}
+                    {trans("button.addWordProposal")}
                   </Button>
                 )}/>
               ) : (
@@ -86,7 +86,7 @@ export const DictionaryMainPart = create(
               dictionary={dictionary}
               words={hitWords}
               showInfo={true}
-              emptyType={(hitSuggestions.length > 0) ? "none" : (authorities?.includes("edit")) ? "create" : "proposal"}
+              emptyType={(hitSuggestions.length > 0) ? "none" : (authorities?.includes("edit")) ? "create" : "wordProposal"}
               pageSpec={{size: 50, hitSize, page: query.page, onPageSet: handlePageSet}}
             />
           </div>

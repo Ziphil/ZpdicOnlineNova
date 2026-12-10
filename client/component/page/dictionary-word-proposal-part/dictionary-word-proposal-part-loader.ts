@@ -5,7 +5,7 @@ import {fetchResponse} from "/client/hook/request";
 import {ResponseError} from "/client/util/response-error";
 
 
-export async function loadDictionaryProposalPart({params}: LoaderFunctionArgs): Promise<null> {
+export async function loadDictionaryWordProposalPart({params}: LoaderFunctionArgs): Promise<null> {
   const {identifier} = params;;
   if (identifier !== undefined) {
     try {

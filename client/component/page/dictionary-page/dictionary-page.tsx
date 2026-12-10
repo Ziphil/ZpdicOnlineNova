@@ -62,7 +62,7 @@ function getTabValue(tabPath: string | undefined): DictionaryHeaderTabValue {
   } else if (tabPath === "info") {
     return "information";
   } else if (tabPath === "requests") {
-    return "proposal";
+    return "wordProposal";
   } else if (tabPath === "settings") {
     return "setting";
   } else {

@@ -12,41 +12,41 @@ import {DICTIONARY_LIMITS} from "/server/model/constant";
 
 
 const SCHEMA = object({
-  name: string().max(DICTIONARY_LIMITS.proposal.termLength, "nameTooLong").required("nameRequired"),
-  comment: string().max(DICTIONARY_LIMITS.proposal.commentLength, "commentTooLong")
+  name: string().max(DICTIONARY_LIMITS.wordProposal.termLength, "nameTooLong").required("nameRequired"),
+  comment: string().max(DICTIONARY_LIMITS.wordProposal.commentLength, "commentTooLong")
 });
 const DEFAULT_VALUE = {
   name: ""
 } satisfies FormValue;
 type FormValue = Asserts<typeof SCHEMA>;
 
-export type AddProposalSpec = {
+export type AddWordProposalSpec = {
   form: UseFormReturn<FormValue>,
   handleSubmit: (event: BaseSyntheticEvent, onSubmit?: () => unknown) => Promise<void>
 };
 
-export function useAddProposal(dictionary: Dictionary): AddProposalSpec {
+export function useAddWordProposal(dictionary: Dictionary): AddWordProposalSpec {
   const form = useForm<FormValue>(SCHEMA, DEFAULT_VALUE, {});
   const request = useRequest();
   const {dispatchSuccessToast} = useToast();
   const handleSubmit = useCallback(async function (event: BaseSyntheticEvent, onSubmit?: () => unknown): Promise<void> {
     form.handleSubmit(async (value) => {
-      const response = await request("addProposal", getQuery(dictionary, value), {useRecaptcha: true});
+      const response = await request("addWordProposal", getQuery(dictionary, value), {useRecaptcha: true});
       await switchResponse(response, async () => {
-        await invalidateResponses("fetchProposals", (query) => query.number === dictionary.number);
+        await invalidateResponses("fetchWordProposals", (query) => query.number === dictionary.number);
         await onSubmit?.();
-        dispatchSuccessToast("addProposal");
+        dispatchSuccessToast("addWordProposal");
       });
     })(event);
   }, [dictionary, request, form, dispatchSuccessToast]);
   return {form, handleSubmit};
 }
 
-function getQuery(dictionary: Dictionary, value: FormValue): Omit<RequestData<"addProposal">, "recaptchaToken"> {
+function getQuery(dictionary: Dictionary, value: FormValue): Omit<RequestData<"addWordProposal">, "recaptchaToken"> {
   const query = {
     number: dictionary.number,
     name: value.name,
     comment: value.comment
-  } satisfies Omit<RequestData<"addProposal">, "recaptchaToken">;
+  } satisfies Omit<RequestData<"addWordProposal">, "recaptchaToken">;
   return query;
 }

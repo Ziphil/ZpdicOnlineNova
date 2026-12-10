@@ -20,11 +20,11 @@ import {ControlErrorMessage} from "/client/component/atom/control-container";
 import {create} from "/client/component/create";
 import {useDialogOpen} from "/client/hook/dialog";
 import {DictionaryWithExecutors} from "/server/internal/skeleton";
-import {useAddProposal} from "./add-proposal-dialog-hook";
+import {useAddWordProposal} from "./add-word-proposal-dialog-hook";
 
 
-export const AddProposalDialog = create(
-  require("./add-proposal-dialog.scss"), "AddProposalDialog",
+export const AddWordProposalDialog = create(
+  require("./add-word-proposal-dialog.scss"), "AddWordProposalDialog",
   function ({
     dictionary,
     trigger,
@@ -35,9 +35,9 @@ export const AddProposalDialog = create(
     className?: string
   }): ReactElement {
 
-    const {trans} = useTrans("addProposalDialog");
+    const {trans} = useTrans("addWordProposalDialog");
 
-    const {form, handleSubmit} = useAddProposal(dictionary);
+    const {form, handleSubmit} = useAddWordProposal(dictionary);
     const {open, setOpen, openDialog, handleSubmitAndClose} = useDialogOpen({handleSubmit, onOpen: form.resetAll});
     const {register, getFieldState, formState: {errors}} = form;
 

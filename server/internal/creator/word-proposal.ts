@@ -2,22 +2,22 @@
 
 import type {
   ObjectId,
-  Proposal as ProposalSkeleton
+  WordProposal as WordProposalSkeleton
 } from "/server/internal/skeleton";
 import {
-  Proposal
+  WordProposal
 } from "/server/model";
 
 
-export namespace ProposalCreator {
+export namespace WordProposalCreator {
 
-  export function skeletonize(raw: Proposal): ProposalSkeleton {
+  export function skeletonize(raw: WordProposal): WordProposalSkeleton {
     const skeleton = {
       id: raw.id.toString() as ObjectId,
       term: raw.name,
       comment: raw.comment ?? "",
       createdDate: raw.createdDate.toISOString()
-    } satisfies ProposalSkeleton;
+    } satisfies WordProposalSkeleton;
     return skeleton;
   }
 

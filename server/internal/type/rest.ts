@@ -29,7 +29,6 @@ import type {
   NormalWordParameter,
   Notification,
   ObjectId,
-  Proposal,
   Relation,
   Suggestion,
   User,
@@ -37,6 +36,7 @@ import type {
   UserWithDetail,
   Word,
   WordParameter,
+  WordProposal,
   WordSpellingFrequencies,
   WordWithDictionary,
   WordWithExamples
@@ -188,24 +188,24 @@ type ServerSpecs = {
       error: CustomError<"noSuchDictionary" | "noSuchArticle" | "dictionarySaving">
     }
   },
-  addProposal: {
+  addWordProposal: {
     request: WithRecaptcha<{number: number, name: string, comment?: string}>,
     response: {
-      success: Proposal,
-      error: CustomError<"noSuchDictionary" | "emptyProposalName" | "invalidProposal">
+      success: WordProposal,
+      error: CustomError<"noSuchDictionary" | "emptyWordProposalName" | "invalidWordProposal">
     }
   },
-  discardProposal: {
+  discardWordProposal: {
     request: {number: number, id: ObjectId},
     response: {
-      success: Proposal,
-      error: CustomError<"noSuchDictionary" | "noSuchProposal">
+      success: WordProposal,
+      error: CustomError<"noSuchDictionary" | "noSuchWordProposal">
     }
   },
-  fetchProposals: {
+  fetchWordProposals: {
     request: {number: number, offset?: number, size?: number},
     response: {
-      success: WithSize<Proposal>,
+      success: WithSize<WordProposal>,
       error: CustomError<"noSuchDictionary">
     }
   },

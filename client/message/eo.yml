@@ -75,9 +75,9 @@ toast:
       La artikolo redaktitas.
     discardArticle: |-
       La artikolo forigitas.
-    addProposal: |-
+    addWordProposal: |-
       Nova peto kreitas.
-    discardProposal: |-
+    discardWordProposal: |-
       La peto forigitas.
     addResource: |-
       La bildo alŝutitas.
@@ -229,11 +229,11 @@ toast:
       Ne ekzistas tiu invito.
     noSuchMember: |-
       La uzanto ne havas la permeson.
-    emptyProposalName: |-
+    emptyWordProposalName: |-
       La vorto por peti estas malplena.
-    noSuchProposal: |-
+    noSuchWordProposal: |-
       Ne ekzistas tiu peto.
-    invalidProposal: |-
+    invalidWordProposal: |-
       Iu kampo de la peto superas sian limon.
     emptyContactText: |-
       La mesaĝo estas malplena.
@@ -337,7 +337,7 @@ wordTypeSelect:
     regular: "Regesp"
 
 # compound
-addProposalDialog:
+addWordProposalDialog:
   heading: "Peti kreadon de vorto"
   label:
     name: "Vorto"
@@ -456,7 +456,7 @@ dictionaryHeader:
     article: "Artikoloj"
     resource: "Bildoj"
     information: "Detaloj"
-    proposal: "Petoj"
+    wordProposal: "Petoj"
     setting: "Agordoj"
   table:
     updatedDate: "Ĝisdatigita je"
@@ -471,7 +471,7 @@ dictionaryHeader:
     addArticle: 
       long: "Krei artikolon"
       short: "Artikolo"
-    addProposal: "Peti"
+    addWordProposal: "Peti"
     download: "Elŝuti"
   userCount: "<plus>+</plus>{count, number}"
 dictionaryList:
@@ -784,7 +784,7 @@ orderModeSelect:
   custom: "Propra ordo"
   updatedDate: "Ĝisdatigado"
   createdDate: "Kreado"
-proposalList:
+wordProposalList:
   empty: "Neniuj vortoj estas petitaj"
   button:
     add: "Krei"
@@ -962,7 +962,7 @@ wordList:
     share: "Kunhavigi"
     select: "Reveni al tiu versio"
     create: "Krei"
-    proposal: "Peti kreadon"
+    wordProposal: "Peti kreadon"
     info: "Detaloj"
   exampleListButton:
     hide: "Kaŝi frazojn"
@@ -1382,10 +1382,10 @@ dictionaryMainPart:
   button:
     addWord: "Krei vorton"
     addWordFromTemplate: "Krei vorton de ŝablono"
-    addProposal: "Peti"
-dictionaryProposalPart:
+    addWordProposal: "Peti"
+dictionaryWordProposalPart:
   button:
-    addProposal: "Krei peton"
+    addWordProposal: "Krei peton"
 dictionaryResourcePart:
   explanation: >-
     Vi povas uzi la alŝutitajn bildojn en la priskribo de la vortaro kaj la enhavoj de vortoj.
