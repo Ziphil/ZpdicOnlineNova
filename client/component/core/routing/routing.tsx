@@ -23,6 +23,7 @@ const router = createBrowserRouter(createRoutesFromElements(
       <Route path="requests" lazy={() => import("/client/component/page/dictionary-proposal-part")}>
         <Route index={true} lazy={() => import("/client/component/page/dictionary-word-proposal-part")}/>
         <Route path="words" lazy={() => import("/client/component/page/dictionary-word-proposal-part")}/>
+        <Route path="sentences" lazy={() => import("/client/component/page/dictionary-example-proposal-part")}/>
       </Route>
       <Route path="settings" lazy={() => import("/client/component/page/dictionary-setting-part")}>
         <Route index={true} lazy={() => import("/client/component/page/dictionary-setting-general-part")}/>

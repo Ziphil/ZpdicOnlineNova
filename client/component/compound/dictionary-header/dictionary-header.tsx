@@ -30,7 +30,9 @@ export const DictionaryHeader = create(
 
     const [authorities] = useSuspenseResponse("fecthMyDictionaryAuthorities", {identifier: dictionary.number});
 
-    const [[, proposalSize] = []] = useResponse("fetchWordProposals", {number: dictionary.number, size: 1, offset: 0});
+    const [[, wordProposalSize] = []] = useResponse("fetchWordProposals", {number: dictionary.number, size: 1, offset: 0});
+    const [[, exampleProposalSize] = []] = useResponse("fetchExampleProposals", {number: dictionary.number, size: 1, offset: 0});
+    const proposalSize = (wordProposalSize ?? 0) + (exampleProposalSize ?? 0);
 
     const match = useMatch("/dictionary/:identifier/:tabPath?/:subTabPath?");
 
@@ -52,7 +54,7 @@ export const DictionaryHeader = create(
               {trans("tab.article")}
             </LinkTab>
             {(authorities.includes("edit")) && (
-              <Indicator styleName="indicator" scheme="secondary" disabled={(proposalSize === undefined || proposalSize <= 0) || tabValue === "proposal"} animate={true}>
+              <Indicator styleName="indicator" scheme="secondary" disabled={proposalSize <= 0 || tabValue === "proposal"} animate={true}>
                 <LinkTab value="proposal" href={`/dictionary/${match?.params.identifier}/requests`}>
                   <TabIconbag><GeneralIcon icon={faListCheck}/></TabIconbag>
                   {trans("tab.proposal")}

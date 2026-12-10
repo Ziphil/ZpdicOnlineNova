@@ -79,6 +79,10 @@ toast:
       A new request has been sent.
     discardWordProposal: |-
       The request has been deleted.
+    addExampleProposal: |-
+      A new request has been sent.
+    discardExampleProposal: |-
+      The request has been deleted.
     addResource: |-
       An image has been uploaded.
     discardResource: |-
@@ -235,6 +239,12 @@ toast:
       This request does not exist.
     invalidWordProposal: |-
       One of the fields of the request exceeds its limit.
+    emptyExampleProposalTranslation: |-
+      The translation to request is empty.
+    noSuchExampleProposal: |-
+      This request does not exist.
+    invalidExampleProposal: |-
+      One of the fields of the request exceeds its limit.
     emptyContactText: |-
       The message is empty.
     administratorNotFound: |-
@@ -337,6 +347,20 @@ wordTypeSelect:
     regular: "Regex"
 
 # compound
+addExampleProposalDialog:
+  heading: "Request sentence creation"
+  label:
+    translation: "Translation"
+    comment: "Comment"
+  button:
+    confirm: "Confirm"
+  error:
+    translationRequired: >-
+      Enter the translation of the sentence to request.
+    translationTooLong: >-
+      The translation must be at most 500 characters long.
+    commentTooLong: >-
+      The comment must be at most 1,000 characters long.
 addWordProposalDialog:
   heading: "Request word creation"
   label:
@@ -678,6 +702,17 @@ examplePopover:
   button:
     edit: "Edit"
     detail: "Detail"
+exampleProposalList:
+  empty: "No sentences are requested"
+  button:
+    add: "Create"
+    discard: "Delete"
+  dialog:
+    discard:
+      message: >-
+        This request will be deleted permanently.
+        Are you really sure?
+      confirm: "Delete"
 executeAkrantiainDialog:
   label:
     source: "Source code"
@@ -1375,6 +1410,9 @@ dictionaryExamplePart:
     offer: "Today’s sentence"
   button:
     addExample: "Create sentence"
+dictionaryExampleProposalPart:
+  button:
+    addExampleProposal: "Create request"
 dictionaryInformationPart:
   heading:
     history: "Word count history"
@@ -1397,7 +1435,8 @@ dictionaryWordProposalPart:
     addWordProposal: "Create request"
 dictionaryProposalPart:
   tab:
-    word: "Word requests"
+    word: "Words"
+    example: "Sentences"
 dictionaryResourcePart:
   explanation: >-
     You can use the uploaded images in the description of the dictionary and the content of words.

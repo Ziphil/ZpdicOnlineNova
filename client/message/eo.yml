@@ -79,6 +79,10 @@ toast:
       Nova peto kreitas.
     discardWordProposal: |-
       La peto forigitas.
+    addExampleProposal: |-
+      Nova peto kreitas.
+    discardExampleProposal: |-
+      La peto forigitas.
     addResource: |-
       La bildo alŝutitas.
     discardResource: |-
@@ -235,6 +239,12 @@ toast:
       Ne ekzistas tiu peto.
     invalidWordProposal: |-
       Iu kampo de la peto superas sian limon.
+    emptyExampleProposalTranslation: |-
+      La traduko por peti estas malplena.
+    noSuchExampleProposal: |-
+      Ne ekzistas tiu peto.
+    invalidExampleProposal: |-
+      Iu kampo de la peto superas sian limon.
     emptyContactText: |-
       La mesaĝo estas malplena.
     administratorNotFound: |-
@@ -337,6 +347,20 @@ wordTypeSelect:
     regular: "Regesp"
 
 # compound
+addExampleProposalDialog:
+  heading: "Peti kreadon de frazo"
+  label:
+    translation: "Traduko"
+    comment: "Komento"
+  button:
+    confirm: "Konfirmi"
+  error:
+    translationRequired: >-
+      Enigu la tradukon de la frazo kies kreadon vi petas.
+    translationTooLong: >-
+      La traduko devas enhavi maksimume 500 signojn.
+    commentTooLong: >-
+      La komento devas enhavi maksimume 1,000 signojn.
 addWordProposalDialog:
   heading: "Peti kreadon de vorto"
   label:
@@ -678,6 +702,17 @@ examplePopover:
   button:
     edit: "Redakti"
     detail: "Detalo"
+exampleProposalList:
+  empty: "Neniuj frazoj estas petitaj"
+  button:
+    add: "Krei"
+    discard: "Forigi"
+  dialog:
+    discard:
+      message: >-
+        Tiu peto estos forigita konstante.
+        Ĉu vi vere certas?
+      confirm: "Forigi"
 executeAkrantiainDialog:
   label:
     source: "Fontkodo"
@@ -1375,6 +1410,9 @@ dictionaryExamplePart:
     offer: "Hodiaŭa frazo"
   button:
     addExample: "Krei frazon"
+dictionaryExampleProposalPart:
+  button:
+    addExampleProposal: "Krei peton"
 dictionaryInformationPart:
   heading:
     history: "Historio de nombro da vortoj"
@@ -1397,7 +1435,8 @@ dictionaryWordProposalPart:
     addWordProposal: "Krei peton"
 dictionaryProposalPart:
   tab:
-    word: "Petoj pri vortoj"
+    word: "Vortoj"
+    example: "Frazoj"
 dictionaryResourcePart:
   explanation: >-
     Vi povas uzi la alŝutitajn bildojn en la priskribo de la vortaro kaj la enhavoj de vortoj.

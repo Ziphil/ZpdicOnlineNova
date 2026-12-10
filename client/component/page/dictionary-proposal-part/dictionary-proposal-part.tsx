@@ -1,6 +1,6 @@
 //
 
-import {faNote} from "@fortawesome/sharp-regular-svg-icons";
+import {faNote, faQuotes} from "@fortawesome/sharp-regular-svg-icons";
 import {ReactElement} from "react";
 import {Outlet, useMatch} from "react-router";
 import {AdditionalProps, GeneralIcon, TabIconbag, TabList, useTrans} from "zographia";
@@ -28,6 +28,10 @@ export const DictionaryProposalPart = create(
             <TabIconbag><GeneralIcon icon={faNote}/></TabIconbag>
             {trans("tab.word")}
           </LinkTab>
+          <LinkTab value="example" href={`/dictionary/${match?.params.identifier}/requests/sentences`}>
+            <TabIconbag><GeneralIcon icon={faQuotes}/></TabIconbag>
+            {trans("tab.example")}
+          </LinkTab>
         </TabList>
         <Outlet/>
       </div>
@@ -40,6 +44,8 @@ export const DictionaryProposalPart = create(
 function getTabValue(tabPath: string | undefined): string | null {
   if (tabPath === undefined || tabPath === "words") {
     return "word";
+  } else if (tabPath === "sentences") {
+    return "example";
   } else {
     return null;
   }

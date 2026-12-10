@@ -76,9 +76,13 @@ toast:
     discardArticle: |-
       記事を削除しました。
     addWordProposal: |-
-      造語依頼を行いました。
+      単語作成依頼を行いました。
     discardWordProposal: |-
-      造語依頼を削除しました。
+      単語作成依頼を削除しました。
+    addExampleProposal: |-
+      例文作成依頼を行いました。
+    discardExampleProposal: |-
+      例文作成依頼を削除しました。
     addResource: |-
       画像をアップロードしました。
     discardResource: |-
@@ -230,11 +234,17 @@ toast:
     noSuchMember: |-
       そのユーザーは権限を保有していません。
     emptyWordProposalName: |-
-      造語依頼する単語が空です。
+      単語作成依頼する単語が空です。
     noSuchWordProposal: |-
-      その造語依頼は存在しません。
+      その単語作成依頼は存在しません。
     invalidWordProposal: |-
-      造語依頼のいずれかの項目が上限を超えています。
+      単語作成依頼のいずれかの項目が上限を超えています。
+    emptyExampleProposalTranslation: |-
+      例文作成依頼する訳文が空です。
+    noSuchExampleProposal: |-
+      その例文作成依頼は存在しません。
+    invalidExampleProposal: |-
+      例文作成依頼のいずれかの項目が上限を超えています。
     emptyContactText: |-
       お問い合わせ内容が空です。
     administratorNotFound: |-
@@ -337,8 +347,22 @@ wordTypeSelect:
     regular: "正規"
 
 # compound
+addExampleProposalDialog:
+  heading: "例文作成依頼"
+  label:
+    translation: "訳文"
+    comment: "コメント"
+  button:
+    confirm: "決定"
+  error:
+    translationRequired: >-
+      訳文を入力してください。
+    translationTooLong: >-
+      訳文は 500 文字以内で入力してください。
+    commentTooLong: >-
+      コメントは 1,000 文字以内で入力してください。
 addWordProposalDialog:
-  heading: "造語依頼"
+  heading: "単語作成依頼"
   label:
     name: "単語"
     comment: "コメント"
@@ -472,7 +496,7 @@ dictionaryHeader:
     addArticle: 
       long: "記事を作成"
       short: "記事"
-    addWordProposal: "造語依頼"
+    addWordProposal: "単語作成依頼"
     download: "ダウンロード"
   userCount: "<plus>+</plus>{count, number}"
 dictionaryList:
@@ -679,6 +703,17 @@ examplePopover:
   button:
     edit: "編集"
     detail: "詳細"
+exampleProposalList:
+  empty: "例文作成依頼はされていません"
+  button:
+    add: "作成"
+    discard: "削除"
+  dialog:
+    discard:
+      message: >-
+        この例文作成依頼を削除します。
+        本当によろしいですか?
+      confirm: "削除"
 executeAkrantiainDialog:
   label:
     source: "ソースコード"
@@ -786,14 +821,14 @@ orderModeSelect:
   updatedDate: "更新日時"
   createdDate: "作成日時"
 wordProposalList:
-  empty: "造語依頼はされていません"
+  empty: "単語作成依頼はされていません"
   button:
-    add: "造語"
+    add: "作成"
     discard: "削除"
   dialog:
     discard:
       message: >-
-        この造語依頼を削除します。
+        この単語作成依頼を削除します。
         本当によろしいですか?
       confirm: "削除"
 registerForm:
@@ -962,7 +997,7 @@ wordList:
     share: "共有"
     select: "この版に戻す"
     create: "作成"
-    wordProposal: "造語依頼"
+    wordProposal: "単語作成依頼"
     info: "詳細"
   exampleListButton:
     hide: "例文を隠す"
@@ -1377,6 +1412,9 @@ dictionaryExamplePart:
     offer: "今日の例文"
   button:
     addExample: "例文を作成"
+dictionaryExampleProposalPart:
+  button:
+    addExampleProposal: "例文作成依頼"
 dictionaryInformationPart:
   heading:
     history: "単語数推移"
@@ -1393,13 +1431,14 @@ dictionaryMainPart:
   button:
     addWord: "単語を作成"
     addWordFromTemplate: "テンプレートから単語を作成"
-    addWordProposal: "造語依頼"
+    addWordProposal: "単語作成依頼"
 dictionaryWordProposalPart:
   button:
-    addWordProposal: "造語依頼"
+    addWordProposal: "単語作成依頼"
 dictionaryProposalPart:
   tab:
-    word: "単語作成依頼"
+    word: "単語"
+    example: "例文"
 dictionaryResourcePart:
   explanation: >-
     アップロードした画像は、辞書の説明欄や単語の内容欄で使用することができます。
