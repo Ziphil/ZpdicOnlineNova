@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "develop",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["cross-env", "PORT=8050", "npm", "run", "develop"],
+      "port": 3000
+    }
+  ]
+}
