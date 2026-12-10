@@ -64,29 +64,6 @@ export const ChangeDictionarySettingsForm = create(
               </CheckableCard>
             </div>
           </ControlContainer>
-        ) : (propertyName === "enableWordProposal") ? (
-          <ControlContainer label={false}>
-            <div styleName="card-group">
-              <CheckableCard styleName="card">
-                <Radio value="true" {...register("value")}/>
-                <CheckableCardBody styleName="card-body">
-                  <div styleName="label">
-                    <div styleName="label-main">{trans("label.enableWordProposal.true")}</div>
-                    <MultiLineText styleName="label-helper" lineHeight="narrow">{trans("labelHelper.enableWordProposal.true")}</MultiLineText>
-                  </div>
-                </CheckableCardBody>
-              </CheckableCard>
-              <CheckableCard styleName="card">
-                <Radio value="false" {...register("value")}/>
-                <CheckableCardBody styleName="card-body">
-                  <div styleName="label">
-                    <div styleName="label-main">{trans("label.enableWordProposal.false")}</div>
-                    <MultiLineText styleName="label-helper" lineHeight="narrow">{trans("labelHelper.enableWordProposal.false")}</MultiLineText>
-                  </div>
-                </CheckableCardBody>
-              </CheckableCard>
-            </div>
-          </ControlContainer>
         ) : (propertyName === "enableDuplicateName") ? (
           <ControlContainer label={false}>
             <div styleName="card-group">

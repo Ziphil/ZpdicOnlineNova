@@ -16,6 +16,8 @@ toast:
       説明を変更しました。
     changeDictionaryShowNumbers: |-
       設定を変更しました。
+    changeDictionaryEnableProposals: |-
+      設定を変更しました。
     changeDictionaryWordCardTitles: |-
       設定を変更しました。
     changeDictionarySlimeTitles: |-
@@ -32,8 +34,6 @@ toast:
       markdownFeatures: |-
         設定を変更しました。
       enableAdvancedWord: |-
-        設定を変更しました。
-      enableWordProposal: |-
         設定を変更しました。
       enableDuplicateName: |-
         設定を変更しました。
@@ -1040,6 +1040,23 @@ changeAppearanceForm:
       label: "配色テーマ"
       light: "ライト"
       dark: "ダーク"
+changeDictionaryEnableProposalsForm:
+  label:
+    word: "造語作成依頼"
+    example: "例文作成依頼"
+    true: "受け付ける"
+    false: "受け付けない"
+  labelHelper:
+    word:
+      true: >-
+        他のユーザーからの造語作成依頼を受け付けます。
+      false: >-
+        造語作成依頼ボタンを非表示にして、他のユーザーが造語作成依頼できないようにします。
+    example:
+      true: >-
+        他のユーザーからの例文作成依頼を受け付けます。
+      false: >-
+        例文作成依頼ボタンを非表示にして、他のユーザーが例文作成依頼できないようにします。
 changeDictionaryFontForm:
   label:
     kind:
@@ -1139,9 +1156,6 @@ changeDictionarySettingsForm:
     enableAdvancedWord:
       true: "有効"
       false: "無効"
-    enableWordProposal:
-      true: "受け付ける"
-      false: "受け付けない"
     enableMarkdown:
       true: "有効"
       false: "無効"
@@ -1157,11 +1171,6 @@ changeDictionarySettingsForm:
         訳語から関連語までを 1 つのセクションとして、単語データに複数のセクションを登録できるようになります。
       false: >-
         単語データには 1 つのセクションのみを登録できます。
-    enableWordProposal:
-      true: >-
-        他のユーザーからの造語依頼を受け付けます。
-      false: >-
-        造語依頼ボタンを非表示にして、他のユーザーが造語依頼できないようにします。
     enableDuplicateName:
       true: >-
         単語編集画面で綴りを入力した際に、同じ綴りの単語がすでに存在しているかが表示されるようになります。
@@ -1474,7 +1483,7 @@ dictionarySettingGeneralPart:
     paramName: "URL 用識別子"
     explanation: "説明"
     visibility: "公開範囲"
-    enableWordProposal: "造語依頼"
+    enableProposals: "依頼"
     discard: "削除"
   description:
     paramName: >-
@@ -1485,8 +1494,6 @@ dictionarySettingGeneralPart:
     visibility: >-
       これを「限定公開」に設定すると、この辞書が辞書一覧に表示されなくなります。
       ただし、辞書ページの URL を知っている人は直接アクセスすることができます。
-    enableWordProposal: >-
-      他のユーザーからの造語依頼を受け付けるかどうかを設定できます。
   callout:
     discard: >-
       この辞書を削除すると、単語や例文などの関連するデータも全て削除されます。

@@ -16,6 +16,8 @@ toast:
       La priskribo ŝanĝitas.
     changeDictionaryShowNumbers: |-
       La agordo ŝanĝitas.
+    changeDictionaryEnableProposals: |-
+      La agordo ŝanĝitas.
     changeDictionaryWordCardTitles: |-
       La agordo ŝanĝitas.
     changeDictionarySlimeTitles: |-
@@ -32,8 +34,6 @@ toast:
       markdownFeatures: |-
         La agordo ŝanĝitas.
       enableAdvancedWord: |-
-        La agordo ŝanĝitas.
-      enableWordProposal: |-
         La agordo ŝanĝitas.
       enableDuplicateName: |-
         La agordo ŝanĝitas.
@@ -1040,6 +1040,23 @@ changeAppearanceForm:
       label: "Kolora skemo"
       light: "Luma"
       dark: "Malluma"
+changeDictionaryEnableProposalsForm:
+  label:
+    word: "Petoj pri vortoj"
+    example: "Petoj pri frazoj"
+    true: "Akcepti"
+    false: "Ne akcepti"
+  labelHelper:
+    word:
+      true: >-
+        Akcepti petojn pri novaj vortoj de aliaj uzantoj.
+      false: >-
+        Kaŝi la butonon kaj malhelpi aliajn uzantojn peti novajn vortojn.
+    example:
+      true: >-
+        Akcepti petojn pri novaj ekzemplaj frazoj de aliaj uzantoj.
+      false: >-
+        Kaŝi la butonon kaj malhelpi aliajn uzantojn peti novajn ekzemplajn frazojn.
 changeDictionaryFontForm:
   label:
     kind:
@@ -1140,9 +1157,6 @@ changeDictionarySettingsForm:
     enableAdvancedWord:
       true: "Ebligita"
       false: "Malebligita"
-    enableWordProposal:
-      true: "Akcepti"
-      false: "Ne akcepti"
     enableMarkdown:
       true: "Ebligita"
       false: "Malebligita"
@@ -1158,11 +1172,6 @@ changeDictionarySettingsForm:
         Vi povos registri plurajn sekciojn en vorto, ĉiu el kiu enhavas informojn de tradukaĵoj ĝis rilataj vortoj.
       false: >-
         Ĉiu vorto povos nur havi unu sekcion.
-    enableWordProposal:
-      true: >-
-        Akcepti petojn pri novaj vortoj de aliaj uzantoj.
-      false: >-
-        Kaŝi la butonon kaj malhelpi aliajn uzantojn peti novajn vortojn.
     enableDuplicateName:
       true: >-
         Kiam vi enigas literumon en la redaktilo de vorto, ĝi diros al vi ĉu la vortaro jam havas vorto kun la sama literumo.
@@ -1471,7 +1480,7 @@ dictionarySettingGeneralPart:
     paramName: "Identigilo por retadreso"
     explanation: "Priskribo"
     visibility: "Videbleco"
-    enableWordProposal: "Petoj"
+    enableProposals: "Petoj"
     discard: "Forigi"
   description:
     paramName: >-
@@ -1482,8 +1491,6 @@ dictionarySettingGeneralPart:
     visibility: >-
       Se vi agordos tiun al “Nelistigita”, la vortaro ne aperos en listoj de vortaroj.
       Tamen ĉiu kiu scias la retadreson de la paĝo de la vortaro povas ankoraŭ rekte aliri ĝin.
-    enableWordProposal: >-
-      Vi povas agordi ĉu akcepti petojn de aliaj uzantoj por krei novajn vortojn.
   callout:
     discard: >-
       Forigi tiun vortaron ankaŭ forigos ĉiujn rilatajn datumojn, inkluzive de vortoj kaj ekzemplaj frazoj.

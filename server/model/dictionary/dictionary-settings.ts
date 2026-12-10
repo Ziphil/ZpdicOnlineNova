@@ -53,6 +53,9 @@ export class DictionarySettingsSchema {
   @prop()
   public enableWordProposal?: boolean;
 
+  @prop()
+  public enableExampleProposal?: boolean;
+
   @prop({required: true})
   public enableDuplicateName!: boolean;
 
@@ -80,6 +83,7 @@ export class DictionarySettingsSchema {
       markdownFeatures: [],
       enableAdvancedWord: false,
       enableWordProposal: true,
+      enableExampleProposal: true,
       enableDuplicateName: true,
       showVariationPronunciation: true,
       showOrdinarySpelling: false,
