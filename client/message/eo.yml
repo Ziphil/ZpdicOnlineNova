@@ -456,7 +456,7 @@ dictionaryHeader:
     article: "Artikoloj"
     resource: "Bildoj"
     information: "Detaloj"
-    wordProposal: "Petoj"
+    proposal: "Petoj"
     setting: "Agordoj"
   table:
     updatedDate: "Ĝisdatigita je"
@@ -1395,6 +1395,9 @@ dictionaryMainPart:
 dictionaryWordProposalPart:
   button:
     addWordProposal: "Krei peton"
+dictionaryProposalPart:
+  tab:
+    word: "Petoj pri vortoj"
 dictionaryResourcePart:
   explanation: >-
     Vi povas uzi la alŝutitajn bildojn en la priskribo de la vortaro kaj la enhavoj de vortoj.

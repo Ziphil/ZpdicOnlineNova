@@ -457,7 +457,7 @@ dictionaryHeader:
     article: "記事"
     resource: "画像"
     information: "詳細情報"
-    wordProposal: "造語依頼"
+    proposal: "依頼"
     setting: "設定"
   table:
     updatedDate: "更新日時"
@@ -1042,16 +1042,16 @@ changeAppearanceForm:
       dark: "ダーク"
 changeDictionaryEnableProposalsForm:
   label:
-    word: "造語作成依頼"
+    word: "単語作成依頼"
     example: "例文作成依頼"
     true: "受け付ける"
     false: "受け付けない"
   labelHelper:
     word:
       true: >-
-        他のユーザーからの造語作成依頼を受け付けます。
+        他のユーザーからの単語作成依頼を受け付けます。
       false: >-
-        造語作成依頼ボタンを非表示にして、他のユーザーが造語作成依頼できないようにします。
+        単語作成依頼ボタンを非表示にして、他のユーザーが単語作成依頼できないようにします。
     example:
       true: >-
         他のユーザーからの例文作成依頼を受け付けます。
@@ -1397,6 +1397,9 @@ dictionaryMainPart:
 dictionaryWordProposalPart:
   button:
     addWordProposal: "造語依頼"
+dictionaryProposalPart:
+  tab:
+    word: "単語作成依頼"
 dictionaryResourcePart:
   explanation: >-
     アップロードした画像は、辞書の説明欄や単語の内容欄で使用することができます。

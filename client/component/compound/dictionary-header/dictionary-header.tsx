@@ -52,10 +52,10 @@ export const DictionaryHeader = create(
               {trans("tab.article")}
             </LinkTab>
             {(authorities.includes("edit")) && (
-              <Indicator styleName="indicator" scheme="secondary" disabled={(proposalSize === undefined || proposalSize <= 0) || tabValue === "wordProposal"} animate={true}>
-                <LinkTab value="wordProposal" href={`/dictionary/${match?.params.identifier}/requests`}>
+              <Indicator styleName="indicator" scheme="secondary" disabled={(proposalSize === undefined || proposalSize <= 0) || tabValue === "proposal"} animate={true}>
+                <LinkTab value="proposal" href={`/dictionary/${match?.params.identifier}/requests`}>
                   <TabIconbag><GeneralIcon icon={faListCheck}/></TabIconbag>
-                  {trans("tab.wordProposal")}
+                  {trans("tab.proposal")}
                 </LinkTab>
               </Indicator>
             )}
@@ -84,4 +84,4 @@ export const DictionaryHeader = create(
 );
 
 
-export type DictionaryHeaderTabValue = "dictionary" | "example" | "article" | "resource" | "information" | "wordProposal" | "setting" | null;
+export type DictionaryHeaderTabValue = "dictionary" | "example" | "article" | "resource" | "information" | "proposal" | "setting" | null;

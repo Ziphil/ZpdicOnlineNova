@@ -456,7 +456,7 @@ dictionaryHeader:
     article: "Articles"
     resource: "Images"
     information: "Details"
-    wordProposal: "Requests"
+    proposal: "Requests"
     setting: "Settings"
   table:
     updatedDate: "Updated at"
@@ -1395,6 +1395,9 @@ dictionaryMainPart:
 dictionaryWordProposalPart:
   button:
     addWordProposal: "Create request"
+dictionaryProposalPart:
+  tab:
+    word: "Word requests"
 dictionaryResourcePart:
   explanation: >-
     You can use the uploaded images in the description of the dictionary and the content of words.
