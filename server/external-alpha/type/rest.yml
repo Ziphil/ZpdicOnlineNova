@@ -2,7 +2,7 @@ openapi: "3.0.3"
 
 info:
   title: "ZpDIC Online API"
-  version: "1.1.0"
+  version: "1.2.0"
   description: |-
     ### ベース URL
     全ての API のベース URL は `https://zpdic.ziphil.com/api` です。
@@ -36,6 +36,7 @@ servers:
 
 tags:
   - name: "単語"
+  - name: "単語作成依頼"
 
 
 paths:
@@ -262,6 +263,136 @@ paths:
           $ref: "#/components/responses/generalTooManyRequests"
 
 
+  "/v1/dictionary/{identifier}/wordProposals":
+    get:
+      summary: "辞書の単語作成依頼を取得する"
+      tags: ["単語作成依頼"]
+      parameters:
+        - $ref: "#/components/parameters/identifier"
+        - $ref: "#/components/parameters/skip"
+        - $ref: "#/components/parameters/limit"
+      responses:
+        200:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  proposals:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/WordProposal@out"
+                    description: "単語作成依頼"
+                  total:
+                    type: integer
+                    description: "単語作成依頼の総数"
+                    example: 12
+        403:
+          description: "辞書の編集権限がない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#notEnoughDictionaryAuthority"
+        404:
+          description: "辞書が存在しない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#noSuchDictionary"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/generalBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+
+  "/v1/dictionary/{identifier}/wordProposal":
+    post:
+      summary: "辞書に単語作成依頼を新しく追加する"
+      description: |-
+        Web サイト上では誰でも単語作成依頼を追加できますが、API からの追加には辞書の編集権限が必要です。
+      tags: ["単語作成依頼"]
+      parameters:
+        - $ref: "#/components/parameters/identifier"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                proposal:
+                  $ref: "#/components/schemas/EditableWordProposal@in"
+              required:
+                - proposal
+      responses:
+        201:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  proposal:
+                    $ref: "#/components/schemas/WordProposal@out"
+        403:
+          description: "辞書の編集権限がない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#notEnoughDictionaryAuthority"
+        404:
+          description: "辞書が存在しない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#noSuchDictionary"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/addWordProposalBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+
+  "/v1/dictionary/{identifier}/wordProposal/{proposalId}":
+    delete:
+      summary: "辞書の単語作成依頼を削除する"
+      tags: ["単語作成依頼"]
+      parameters:
+        - $ref: "#/components/parameters/identifier"
+        - $ref: "#/components/parameters/proposalId"
+      responses:
+        200:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  proposal:
+                    $ref: "#/components/schemas/WordProposal@out"
+        403:
+          description: "辞書の編集権限がない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#notEnoughDictionaryAuthority"
+        404:
+          description: "辞書もしくは単語作成依頼が存在しない場合"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error#noSuchDictionary"
+                  - $ref: "#/components/schemas/Error#noSuchWordProposal"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/generalBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+
+
 components:
   parameters:
 
@@ -280,6 +411,15 @@ components:
       required: true
       schema:
         type: integer
+
+    proposalId:
+      name: "proposalId"
+      in: path
+      description: "単語作成依頼のオブジェクト ID"
+      required: true
+      schema:
+        type: string
+        format: objectid
 
     skip:
       name: "skip"
@@ -896,6 +1036,45 @@ components:
       nullable: true
       description: "結びつけられた例文集の例文情報 (存在しない場合は `null`)"
 
+    WordProposal@out:
+      title: "WordProposal"
+      type: object
+      properties:
+        id:
+          type: string
+          format: objectid
+          description: "データベース上のオブジェクト ID"
+          example: "507f1f77bcf86cd799439011"
+        term:
+          type: string
+          description: "作成を依頼する単語の訳語"
+          example: "辞書"
+        comment:
+          type: string
+          description: "依頼者のコメント"
+          example: "書籍としての辞書を指す単語が欲しいです。"
+        createdDate:
+          type: string
+          format: date-time
+          description: "作成日時"
+          example: "2026-12-11T12:34:56.789Z"
+
+    EditableWordProposal@in:
+      title: "EditableWordProposal"
+      type: object
+      properties:
+        term:
+          type: string
+          description: "作成を依頼する単語の訳語 (空文字列は不可)"
+          example: "辞書"
+        comment:
+          type: string
+          description: "依頼者のコメント"
+          default: ""
+          example: "書籍としての辞書を指す単語が欲しいです。"
+      required:
+        - term
+
     Error#noSuchDictionary:
       type: object
       properties:
@@ -912,6 +1091,14 @@ components:
           enum: ["noSuchWord"]
           example: "noSuchWord"
   
+    Error#noSuchWordProposal:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: ["noSuchWordProposal"]
+          example: "noSuchWordProposal"
+
     Error#notEnoughDictionaryAuthority:
       type: object
       properties:
@@ -968,6 +1155,15 @@ components:
           example: "invalidWord"
       description: "単語データのいずれかの項目が文字数もしくは個数の上限を超えている場合"
 
+    Error#invalidWordProposal:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: ["invalidWordProposal"]
+          example: "invalidWordProposal"
+      description: "単語作成依頼の訳語が空であるか、いずれかの項目が文字数の上限を超えている場合"
+
 
   responses:
     generalUnauthorized:
@@ -1006,6 +1202,14 @@ components:
               - $ref: "#/components/schemas/Error#invalidRequest"
               - $ref: "#/components/schemas/Error#wordSizeExceeded"
               - $ref: "#/components/schemas/Error#invalidWord"
+    addWordProposalBadRequest:
+      description: "リクエストの内容が誤っている場合 or 保存できるデータの上限を超えている場合"
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/Error#invalidRequest"
+              - $ref: "#/components/schemas/Error#invalidWordProposal"
     generalTooManyRequests:
       description: "呼び出し回数の上限に達している場合"
       content:

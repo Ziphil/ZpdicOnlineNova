@@ -3,10 +3,12 @@
 import {InferType, mixed, object} from "yup";
 import {
   EditableWord$In,
+  EditableWordProposal$In,
   NormalWordParameter$In,
   Range,
   WithTotal,
   Word$Out,
+  WordProposal$Out,
   WordWithExamples$Out
 } from "/server/external-alpha/schema";
 import {defaultRequest, defaultResponse} from "/server/external-alpha/type/util";
@@ -67,6 +69,37 @@ export const SERVER_SCHEMATA = {
     response: {
       ...defaultResponse,
       200: mixed<{word: Word$Out}>()
+    }
+  },
+  fetchWordProposals: {
+    request: {
+      ...defaultRequest,
+      query: Range
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<WithTotal<WordProposal$Out, "proposals">>()
+    }
+  },
+  addWordProposal: {
+    request: {
+      ...defaultRequest,
+      body: object({
+        proposal: EditableWordProposal$In.required()
+      })
+    },
+    response: {
+      ...defaultResponse,
+      201: mixed<{proposal: WordProposal$Out}>()
+    }
+  },
+  discardWordProposal: {
+    request: {
+      ...defaultRequest
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<{proposal: WordProposal$Out}>()
     }
   }
 } as const;

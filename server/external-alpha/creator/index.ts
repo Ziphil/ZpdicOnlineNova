@@ -8,3 +8,4 @@ export * from "./word/relation";
 export * from "./word/variation";
 export * from "./word/word";
 export * from "./word-parameter/word-parameter";
+export * from "./word-proposal/word-proposal";

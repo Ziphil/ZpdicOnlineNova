@@ -8,6 +8,7 @@ import {
   modelOptions,
   prop
 } from "@typegoose/typegoose";
+import {isValidObjectId} from "mongoose";
 import {DICTIONARY_LIMITS} from "/server/model/constant";
 import {Dictionary, DictionarySchema} from "/server/model/dictionary/dictionary";
 import {CustomError} from "/server/model/error";
@@ -37,8 +38,12 @@ export class ExampleProposalSchema {
   }
 
   public static async fetchOneByDictionaryAndId(dictionary: Dictionary, id: string): Promise<ExampleProposal | null> {
-    const proposal = await ExampleProposalModel.findById(id).where("dictionary", dictionary);
-    return proposal;
+    if (isValidObjectId(id)) {
+      const proposal = await ExampleProposalModel.findById(id).where("dictionary", dictionary);
+      return proposal;
+    } else {
+      return null;
+    }
   }
 
   public static async add(dictionary: Dictionary, translation: string, comment?: string): Promise<ExampleProposal> {
