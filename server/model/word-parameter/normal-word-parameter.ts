@@ -33,8 +33,8 @@ export class NormalWordParameter extends WordParameter {
     const disjunctFilters = keys.map((key) => WordModel.find().where(key, needle).getFilter());
     const query = WordModel.find().in("dictionary", dictionaries.map((dictionary) => dictionary["_id"])).or(disjunctFilters).sort(sortKey);
     if (this.options.shuffleSeed !== null) {
-      const aggregate = WordModel.aggregate().match(query.getFilter()).sample(50);
-      return aggregate;
+      const promise = WordModel.aggregate().match(query.getFilter()).sample(50).exec();
+      return promise;
     } else {
       return query;
     }
