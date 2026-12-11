@@ -1,7 +1,9 @@
 //
 
 export * from "./example/example";
+export * from "./example-offer/example-offer";
 export * from "./example-offer/linked-example-offer";
+export * from "./example-offer-parameter/normal-example-offer-parameter";
 export * from "./example-parameter/example-parameter";
 export * from "./example-parameter/normal-example-parameter";
 export * from "./example-proposal/example-proposal";

@@ -37,6 +37,7 @@ servers:
 tags:
   - name: "単語"
   - name: "例文"
+  - name: "例文集"
   - name: "単語作成依頼"
   - name: "例文作成依頼"
 
@@ -484,6 +485,68 @@ paths:
         429:
           $ref: "#/components/responses/generalTooManyRequests"
 
+  "/v1/exampleOffers":
+    get:
+      summary: "例文集の例文を検索する"
+      tags: ["例文集"]
+      parameters:
+        - $ref: "#/components/parameters/catalog@query"
+        - $ref: "#/components/parameters/skip"
+        - $ref: "#/components/parameters/limit"
+      responses:
+        200:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  exampleOffers:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ExampleOffer@out"
+                    description: "検索結果"
+                  total:
+                    type: integer
+                    description: "検索結果の総数"
+                    example: 250
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/generalBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+
+  "/v1/exampleOffer/{catalog}/{exampleOfferNumber}":
+    get:
+      summary: "例文集の例文を取得する (1 件)"
+      tags: ["例文集"]
+      parameters:
+        - $ref: "#/components/parameters/catalog@path"
+        - $ref: "#/components/parameters/exampleOfferNumber"
+      responses:
+        200:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  exampleOffer:
+                    $ref: "#/components/schemas/ExampleOffer@out"
+        404:
+          description: "例文集もしくは例文が存在しない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#noSuchExampleOffer"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/generalBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+
   "/v1/dictionary/{identifier}/wordProposals":
     get:
       summary: "辞書の単語作成依頼を取得する"
@@ -770,6 +833,14 @@ components:
       schema:
         type: integer
 
+    exampleOfferNumber:
+      name: "exampleOfferNumber"
+      in: path
+      description: "例文集の例文の番号"
+      required: true
+      schema:
+        type: integer
+
     proposalId:
       name: "proposalId"
       in: path
@@ -919,6 +990,46 @@ components:
       schema:
         type: boolean
         default: false
+
+    catalog@path:
+      name: "catalog"
+      in: path
+      description: |-
+        例文集名
+        - `"zpdicDaily"` — 今日の例文
+        - `"appleAlpha"` — リンゴを食べたい 58 文
+        - `"appleBeta"` — リンゴを食べ足りない 57 文
+        - `"appleGamma"` — リンゴをもっと食べたい 55 文
+        - `"survival"` — 今日を生き抜く実用例文
+        - `"weaving"` — 手袋と辞書を編む 50 文
+        - `"shaleianAlpha"` — 今日のシャレイア語 I
+        - `"shaleianBeta"` — 今日のシャレイア語 II
+        - `"meat"` — 古代の民族のためのお肉例文
+        - `"arithmetic"` — 算数例文
+        - `"adposition"` — 格や接置詞のための例文集
+      required: true
+      schema:
+        type: string
+
+    catalog@query:
+      name: "catalog"
+      in: query
+      description: |-
+        例文集名
+        - `"zpdicDaily"` — 今日の例文
+        - `"appleAlpha"` — リンゴを食べたい 58 文
+        - `"appleBeta"` — リンゴを食べ足りない 57 文
+        - `"appleGamma"` — リンゴをもっと食べたい 55 文
+        - `"survival"` — 今日を生き抜く実用例文
+        - `"weaving"` — 手袋と辞書を編む 50 文
+        - `"shaleianAlpha"` — 今日のシャレイア語 I
+        - `"shaleianBeta"` — 今日のシャレイア語 II
+        - `"meat"` — 古代の民族のためのお肉例文
+        - `"arithmetic"` — 算数例文
+        - `"adposition"` — 格や接置詞のための例文集
+      required: true
+      schema:
+        type: string
 
 
   schemas:
@@ -1469,6 +1580,48 @@ components:
       required:
         - number
 
+    ExampleOffer@out:
+      title: "ExampleOffer"
+      type: object
+      properties:
+        id:
+          type: string
+          format: objectid
+          description: "データベース上のオブジェクト ID"
+          example: "507f1f77bcf86cd799439011"
+        catalog:
+          type: string
+          description: |-
+            例文集名
+            - `"zpdicDaily"` — 今日の例文
+            - `"appleAlpha"` — リンゴを食べたい 58 文
+            - `"appleBeta"` — リンゴを食べ足りない 57 文
+            - `"appleGamma"` — リンゴをもっと食べたい 55 文
+            - `"survival"` — 今日を生き抜く実用例文
+            - `"weaving"` — 手袋と辞書を編む 50 文
+            - `"shaleianAlpha"` — 今日のシャレイア語 I
+            - `"shaleianBeta"` — 今日のシャレイア語 II
+            - `"meat"` — 古代の民族のためのお肉例文
+            - `"arithmetic"` — 算数例文
+            - `"adposition"` — 格や接置詞のための例文集
+          example: "zpdicDaily"
+        number:
+          type: integer
+          description: "番号"
+          example: 1
+        translation:
+          type: string
+          description: "自然言語訳"
+          example: "母は朝食に卵を使ったおいしい料理を作ってくれます。"
+        supplement:
+          type: string
+          description: "補足説明"
+          example: "最初の例文です。"
+        author:
+          type: string
+          description: "著者名"
+          example: "ZpDIC Online"
+
     LinkedExampleOffer@out:
       title: "LinkedExampleOffer"
       type: object
@@ -1622,6 +1775,14 @@ components:
           type: string
           enum: ["noSuchExample"]
           example: "noSuchExample"
+
+    Error#noSuchExampleOffer:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: ["noSuchExampleOffer"]
+          example: "noSuchExampleOffer"
 
     Error#noSuchWordProposal:
       type: object

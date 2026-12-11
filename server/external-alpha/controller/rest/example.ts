@@ -1,13 +1,13 @@
 //
 
 import {before, endpoint, restController} from "/server/controller/rest/decorator";
-import {FilledRequest, Response} from "/server/external-alpha/controller/rest/base";
+import {FilledRequest, Request, Response} from "/server/external-alpha/controller/rest/base";
 import {ExternalRestController} from "/server/external-alpha/controller/rest/base";
 import {checkDictionary, checkMe, limit} from "/server/external-alpha/controller/rest/middleware";
 import {validateBody, validateQuery} from "/server/external-alpha/controller/rest/middleware/validate";
-import {ExampleCreator, ExampleParameterCreator} from "/server/external-alpha/creator";
+import {ExampleCreator, ExampleOfferCreator, ExampleOfferParameterCreator, ExampleParameterCreator} from "/server/external-alpha/creator";
 import {SERVER_PATH_PREFIX} from "/server/external-alpha/type/rest";
-import {CustomError} from "/server/model";
+import {CustomError, ExampleOfferModel} from "/server/model";
 import {QueryRange} from "/server/util/query";
 import {mapWithSize} from "/server/util/with-size";
 
@@ -104,6 +104,32 @@ export class ExampleExternalRestController extends ExternalRestController {
       } else {
         throw error;
       }
+    }
+  }
+
+  @endpoint("/exampleOffers", "get")
+  @before(checkMe(), limit(), validateQuery("searchExampleOffers"))
+  public async [Symbol()](request: Request<"searchExampleOffers">, response: Response<"searchExampleOffers">): Promise<void> {
+    const {skip, limit, ...rawParameter} = request.query;
+    const parameter = ExampleOfferParameterCreator.enflesh(rawParameter);
+    const range = new QueryRange(skip, limit);
+    const hitResult = await ExampleOfferModel.search(parameter, range);
+    const [hitExampleOffers, hitSize] = mapWithSize(hitResult, ExampleOfferCreator.skeletonize);
+    const body = {exampleOffers: hitExampleOffers, total: hitSize};
+    ExternalRestController.respond(response, 200, body);
+  }
+
+  @endpoint("/exampleOffer/:catalog/:exampleOfferNumber", "get")
+  @before(checkMe(), limit(), validateQuery("fetchExampleOffer"))
+  public async [Symbol()](request: Request<"fetchExampleOffer">, response: Response<"fetchExampleOffer">): Promise<void> {
+    const catalog = request.params.catalog;
+    const exampleOfferNumber = +request.params.exampleOfferNumber;
+    const exampleOffer = await ExampleOfferModel.fetchOneByNumber(catalog, exampleOfferNumber);
+    if (exampleOffer) {
+      const body = {exampleOffer: ExampleOfferCreator.skeletonize(exampleOffer)};
+      ExternalRestController.respond(response, 200, body);
+    } else {
+      ExternalRestController.respond(response, 404, {error: "noSuchExampleOffer"});
     }
   }
 

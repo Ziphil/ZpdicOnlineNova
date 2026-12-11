@@ -7,7 +7,9 @@ import {
   EditableWord$In,
   EditableWordProposal$In,
   Example$Out,
+  ExampleOffer$Out,
   ExampleProposal$Out,
+  NormalExampleOfferParameter$In,
   NormalExampleParameter$In,
   NormalWordParameter$In,
   Range,
@@ -128,6 +130,26 @@ export const SERVER_SCHEMATA = {
     response: {
       ...defaultResponse,
       200: mixed<{example: Example$Out}>()
+    }
+  },
+  searchExampleOffers: {
+    request: {
+      ...defaultRequest,
+      query: NormalExampleOfferParameter$In.concat(Range)
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<WithTotal<ExampleOffer$Out, "exampleOffers">>()
+    }
+  },
+  fetchExampleOffer: {
+    request: {
+      ...defaultRequest,
+      query: mixed<never>()
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<{exampleOffer: ExampleOffer$Out}>()
     }
   },
   fetchWordProposals: {
