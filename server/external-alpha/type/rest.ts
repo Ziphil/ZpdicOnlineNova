@@ -2,10 +2,13 @@
 
 import {InferType, mixed, object} from "yup";
 import {
+  EditableExample$In,
   EditableExampleProposal$In,
   EditableWord$In,
   EditableWordProposal$In,
+  Example$Out,
   ExampleProposal$Out,
+  NormalExampleParameter$In,
   NormalWordParameter$In,
   Range,
   WithTotal,
@@ -71,6 +74,60 @@ export const SERVER_SCHEMATA = {
     response: {
       ...defaultResponse,
       200: mixed<{word: Word$Out}>()
+    }
+  },
+  searchExamples: {
+    request: {
+      ...defaultRequest,
+      query: NormalExampleParameter$In.concat(Range)
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<WithTotal<Example$Out, "examples">>()
+    }
+  },
+  fetchExample: {
+    request: {
+      ...defaultRequest,
+      query: mixed<never>()
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<{example: Example$Out}>()
+    }
+  },
+  addExample: {
+    request: {
+      ...defaultRequest,
+      body: object({
+        example: EditableExample$In.required()
+      })
+    },
+    response: {
+      ...defaultResponse,
+      201: mixed<{example: Example$Out}>()
+    }
+  },
+  editExample: {
+    request: {
+      ...defaultRequest,
+      body: object({
+        example: EditableExample$In.required()
+      })
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<{example: Example$Out}>()
+    }
+  },
+  discardExample: {
+    request: {
+      ...defaultRequest,
+      body: mixed<never>()
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<{example: Example$Out}>()
     }
   },
   fetchWordProposals: {

@@ -5,7 +5,7 @@ import {InferType, number, object, string} from "yup";
 
 export const LinkedExampleOffer$In = object({
 
-  catalog: string().default(""),
+  catalog: string().defined(),
   number: number().defined()
 
 });

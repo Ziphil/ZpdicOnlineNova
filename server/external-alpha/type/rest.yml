@@ -36,6 +36,7 @@ servers:
 
 tags:
   - name: "単語"
+  - name: "例文"
   - name: "単語作成依頼"
   - name: "例文作成依頼"
 
@@ -263,6 +264,225 @@ paths:
         429:
           $ref: "#/components/responses/generalTooManyRequests"
 
+
+  "/v1/dictionary/{identifier}/examples":
+    get:
+      summary: "辞書の例文を検索する"
+      tags: ["例文"]
+      parameters:
+        - $ref: "#/components/parameters/identifier"
+        - $ref: "#/components/parameters/text"
+        - $ref: "#/components/parameters/exampleMode"
+        - $ref: "#/components/parameters/exampleType"
+        - $ref: "#/components/parameters/exampleIgnoreCase"
+        - $ref: "#/components/parameters/skip"
+        - $ref: "#/components/parameters/limit"
+      responses:
+        200:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  examples:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Example@out"
+                    description: "検索結果"
+                  total:
+                    type: integer
+                    description: "検索結果の総数"
+                    example: 250
+        404:
+          description: "辞書が存在しない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#noSuchDictionary"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/generalBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+
+  "/v1/dictionary/{identifier}/example":
+    post:
+      summary: "辞書に例文を新しく作成する"
+      tags: ["例文"]
+      parameters:
+        - $ref: "#/components/parameters/identifier"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                example:
+                  $ref: "#/components/schemas/EditableExample@in"
+              required:
+                - example
+      responses:
+        201:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  example:
+                    $ref: "#/components/schemas/Example@out"
+        403:
+          description: "辞書の編集権限がない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#notEnoughDictionaryAuthority"
+        404:
+          description: "辞書が存在しない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#noSuchDictionary"
+        409:
+          description: "辞書のインポート処理が実行中の場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#dictionarySaving"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/addExampleBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+
+  "/v1/dictionary/{identifier}/example/{exampleNumber}":
+    get:
+      summary: "辞書の例文を取得する (1 件)"
+      tags: ["例文"]
+      parameters:
+        - $ref: "#/components/parameters/identifier"
+        - $ref: "#/components/parameters/exampleNumber"
+      responses:
+        200:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  example:
+                    $ref: "#/components/schemas/Example@out"
+        404:
+          description: "辞書もしくは例文が存在しない場合"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error#noSuchDictionary"
+                  - $ref: "#/components/schemas/Error#noSuchExample"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/generalBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+    put:
+      summary: "辞書の例文を編集する"
+      tags: ["例文"]
+      parameters:
+        - $ref: "#/components/parameters/identifier"
+        - $ref: "#/components/parameters/exampleNumber"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                example:
+                  $ref: "#/components/schemas/EditableExample@in"
+              required:
+                - example
+      responses:
+        200:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  example:
+                    $ref: "#/components/schemas/Example@out"
+        403:
+          description: "辞書の編集権限がない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#notEnoughDictionaryAuthority"
+        404:
+          description: "辞書もしくは例文が存在しない場合"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error#noSuchDictionary"
+                  - $ref: "#/components/schemas/Error#noSuchExample"
+        409:
+          description: "辞書のインポート処理が実行中の場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#dictionarySaving"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/editExampleBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
+    delete:
+      summary: "辞書の例文を削除する"
+      tags: ["例文"]
+      parameters:
+        - $ref: "#/components/parameters/identifier"
+        - $ref: "#/components/parameters/exampleNumber"
+      responses:
+        200:
+          description: "成功"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  example:
+                    $ref: "#/components/schemas/Example@out"
+        403:
+          description: "辞書の編集権限がない場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#notEnoughDictionaryAuthority"
+        404:
+          description: "辞書もしくは例文が存在しない場合"
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/Error#noSuchDictionary"
+                  - $ref: "#/components/schemas/Error#noSuchExample"
+        409:
+          description: "辞書のインポート処理が実行中の場合"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error#dictionarySaving"
+        401:
+          $ref: "#/components/responses/generalUnauthorized"
+        400:
+          $ref: "#/components/responses/generalBadRequest"
+        429:
+          $ref: "#/components/responses/generalTooManyRequests"
 
   "/v1/dictionary/{identifier}/wordProposals":
     get:
@@ -542,6 +762,14 @@ components:
       schema:
         type: integer
 
+    exampleNumber:
+      name: "exampleNumber"
+      in: path
+      description: "例文の番号"
+      required: true
+      schema:
+        type: integer
+
     proposalId:
       name: "proposalId"
       in: path
@@ -643,6 +871,47 @@ components:
         default: "ascending"
 
     wordIgnoreCase:
+      name: "ignoreCase"
+      in: query
+      description: "大小文字の違いを無視するかどうか"
+      required: false
+      schema:
+        type: boolean
+        default: false
+
+    exampleMode:
+      name: "mode"
+      in: query
+      description: |-
+        検索範囲
+        - `"sentence"` — 例文
+        - `"translation"` — 訳文
+        - `"both"` — 例文＋訳文
+        - `"tag"` — タグ
+        - `"content"` — 全文
+      required: false
+      schema:
+        type: string
+        enum: ["sentence", "translation", "both", "tag", "content"]
+        default: "both"
+
+    exampleType:
+      name: "type"
+      in: query
+      description: |-
+        検索方法
+        - `"exact"` — 完全一致
+        - `"prefix"` — 前方一致
+        - `"suffix"` — 後方一致
+        - `"part"` — 部分一致
+        - `"regular"` — 正規表現
+      required: false
+      schema:
+        type: string
+        enum: ["exact", "prefix", "suffix", "part", "regular"]
+        default: "prefix"
+
+    exampleIgnoreCase:
       name: "ignoreCase"
       in: query
       description: "大小文字の違いを無視するかどうか"
@@ -1141,7 +1410,42 @@ components:
           description: "使用単語"
         offer:
           $ref: "#/components/schemas/LinkedExampleOffer@out"
-  
+
+    EditableExample@in:
+      title: "EditableExample"
+      type: object
+      properties:
+        sentence:
+          type: string
+          description: "該当言語での例文"
+          example: "This is a dictionary."
+          default: ""
+        translation:
+          type: string
+          description: "自然言語訳"
+          example: "これは辞書です。"
+          default: ""
+        supplement:
+          type: string
+          description: "補足説明"
+          example: "簡単な繋辞文です。「This is ～」で「これは～です」という意味になります。"
+          default: ""
+        tags:
+          type: array
+          items:
+            type: string
+          description: "タグ"
+          example: ["基本", "レベル 1"]
+          default: []
+        words:
+          type: array
+          items:
+            $ref: "#/components/schemas/LinkedWord@in"
+          description: "使用単語"
+          default: []
+        offer:
+          $ref: "#/components/schemas/LinkedExampleOffer@in"
+
     LinkedWord@out:
       title: "LinkedWord"
       type: object
@@ -1150,6 +1454,20 @@ components:
           type: integer
           description: "番号"
           example: 1
+
+    LinkedWord@in:
+      title: "LinkedWord"
+      type: object
+      properties:
+        number:
+          type: integer
+          description: |-
+            番号
+            > 存在する単語の番号を指定してください。
+            > 存在しない番号が指定されている場合、ZpDIC 上での表示がおかしくなる可能性があります。
+          example: 1
+      required:
+        - number
 
     LinkedExampleOffer@out:
       title: "LinkedExampleOffer"
@@ -1165,6 +1483,43 @@ components:
           example: 3
       nullable: true
       description: "結びつけられた例文集の例文情報 (存在しない場合は `null`)"
+
+    LinkedExampleOffer@in:
+      title: "LinkedExampleOffer"
+      type: object
+      properties:
+        catalog:
+          type: string
+          description: |-
+            例文集名
+            - `"zpdicDaily"` — 今日の例文
+            - `"appleAlpha"` — リンゴを食べたい 58 文
+            - `"appleBeta"` — リンゴを食べ足りない 57 文
+            - `"appleGamma"` — リンゴをもっと食べたい 55 文
+            - `"survival"` — 今日を生き抜く実用例文
+            - `"weaving"` — 手袋と辞書を編む 50 文
+            - `"shaleianAlpha"` — 今日のシャレイア語 I
+            - `"shaleianBeta"` — 今日のシャレイア語 II
+            - `"meat"` — 古代の民族のためのお肉例文
+            - `"arithmetic"` — 算数例文
+            - `"adposition"` — 格や接置詞のための例文集
+
+            > 上記のいずれかを指定してください。
+            > これ以外の例文集名が指定されている場合、ZpDIC 上での表示がおかしくなる可能性があります。
+          example: "zpdicDaily"
+        number:
+          type: integer
+          description: |-
+            番号
+            > `catalog` で指定した例文集に存在する番号を指定してください。
+            > 存在しない番号が指定されている場合、ZpDIC 上での表示がおかしくなる可能性があります。
+          example: 3
+      nullable: true
+      description: "結びつけられた例文集の例文情報 (存在しない場合は `null`)"
+      default: null
+      required:
+        - catalog
+        - number
 
     WordProposal@out:
       title: "WordProposal"
@@ -1260,6 +1615,14 @@ components:
           enum: ["noSuchWord"]
           example: "noSuchWord"
   
+    Error#noSuchExample:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: ["noSuchExample"]
+          example: "noSuchExample"
+
     Error#noSuchWordProposal:
       type: object
       properties:
@@ -1332,6 +1695,33 @@ components:
           example: "invalidWord"
       description: "単語データのいずれかの項目が文字数もしくは個数の上限を超えている場合"
 
+    Error#exampleCountExceeded:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: ["exampleCountExceeded"]
+          example: "exampleCountExceeded"
+      description: "辞書に登録できる例文数の上限に達している場合"
+
+    Error#exampleSizeExceeded:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: ["exampleSizeExceeded"]
+          example: "exampleSizeExceeded"
+      description: "例文データ 1 件の大きさが上限を超えている場合"
+
+    Error#invalidExample:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: ["invalidExample"]
+          example: "invalidExample"
+      description: "例文データのいずれかの項目が文字数もしくは個数の上限を超えている場合"
+
     Error#invalidWordProposal:
       type: object
       properties:
@@ -1388,6 +1778,25 @@ components:
               - $ref: "#/components/schemas/Error#invalidRequest"
               - $ref: "#/components/schemas/Error#wordSizeExceeded"
               - $ref: "#/components/schemas/Error#invalidWord"
+    addExampleBadRequest:
+      description: "リクエストの内容が誤っている場合 or 保存できるデータの上限を超えている場合"
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/Error#invalidRequest"
+              - $ref: "#/components/schemas/Error#exampleCountExceeded"
+              - $ref: "#/components/schemas/Error#exampleSizeExceeded"
+              - $ref: "#/components/schemas/Error#invalidExample"
+    editExampleBadRequest:
+      description: "リクエストの内容が誤っている場合 or 保存できるデータの上限を超えている場合"
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/Error#invalidRequest"
+              - $ref: "#/components/schemas/Error#exampleSizeExceeded"
+              - $ref: "#/components/schemas/Error#invalidExample"
     addWordProposalBadRequest:
       description: "リクエストの内容が誤っている場合 or 保存できるデータの上限を超えている場合"
       content:
