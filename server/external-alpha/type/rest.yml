@@ -563,7 +563,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  proposals:
+                  wordProposals:
                     type: array
                     items:
                       $ref: "#/components/schemas/WordProposal@out"
@@ -605,10 +605,10 @@ paths:
             schema:
               type: object
               properties:
-                proposal:
+                wordProposal:
                   $ref: "#/components/schemas/EditableWordProposal@in"
               required:
-                - proposal
+                - wordProposal
       responses:
         201:
           description: "成功"
@@ -617,7 +617,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  proposal:
+                  wordProposal:
                     $ref: "#/components/schemas/WordProposal@out"
         403:
           description: "辞書の編集権限がない場合"
@@ -638,13 +638,13 @@ paths:
         429:
           $ref: "#/components/responses/generalTooManyRequests"
 
-  "/v1/dictionary/{identifier}/wordProposal/{proposalId}":
+  "/v1/dictionary/{identifier}/wordProposal/{wordProposalId}":
     delete:
       summary: "辞書の単語作成依頼を削除する"
       tags: ["単語作成依頼"]
       parameters:
         - $ref: "#/components/parameters/identifier"
-        - $ref: "#/components/parameters/proposalId"
+        - $ref: "#/components/parameters/wordProposalId"
       responses:
         200:
           description: "成功"
@@ -653,7 +653,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  proposal:
+                  wordProposal:
                     $ref: "#/components/schemas/WordProposal@out"
         403:
           description: "辞書の編集権限がない場合"
@@ -692,7 +692,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  proposals:
+                  exampleProposals:
                     type: array
                     items:
                       $ref: "#/components/schemas/ExampleProposal@out"
@@ -734,10 +734,10 @@ paths:
             schema:
               type: object
               properties:
-                proposal:
+                exampleProposal:
                   $ref: "#/components/schemas/EditableExampleProposal@in"
               required:
-                - proposal
+                - exampleProposal
       responses:
         201:
           description: "成功"
@@ -746,7 +746,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  proposal:
+                  exampleProposal:
                     $ref: "#/components/schemas/ExampleProposal@out"
         403:
           description: "辞書の編集権限がない場合"
@@ -767,13 +767,13 @@ paths:
         429:
           $ref: "#/components/responses/generalTooManyRequests"
 
-  "/v1/dictionary/{identifier}/exampleProposal/{proposalId}":
+  "/v1/dictionary/{identifier}/exampleProposal/{exampleProposalId}":
     delete:
       summary: "辞書の例文作成依頼を削除する"
       tags: ["例文作成依頼"]
       parameters:
         - $ref: "#/components/parameters/identifier"
-        - $ref: "#/components/parameters/proposalId"
+        - $ref: "#/components/parameters/exampleProposalId"
       responses:
         200:
           description: "成功"
@@ -782,7 +782,7 @@ paths:
               schema:
                 type: object
                 properties:
-                  proposal:
+                  exampleProposal:
                     $ref: "#/components/schemas/ExampleProposal@out"
         403:
           description: "辞書の編集権限がない場合"
@@ -841,10 +841,19 @@ components:
       schema:
         type: integer
 
-    proposalId:
-      name: "proposalId"
+    wordProposalId:
+      name: "wordProposalId"
       in: path
-      description: "作成依頼のオブジェクト ID"
+      description: "単語作成依頼のオブジェクト ID"
+      required: true
+      schema:
+        type: string
+        format: objectid
+
+    exampleProposalId:
+      name: "exampleProposalId"
+      in: path
+      description: "例文作成依頼のオブジェクト ID"
       required: true
       schema:
         type: string

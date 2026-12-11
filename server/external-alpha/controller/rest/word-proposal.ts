@@ -23,7 +23,7 @@ export class WordProposalExternalRestController extends ExternalRestController {
     const range = new QueryRange(skip, limit);
     const hitResult = await WordProposalModel.fetchByDictionary(dictionary, range);
     const [hitProposals, hitSize] = mapWithSize(hitResult, WordProposalCreator.skeletonize);
-    const body = {proposals: hitProposals, total: hitSize};
+    const body = {wordProposals: hitProposals, total: hitSize};
     ExternalRestController.respond(response, 200, body);
   }
 
@@ -31,11 +31,11 @@ export class WordProposalExternalRestController extends ExternalRestController {
   @before(checkMe(), limit(), validateBody("addWordProposal"), checkDictionary("edit"))
   public async [Symbol()](request: FilledRequest<"addWordProposal", "dictionary">, response: Response<"addWordProposal">): Promise<void> {
     const {dictionary} = request.middlewareBody;
-    const {term, comment} = request.body.proposal;
+    const {term, comment} = request.body.wordProposal;
     if (term !== "") {
       try {
         const proposal = await WordProposalModel.add(dictionary, term, comment);
-        const body = {proposal: WordProposalCreator.skeletonize(proposal)};
+        const body = {wordProposal: WordProposalCreator.skeletonize(proposal)};
         ExternalRestController.respond(response, 201, body);
       } catch (error) {
         ExternalRestController.respondByLimitError(response, error);
@@ -45,15 +45,15 @@ export class WordProposalExternalRestController extends ExternalRestController {
     }
   }
 
-  @endpoint("/dictionary/:identifier/wordProposal/:proposalId", "delete")
+  @endpoint("/dictionary/:identifier/wordProposal/:wordProposalId", "delete")
   @before(checkMe(), limit(), validateQuery("discardWordProposal"), checkDictionary("edit"))
   public async [Symbol()](request: FilledRequest<"discardWordProposal", "dictionary">, response: Response<"discardWordProposal">): Promise<void> {
     const {dictionary} = request.middlewareBody;
-    const proposalId = request.params.proposalId;
-    const proposal = await WordProposalModel.fetchOneByDictionaryAndId(dictionary, proposalId);
+    const wordProposalId = request.params.wordProposalId;
+    const proposal = await WordProposalModel.fetchOneByDictionaryAndId(dictionary, wordProposalId);
     if (proposal) {
       await proposal.discard();
-      const body = {proposal: WordProposalCreator.skeletonize(proposal)};
+      const body = {wordProposal: WordProposalCreator.skeletonize(proposal)};
       ExternalRestController.respond(response, 200, body);
     } else {
       ExternalRestController.respond(response, 404, {error: "noSuchWordProposal"});

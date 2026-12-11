@@ -23,7 +23,7 @@ export class ExampleProposalExternalRestController extends ExternalRestControlle
     const range = new QueryRange(skip, limit);
     const hitResult = await ExampleProposalModel.fetchByDictionary(dictionary, range);
     const [hitProposals, hitSize] = mapWithSize(hitResult, ExampleProposalCreator.skeletonize);
-    const body = {proposals: hitProposals, total: hitSize};
+    const body = {exampleProposals: hitProposals, total: hitSize};
     ExternalRestController.respond(response, 200, body);
   }
 
@@ -31,11 +31,11 @@ export class ExampleProposalExternalRestController extends ExternalRestControlle
   @before(checkMe(), limit(), validateBody("addExampleProposal"), checkDictionary("edit"))
   public async [Symbol()](request: FilledRequest<"addExampleProposal", "dictionary">, response: Response<"addExampleProposal">): Promise<void> {
     const {dictionary} = request.middlewareBody;
-    const {translation, comment} = request.body.proposal;
+    const {translation, comment} = request.body.exampleProposal;
     if (translation !== "") {
       try {
         const proposal = await ExampleProposalModel.add(dictionary, translation, comment);
-        const body = {proposal: ExampleProposalCreator.skeletonize(proposal)};
+        const body = {exampleProposal: ExampleProposalCreator.skeletonize(proposal)};
         ExternalRestController.respond(response, 201, body);
       } catch (error) {
         ExternalRestController.respondByLimitError(response, error);
@@ -45,15 +45,15 @@ export class ExampleProposalExternalRestController extends ExternalRestControlle
     }
   }
 
-  @endpoint("/dictionary/:identifier/exampleProposal/:proposalId", "delete")
+  @endpoint("/dictionary/:identifier/exampleProposal/:exampleProposalId", "delete")
   @before(checkMe(), limit(), validateQuery("discardExampleProposal"), checkDictionary("edit"))
   public async [Symbol()](request: FilledRequest<"discardExampleProposal", "dictionary">, response: Response<"discardExampleProposal">): Promise<void> {
     const {dictionary} = request.middlewareBody;
-    const proposalId = request.params.proposalId;
-    const proposal = await ExampleProposalModel.fetchOneByDictionaryAndId(dictionary, proposalId);
+    const exampleProposalId = request.params.exampleProposalId;
+    const proposal = await ExampleProposalModel.fetchOneByDictionaryAndId(dictionary, exampleProposalId);
     if (proposal) {
       await proposal.discard();
-      const body = {proposal: ExampleProposalCreator.skeletonize(proposal)};
+      const body = {exampleProposal: ExampleProposalCreator.skeletonize(proposal)};
       ExternalRestController.respond(response, 200, body);
     } else {
       ExternalRestController.respond(response, 404, {error: "noSuchExampleProposal"});

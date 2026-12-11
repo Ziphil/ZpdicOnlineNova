@@ -159,19 +159,19 @@ export const SERVER_SCHEMATA = {
     },
     response: {
       ...defaultResponse,
-      200: mixed<WithTotal<WordProposal$Out, "proposals">>()
+      200: mixed<WithTotal<WordProposal$Out, "wordProposals">>()
     }
   },
   addWordProposal: {
     request: {
       ...defaultRequest,
       body: object({
-        proposal: EditableWordProposal$In.required()
+        wordProposal: EditableWordProposal$In.required()
       })
     },
     response: {
       ...defaultResponse,
-      201: mixed<{proposal: WordProposal$Out}>()
+      201: mixed<{wordProposal: WordProposal$Out}>()
     }
   },
   discardWordProposal: {
@@ -180,7 +180,7 @@ export const SERVER_SCHEMATA = {
     },
     response: {
       ...defaultResponse,
-      200: mixed<{proposal: WordProposal$Out}>()
+      200: mixed<{wordProposal: WordProposal$Out}>()
     }
   },
   fetchExampleProposals: {
@@ -190,19 +190,19 @@ export const SERVER_SCHEMATA = {
     },
     response: {
       ...defaultResponse,
-      200: mixed<WithTotal<ExampleProposal$Out, "proposals">>()
+      200: mixed<WithTotal<ExampleProposal$Out, "exampleProposals">>()
     }
   },
   addExampleProposal: {
     request: {
       ...defaultRequest,
       body: object({
-        proposal: EditableExampleProposal$In.required()
+        exampleProposal: EditableExampleProposal$In.required()
       })
     },
     response: {
       ...defaultResponse,
-      201: mixed<{proposal: ExampleProposal$Out}>()
+      201: mixed<{exampleProposal: ExampleProposal$Out}>()
     }
   },
   discardExampleProposal: {
@@ -211,7 +211,7 @@ export const SERVER_SCHEMATA = {
     },
     response: {
       ...defaultResponse,
-      200: mixed<{proposal: ExampleProposal$Out}>()
+      200: mixed<{exampleProposal: ExampleProposal$Out}>()
     }
   }
 } as const;
