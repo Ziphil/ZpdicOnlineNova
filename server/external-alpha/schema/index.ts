@@ -2,6 +2,7 @@
 
 export * from "./example/example";
 export * from "./example-offer/linked-example-offer";
+export * from "./example-proposal/example-proposal";
 export * from "./word/equivalent";
 export * from "./word/information";
 export * from "./word/linked-word";

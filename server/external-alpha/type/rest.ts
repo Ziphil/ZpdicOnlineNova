@@ -2,8 +2,10 @@
 
 import {InferType, mixed, object} from "yup";
 import {
+  EditableExampleProposal$In,
   EditableWord$In,
   EditableWordProposal$In,
+  ExampleProposal$Out,
   NormalWordParameter$In,
   Range,
   WithTotal,
@@ -100,6 +102,37 @@ export const SERVER_SCHEMATA = {
     response: {
       ...defaultResponse,
       200: mixed<{proposal: WordProposal$Out}>()
+    }
+  },
+  fetchExampleProposals: {
+    request: {
+      ...defaultRequest,
+      query: Range
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<WithTotal<ExampleProposal$Out, "proposals">>()
+    }
+  },
+  addExampleProposal: {
+    request: {
+      ...defaultRequest,
+      body: object({
+        proposal: EditableExampleProposal$In.required()
+      })
+    },
+    response: {
+      ...defaultResponse,
+      201: mixed<{proposal: ExampleProposal$Out}>()
+    }
+  },
+  discardExampleProposal: {
+    request: {
+      ...defaultRequest
+    },
+    response: {
+      ...defaultResponse,
+      200: mixed<{proposal: ExampleProposal$Out}>()
     }
   }
 } as const;

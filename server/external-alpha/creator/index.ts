@@ -1,5 +1,6 @@
 //
 
+export * from "./example-proposal/example-proposal";
 export * from "./word/equivalent";
 export * from "./word/information";
 export * from "./word/linked-word";
