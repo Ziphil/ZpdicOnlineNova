@@ -65,7 +65,7 @@ export const EditArticleDialog = create(
         const addArticlePageUrl = addArticlePageUrlBase + `/${(value.number === null) ? "new" : value.number}?value=${rison.encode(value)}`;
         window.open(addArticlePageUrl);
       } else {
-        formSpec.form.reset();
+        formSpec.form.reset(getEditArticleFormValue(initialData));
         setOpen(true);
       }
     }, [addArticlePageUrlBase, initialData, formSpec.form]);
