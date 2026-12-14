@@ -14,7 +14,7 @@ import {
   GeneralIcon,
   useTrans
 } from "zographia";
-import {EditTemplateWordForm, EditTemplateWordFormValue, EditTemplateWordInitialData, useEditTemplateWord} from "/client/component/compound/edit-word-form";
+import {EditTemplateWordForm, EditTemplateWordFormValue, EditTemplateWordInitialData, getEditTemplateWordFormValue, useEditTemplateWord} from "/client/component/compound/edit-word-form";
 import {create} from "/client/component/create";
 import {assignRef} from "/client/util/ref";
 import {DictionaryWithExecutors} from "/server/internal/skeleton";
@@ -51,9 +51,9 @@ export const EditTemplateWordDialog = create(
     assignRef(actualFormRef, formSpec.form);
 
     const openDialog = useCallback(function (event: MouseEvent<HTMLButtonElement>): void {
-      formSpec.form.reset();
+      formSpec.form.reset(getEditTemplateWordFormValue(initialData));
       setOpen(true);
-    }, [formSpec.form]);
+    }, [initialData, formSpec.form]);
 
     return (
       <Fragment>

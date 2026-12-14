@@ -65,7 +65,7 @@ export const EditWordDialog = create(
         const addWordPageUrl = addWordPageUrlBase + `/${(initialData?.forceAdd || value.number === null) ? "new" : value.number}?value=${rison.encode(value)}`;
         window.open(addWordPageUrl);
       } else {
-        formSpec.form.reset();
+        formSpec.form.reset(getEditWordFormValue(initialData));
         setOpen(true);
       }
     }, [addWordPageUrlBase, initialData, formSpec.form]);
