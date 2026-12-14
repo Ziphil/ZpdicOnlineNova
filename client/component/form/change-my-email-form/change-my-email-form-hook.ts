@@ -2,6 +2,7 @@
 
 import {BaseSyntheticEvent, useMemo} from "react";
 import {Asserts, object, string} from "yup";
+import {useRefetchMe} from "/client/hook/auth";
 import {UseFormReturn, useForm} from "/client/hook/form";
 import {useRequest} from "/client/hook/request";
 import {useToast} from "/client/hook/toast";
@@ -22,12 +23,14 @@ export type ChangeMyEmailSpec = {
 export function useChangeMyEmail(me: UserWithDetail): ChangeMyEmailSpec {
   const form = useForm<FormValue>(SCHEMA, {email: me.email}, {});
   const request = useRequest();
+  const refetchMe = useRefetchMe();
   const {dispatchSuccessToast} = useToast();
   const handleSubmit = useMemo(() => form.handleSubmit(async (value) => {
     const response = await request("changeMyEmail", {email: value.email});
     await switchResponse(response, async () => {
+      await refetchMe();
       dispatchSuccessToast("changeMyEmail");
     });
-  }), [request, form, dispatchSuccessToast]);
+  }), [request, refetchMe, form, dispatchSuccessToast]);
   return {form, handleSubmit};
 }

@@ -53,6 +53,7 @@ export function useEditExample(dictionary: Dictionary, initialData: EditExampleI
       await Promise.all([
         invalidateResponses("searchWords", (query) => query.number === dictionary.number),
         invalidateResponses("searchExamples", (query) => query.number === dictionary.number),
+        invalidateResponses("fetchExample", (query) => query.number === dictionary.number && query.exampleNumber === example.number),
         invalidateResponses("fetchExamplesByOffer", (query) => query.number === dictionary.number),
         invalidateResponses("fetchDictionarySizes", (query) => query.number === dictionary.number)
       ]);
