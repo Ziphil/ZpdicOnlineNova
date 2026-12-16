@@ -968,6 +968,8 @@ termsAgreementBanner:
       La nova <termsLink>uzkondiĉoj</termsLink> kaj <privacyLink>privateca politiko</privacyLink> validas ekde {dateString}.
   button:
     agree: "Konsenti"
+timeoutView:
+  message: "La serĉo estis ĉesigita ĉar ĝi daŭris tro longe\nBonvolu malvastigi la serĉkondiĉojn"
 userHeader:
   tab:
     dictionary: "Vortaroj"

@@ -13,7 +13,8 @@ import {
 } from "/client/util/request";
 import {switchResponse} from "/client/util/response";
 import {ResponseError} from "/client/util/response-error";
-import type {ProcessName, RequestData, ResponseData, SuccessResponseData} from "/server/internal/type/rest";
+import type {CustomErrorType} from "/server/internal/skeleton";
+import type {ErrorResponseData, ProcessName, RequestData, ResponseData, SuccessResponseData} from "/server/internal/type/rest";
 
 
 export const queryClient = new QueryClient({
@@ -94,6 +95,31 @@ export function useSuspenseResponse<N extends ProcessName>(name: N, data: Reques
   return [responseData, responseResult];
 }
 
+/** `useSuspenseResponse` と同様にレスポンスを取得します。
+ * ただし、`acceptedErrorTypes` に含まれるタイプのエラーが返された場合は、例外を投げずに、レスポンスデータの代わりにそのエラーのタイプを返します。
+ * それ以外のエラーが返された場合は、`useSuspenseResponse` と同様に例外を投げます。*/
+export function useSuspenseResponseWithError<N extends ProcessName, T extends CustomErrorType<ErrorResponseData<N>>>(name: N, data: RequestData<N>, acceptedErrorTypes: Array<T>, config: SuspenseResponseWithErrorConfig<N, T> = {}): [SuccessResponseData<N> | undefined, T | null, SuspenseResponseWithErrorRest<N, T>] {
+  const responseResult = useRawSuspenseQuery<ResponseDataOrErrorType<N, T>>({
+    ...config,
+    queryKey: [name, data, "withError"],
+    queryFn: async () => {
+      const response = await doRequest(name, data, config);
+      return switchResponse<N, ResponseDataOrErrorType<N, T>>(response, (data) => {
+        return {data, errorType: null};
+      }, (body) => {
+        const errorType = findAcceptedErrorType(body, acceptedErrorTypes);
+        if (errorType !== null) {
+          return {data: undefined, errorType};
+        } else {
+          throw new ResponseError(name, data, response);
+        }
+      });
+    }
+  });
+  const {data: responseData, errorType} = responseResult.data;
+  return [responseData, errorType, responseResult];
+}
+
 export async function fetchResponse<N extends ProcessName>(name: N, data: RequestData<N>, config: RequestConfig = {}): Promise<SuccessResponseData<N>> {
   const responseResult = await queryClient.fetchQuery({
     queryKey: [name, data],
@@ -137,9 +163,21 @@ export async function invalidateAllResponses(): Promise<void> {
   await queryClient.invalidateQueries();
 }
 
+function findAcceptedErrorType<T extends string>(body: unknown, acceptedErrorTypes: Array<T>): T | null {
+  if (typeof body === "object" && body !== null && "type" in body && acceptedErrorTypes.includes(body.type as T)) {
+    return body.type as T;
+  } else {
+    return null;
+  }
+}
+
 type ResponseConfig<N extends ProcessName> = RequestConfig & Omit<UseQueryOptions<ResponseData<N>>, "queryKey" | "queryFn">;
 type SuspenseResponseConfig<N extends ProcessName> = RequestConfig & Omit<UseSuspenseQueryOptions<SuccessResponseData<N>>, "queryKey" | "queryFn">;
 type ResponseRest<N extends ProcessName> = Omit<UseQueryResult<ResponseData<N>>, "data" | "error">;
 type SuspenseResponseRest<N extends ProcessName> = Omit<UseSuspenseQueryResult<SuccessResponseData<N>>, "data" | "error">;
+
+type SuspenseResponseWithErrorConfig<N extends ProcessName, T extends string> = RequestConfig & Omit<UseSuspenseQueryOptions<ResponseDataOrErrorType<N, T>>, "queryKey" | "queryFn">;
+type SuspenseResponseWithErrorRest<N extends ProcessName, T extends string> = Omit<UseSuspenseQueryResult<ResponseDataOrErrorType<N, T>>, "data" | "error">;
+type ResponseDataOrErrorType<N extends ProcessName, T extends string> = {data: SuccessResponseData<N>, errorType: null} | {data: undefined, errorType: T};
 
 type FalsyData = undefined | null | false;

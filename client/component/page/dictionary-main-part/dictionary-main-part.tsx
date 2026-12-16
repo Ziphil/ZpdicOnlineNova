@@ -8,10 +8,11 @@ import {Markdown} from "/client/component/atom/markdown";
 import {AddWordProposalDialog} from "/client/component/compound/add-word-proposal-dialog";
 import {SearchWordForm} from "/client/component/compound/search-word-form";
 import {SuggestionCard} from "/client/component/compound/suggestion-card";
+import {TimeoutView} from "/client/component/compound/timeout-view";
 import {WordList} from "/client/component/compound/word-list";
 import {create} from "/client/component/create";
 import {useDictionary} from "/client/hook/dictionary";
-import {useSuspenseResponse} from "/client/hook/request";
+import {useSuspenseResponse, useSuspenseResponseWithError} from "/client/hook/request";
 import {Search, useSearchQuery} from "/client/hook/search";
 import {getDictionarySpecialPaths} from "/client/util/dictionary";
 import {calcOffsetSpec} from "/client/util/misc";
@@ -34,11 +35,10 @@ export const DictionaryMainPart = create(
     const [authorities] = useSuspenseResponse("fecthMyDictionaryAuthorities", {identifier: dictionary.number});
 
     const [query, setQuery, pending] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [hitResult] = useSuspenseResponse("searchWords", {number: dictionary.number, parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
-    const [hitWords, hitSize] = hitResult.words;
-    const hitSuggestions = hitResult.suggestions;
+    const [hitResult] = useSuspenseResponseWithError("searchWords", {number: dictionary.number, parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, ["searchTimeout"]);
+    const hitSize = hitResult?.words[1] ?? null;
 
-    const showHitSizeCap = query.parameter.kind === "normal" && query.parameter.options.shuffleSeed !== null && hitSize >= 50;
+    const showHitSizeCap = query.parameter.kind === "normal" && query.parameter.options.shuffleSeed !== null && hitSize !== null && hitSize >= 50;
 
     const handleParameterCommit = useCallback(function (parameter: WordParameter): void {
       setQuery({parameter, page: 0, showExplanation: false});
@@ -78,17 +78,23 @@ export const DictionaryMainPart = create(
                 <div/>
               )}
               <div styleName="size">
-                {(pending) ? <LoadingIcon/> : (showHitSizeCap) ? <>{transNumber(50)}+</> : transNumber(hitSize)}
+                {(pending) ? <LoadingIcon/> : (hitSize === null) ? null : (showHitSizeCap) ? <>{transNumber(50)}+</> : transNumber(hitSize)}
               </div>
             </div>
-            <SuggestionCard dictionary={dictionary} suggestions={hitSuggestions}/>
-            <WordList
-              dictionary={dictionary}
-              words={hitWords}
-              showInfo={true}
-              emptyType={(hitSuggestions.length > 0) ? "none" : (authorities?.includes("edit")) ? "create" : "proposal"}
-              pageSpec={{size: 50, hitSize, page: query.page, onPageSet: handlePageSet}}
-            />
+            {(hitResult !== undefined) ? (
+              <>
+                <SuggestionCard dictionary={dictionary} suggestions={hitResult.suggestions}/>
+                <WordList
+                  dictionary={dictionary}
+                  words={hitResult.words[0]}
+                  showInfo={true}
+                  emptyType={(hitResult.suggestions.length > 0) ? "none" : (authorities?.includes("edit")) ? "create" : "proposal"}
+                  pageSpec={{size: 50, hitSize: hitResult.words[1], page: query.page, onPageSet: handlePageSet}}
+                />
+              </>
+            ) : (
+              <TimeoutView/>
+            )}
           </div>
         </div>
       </div>

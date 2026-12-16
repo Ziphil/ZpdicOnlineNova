@@ -968,6 +968,8 @@ termsAgreementBanner:
       The new <termsLink>terms of service</termsLink> and <privacyLink>privacy policy</privacyLink> have been in effect since {dateString}.
   button:
     agree: "Agree"
+timeoutView:
+  message: "The search was stopped because it took too long\nPlease narrow down your search conditions"
 userHeader:
   tab:
     dictionary: "Dictionaries"

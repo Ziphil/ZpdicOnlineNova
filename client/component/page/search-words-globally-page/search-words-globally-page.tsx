@@ -7,8 +7,9 @@ import {Header} from "/client/component/compound/header";
 import {MainContainer, Page} from "/client/component/compound/page";
 import {SimpleSearchWordForm} from "/client/component/compound/simple-search-word-form";
 import {SimpleWordList} from "/client/component/compound/simple-word-list";
+import {TimeoutView} from "/client/component/compound/timeout-view";
 import {create} from "/client/component/create";
-import {useSuspenseResponse} from "/client/hook/request";
+import {useSuspenseResponseWithError} from "/client/hook/request";
 import {Search, useSearchQuery} from "/client/hook/search";
 import {calcOffsetSpec} from "/client/util/misc";
 import {NormalWordParameter} from "/server/internal/skeleton";
@@ -25,7 +26,7 @@ export const SearchWordsGloballyPage = create(
     const {trans, transNumber} = useTrans("searchWordsGloballyPage");
 
     const [query, setQuery, pending] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [[hitWords, hitSize]] = useSuspenseResponse("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)});
+    const [hitResult] = useSuspenseResponseWithError("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, ["searchTimeout"]);
 
     const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
       setQuery({parameter, page: 0});
@@ -49,14 +50,18 @@ export const SearchWordsGloballyPage = create(
             <div styleName="content">
               <div styleName="header">
                 <div styleName="size">
-                  {(pending) ? <LoadingIcon/> : transNumber(hitSize)}
+                  {(pending) ? <LoadingIcon/> : (hitResult !== undefined) ? transNumber(hitResult[1]) : null}
                 </div>
               </div>
-              <SimpleWordList
-                words={hitWords}
-                emptyType={(query.parameter.text.length > 0) ? "normal" : "noText"}
-                pageSpec={{size: 50, hitSize, page: query.page, onPageSet: handlePageSet}}
-              />
+              {(hitResult !== undefined) ? (
+                <SimpleWordList
+                  words={hitResult[0]}
+                  emptyType={(query.parameter.text.length > 0) ? "normal" : "noText"}
+                  pageSpec={{size: 50, hitSize: hitResult[1], page: query.page, onPageSet: handlePageSet}}
+                />
+              ) : (
+                <TimeoutView/>
+              )}
             </div>
           </div>
         </MainContainer>
