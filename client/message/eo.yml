@@ -932,6 +932,9 @@ shareMenu:
       La ligilo estas kopiita.
     screenshot: |-
       La ekrankopio estas konservita.
+simpleSearchWordForm:
+  button:
+    shuffleResult: "Miksi rezultojn"
 simpleWordList:
   empty:
     normal: "Neniuj kongruaj vortoj estis trovitaj"

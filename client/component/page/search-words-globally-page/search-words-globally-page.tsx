@@ -27,6 +27,9 @@ export const SearchWordsGloballyPage = create(
 
     const [query, setQuery, pending] = useSearchQuery({serializeQuery, deserializeQuery});
     const [hitResult] = useSuspenseResponseWithError("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, ["searchTimeout"]);
+    const hitSize = hitResult?.[1] ?? null;
+
+    const showHitSizeCap = query.parameter.options.shuffleSeed !== null && hitSize !== null && hitSize >= 50;
 
     const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
       setQuery({parameter, page: 0});
@@ -50,7 +53,7 @@ export const SearchWordsGloballyPage = create(
             <div styleName="content">
               <div styleName="header">
                 <div styleName="size">
-                  {(pending) ? <LoadingIcon/> : (hitResult !== undefined) ? transNumber(hitResult[1]) : null}
+                  {(pending) ? <LoadingIcon/> : (hitSize === null) ? null : (showHitSizeCap) ? <>{transNumber(50)}+</> : transNumber(hitSize)}
                 </div>
               </div>
               {(hitResult !== undefined) ? (

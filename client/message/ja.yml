@@ -932,6 +932,9 @@ shareMenu:
       リンクをコピーしました。
     screenshot: |-
       スクリーンショットを保存しました。
+simpleSearchWordForm:
+  button:
+    shuffleResult: "検索結果をシャッフル"
 simpleWordList:
   empty:
     normal: "該当する単語は見つかりませんでした"

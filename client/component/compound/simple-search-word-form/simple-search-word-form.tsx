@@ -1,12 +1,13 @@
 /* eslint-disable react/jsx-closing-bracket-location */
 
-import {faSearch} from "@fortawesome/sharp-regular-svg-icons";
-import {ReactElement} from "react";
+import {faSearch, faShuffle} from "@fortawesome/sharp-regular-svg-icons";
+import {ReactElement, useCallback} from "react";
 import {Controller} from "react-hook-form";
-import {AdditionalProps, GeneralIcon, Input, InputAddon} from "zographia";
+import {AdditionalProps, Button, ButtonIconbag, GeneralIcon, Input, InputAddon, useTrans} from "zographia";
 import {WordModeSelect} from "/client/component/atom/word-mode-select";
 import {WordTypeSelect} from "/client/component/atom/word-type-select";
 import {create} from "/client/component/create";
+import {UseFormReturn} from "/client/hook/form";
 import {useSearchForm} from "/client/hook/search-form";
 import {preventDefault} from "/client/util/form";
 import {NormalWordParameter, WordMode, WordType} from "/server/internal/skeleton";
@@ -24,8 +25,15 @@ export const SimpleSearchWordForm = create(
     className?: string
   } & AdditionalProps): ReactElement {
 
-    const {form} = useSearchForm({parameter, debouncedNames: ["text"], toFormValue, fromFormValue, onCommit: onParameterCommit});
-    const {register, control} = form;
+    const {trans} = useTrans("simpleSearchWordForm");
+
+    const {form, commit} = useSearchForm({parameter, debouncedNames: ["text"], toFormValue, fromFormValue, onCommit: onParameterCommit, onChange: resetShuffleSeed});
+    const {register, control, setValue} = form;
+
+    const shuffle = useCallback(function (): void {
+      setValue("shuffleSeed", Date.now().toString());
+      commit();
+    }, [setValue, commit]);
 
     return (
       <form styleName="root" onSubmit={preventDefault} {...rest}>
@@ -42,6 +50,12 @@ export const SimpleSearchWordForm = create(
             <WordTypeSelect optionTypes={FORM_WORD_TYPES} kind="flexible" type={field.value} onSet={field.onChange}/>
           )}/>
         </div>
+        <div styleName="row">
+          <Button scheme="secondary" variant="underline" onClick={shuffle}>
+            <ButtonIconbag><GeneralIcon icon={faShuffle}/></ButtonIconbag>
+            {trans("button.shuffleResult")}
+          </Button>
+        </div>
       </form>
     );
 
@@ -52,13 +66,20 @@ export const SimpleSearchWordForm = create(
 const FORM_WORD_MODES = ["both", "spelling", "term"] as ReadonlyArray<WordMode>;
 const FORM_WORD_TYPES = ["prefix", "exact"] as ReadonlyArray<WordType>;
 
+function resetShuffleSeed(form: UseFormReturn<SimpleSearchWordFormValue>, name: string | undefined): void {
+  if (name !== "shuffleSeed" && form.getValues("shuffleSeed") !== null) {
+    form.setValue("shuffleSeed", null);
+  }
+}
+
 function toFormValue(parameter: NormalWordParameter): SimpleSearchWordFormValue {
   const mode = (FORM_WORD_MODES.includes(parameter.mode)) ? parameter.mode : "both";
   const type = (FORM_WORD_TYPES.includes(parameter.type)) ? parameter.type : "prefix";
   const value = {
     text: parameter.text,
     mode,
-    type
+    type,
+    shuffleSeed: parameter.options.shuffleSeed
   } satisfies SimpleSearchWordFormValue;
   return value;
 }
@@ -72,7 +93,7 @@ function fromFormValue(value: SimpleSearchWordFormValue): NormalWordParameter {
     order: {mode: "unicode", direction: "ascending"},
     options: {
       ignore: {case: false},
-      shuffleSeed: null,
+      shuffleSeed: value.shuffleSeed,
       enableSuggestions: false
     }
   } satisfies NormalWordParameter;
@@ -82,5 +103,6 @@ function fromFormValue(value: SimpleSearchWordFormValue): NormalWordParameter {
 type SimpleSearchWordFormValue = {
   text: string,
   mode: WordMode,
-  type: WordType
+  type: WordType,
+  shuffleSeed: string | null
 };

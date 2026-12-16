@@ -932,6 +932,9 @@ shareMenu:
       Copied the link.
     screenshot: |-
       Saved the screenshot.
+simpleSearchWordForm:
+  button:
+    shuffleResult: "Shuffle results"
 simpleWordList:
   empty:
     normal: "No matching words were found"
