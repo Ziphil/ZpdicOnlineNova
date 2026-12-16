@@ -84,7 +84,7 @@ paths:
         401:
           $ref: "#/components/responses/generalUnauthorized"
         400:
-          $ref: "#/components/responses/generalBadRequest"
+          $ref: "#/components/responses/searchBadRequest"
         429:
           $ref: "#/components/responses/generalTooManyRequests"
 
@@ -1825,6 +1825,15 @@ components:
           enum: ["dictionarySaving"]
           example: "dictionarySaving"
 
+    Error#searchTimeout:
+      type: object
+      properties:
+        error:
+          type: string
+          enum: ["searchTimeout"]
+          example: "searchTimeout"
+      description: "検索に時間がかかりすぎてサーバー側で検索を打ち切った場合"
+
     Error#invalidRequest:
       type: object
       properties:
@@ -1929,6 +1938,14 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/Error#invalidRequest"
+    searchBadRequest:
+      description: "リクエストの内容が誤っている場合 or 検索に時間がかかりすぎた場合"
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/Error#invalidRequest"
+              - $ref: "#/components/schemas/Error#searchTimeout"
     addWordBadRequest:
       description: "リクエストの内容が誤っている場合 or 保存できるデータの上限を超えている場合"
       content:

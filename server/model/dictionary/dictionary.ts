@@ -37,6 +37,7 @@ import {WordParameter} from "/server/model/word-parameter/word-parameter";
 import {calcDictionaryStatistics, calcWordSpellingFrequencies} from "/server/util/dictionary";
 import {LiteralType, LiteralUtilType} from "/server/util/literal-type";
 import {LogUtil} from "/server/util/log";
+import {isMongoTimeoutError} from "/server/util/mongo";
 import {QueryRange, WithSize} from "/server/util/query";
 import {createSequentialQueue} from "/server/util/queue";
 import {IDENTIFIER_REGEXP, calcDataSize} from "/server/util/validation";
@@ -169,7 +170,7 @@ export class DictionarySchema {
       const dictionaries = await DictionaryModel.find().where("visibility", "public");
       const dictionaryMap = new Map(dictionaries.map((dictionary) => [dictionary.id, dictionary] as const));
       const query = parameter.createQuery(dictionaries);
-      const [words, size] = await QueryRange.restrictWithSize(query, range);
+      const [words, size] = await DictionarySchema.rethrowSearchTimeout(QueryRange.restrictWithSize(query, range));
       const hitResults = words.map((word) => ({dictionary: dictionaryMap.get(word.dictionary.toString())!, word}));
       return [hitResults, size];
     } else {
@@ -549,10 +550,10 @@ export class DictionarySchema {
   public async searchWords(this: Dictionary, parameter: WordParameter, range?: QueryRange): Promise<{words: WithSize<Word>, suggestions: Array<Suggestion>}> {
     const query = parameter.createQuery([this]);
     const suggestionQuery = parameter.createSuggestionQuery([this]);
-    const [words, suggestions] = await Promise.all([
+    const [words, suggestions] = await DictionarySchema.rethrowSearchTimeout(Promise.all([
       QueryRange.restrictWithSize(query, range),
       suggestionQuery?.then((suggestions) => suggestions.map((suggestion) => new Suggestion(suggestion.title, suggestion.word))) ?? Promise.resolve([])
-    ]);
+    ]));
     return {words, suggestions};
   }
 
@@ -562,10 +563,10 @@ export class DictionarySchema {
     const partParameter = new NormalWordParameter(pattern, "both", "part", {mode: "unicode", direction: "ascending"}, {ignore: {case: true}, shuffleSeed: null, enableSuggestions: false});
     const exactQuery = exactParameter.createQuery([this]);
     const partQuery = partParameter.createQuery([this]);
-    const [exactWords, partWords] = await Promise.all([
+    const [exactWords, partWords] = await DictionarySchema.rethrowSearchTimeout(Promise.all([
       QueryRange.restrict(exactQuery, range),
       QueryRange.restrict(partQuery, range)
-    ]);
+    ]));
     const exactWordIds = new Set<string>(exactWords.map((word) => word.id));
     const words = [...exactWords, ...partWords.filter((word) => !exactWordIds.has(word.id))].slice(0, 50);
     return words;
@@ -768,6 +769,21 @@ export class DictionarySchema {
     ]);
     const maxNumber = Math.max(dictionaries[0]?.number ?? 0, oldDictionaries[0]?.number ?? 0);
     return maxNumber + 1;
+  }
+
+  /** 与えられた検索処理の結果を待って返します。
+   * 検索クエリが制限時間を超えて DB 側で打ち切られた場合は、`searchTimeout` エラーとして投げ直します。*/
+  private static async rethrowSearchTimeout<T>(promise: PromiseLike<T>): Promise<T> {
+    try {
+      const result = await promise;
+      return result;
+    } catch (error) {
+      if (isMongoTimeoutError(error)) {
+        throw new CustomError("searchTimeout");
+      } else {
+        throw error;
+      }
+    }
   }
 
 }

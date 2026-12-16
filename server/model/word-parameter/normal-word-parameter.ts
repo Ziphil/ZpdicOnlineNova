@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 
 import {Aggregate} from "mongoose";
+import {SEARCH_TIMEOUTS} from "/server/model/constant";
 import {Dictionary} from "/server/model/dictionary/dictionary";
 import {Word, WordModel} from "/server/model/word/word";
 import {RawSuggestion, WordIgnoreOptions, WordMode, WordOrder, WordParameter, WordType} from "/server/model/word-parameter/word-parameter";
@@ -31,9 +32,9 @@ export class NormalWordParameter extends WordParameter {
     const needle = WordParameter.createNeedle(this.text, this.type, this.options.ignore);
     const sortKey = WordParameter.createSortKey(this.order);
     const disjunctFilters = keys.map((key) => WordModel.find().where(key, needle).getFilter());
-    const query = WordModel.find().in("dictionary", dictionaries.map((dictionary) => dictionary["_id"])).or(disjunctFilters).sort(sortKey);
+    const query = WordModel.find().in("dictionary", dictionaries.map((dictionary) => dictionary["_id"])).or(disjunctFilters).sort(sortKey).maxTimeMS(SEARCH_TIMEOUTS.word);
     if (this.options.shuffleSeed !== null) {
-      const promise = WordModel.aggregate().match(query.getFilter()).sample(50).exec();
+      const promise = WordModel.aggregate().match(query.getFilter()).sample(50).option({maxTimeMS: SEARCH_TIMEOUTS.word}).exec();
       return promise;
     } else {
       return query;
@@ -52,7 +53,8 @@ export class NormalWordParameter extends WordParameter {
           .unwind("$oldVariations")
           .unwind("$oldVariations")
           .match({"oldVariations.name": needle})
-          .project({"title": "$oldVariations.title", "word": "$$CURRENT"});
+          .project({"title": "$oldVariations.title", "word": "$$CURRENT"})
+          .option({maxTimeMS: SEARCH_TIMEOUTS.word});
         return aggregate;
       } else {
         return null;

@@ -242,21 +242,21 @@ type ServerSpecs = {
     request: {number: number, parameter: WordParameter, offset?: number, size?: number},
     response: {
       success: {words: WithSize<WordWithExamples>, suggestions: Array<Suggestion>},
-      error: CustomError<"noSuchDictionary">
+      error: CustomError<"noSuchDictionary" | "searchTimeout">
     }
   },
   searchWordsGlobally: {
     request: {parameter: NormalWordParameter, offset?: number, size?: number},
     response: {
       success: WithSize<WordWithDictionary>,
-      error: never
+      error: CustomError<"searchTimeout">
     }
   },
   searchRelationWords: {
     request: {number: number, pattern: string},
     response: {
       success: Array<Word>,
-      error: CustomError<"noSuchDictionary">
+      error: CustomError<"noSuchDictionary" | "searchTimeout">
     }
   },
   queueDownloadDictionary: {

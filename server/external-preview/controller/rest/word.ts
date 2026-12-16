@@ -22,10 +22,18 @@ export class WordExternalRestController extends ExternalRestController {
     const {skip, limit, ...rawParameter} = request.query;
     const parameter = WordParameterCreator.enflesh(rawParameter);
     const range = new QueryRange(skip, limit);
-    const hitResult = await dictionary.searchWords(parameter, range);
-    const [hitWords, hitSize] = await mapWithSizeAsync(hitResult.words, WordCreator.skeletonizeWithExamples);
-    const body = {words: hitWords, total: hitSize};
-    ExternalRestController.respond(response, 200, body);
+    try {
+      const hitResult = await dictionary.searchWords(parameter, range);
+      const [hitWords, hitSize] = await mapWithSizeAsync(hitResult.words, WordCreator.skeletonizeWithExamples);
+      const body = {words: hitWords, total: hitSize};
+      ExternalRestController.respond(response, 200, body);
+    } catch (error) {
+      if (CustomError.isCustomError(error, "searchTimeout")) {
+        ExternalRestController.respond(response, 400, {error: "searchTimeout"});
+      } else {
+        throw error;
+      }
+    }
   }
 
   @endpoint("/dictionary/:identifier/word/:wordNumber", "get")

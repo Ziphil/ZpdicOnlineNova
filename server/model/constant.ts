@@ -102,3 +102,7 @@ export const DEFAULT_USER_LIMITS = {
 export const SERVER_LIMITS = {
   uploadFileSize: 32 * 1024 * 1024
 } as const;
+
+export const SEARCH_TIMEOUTS = {
+  word: 5000
+} as const;

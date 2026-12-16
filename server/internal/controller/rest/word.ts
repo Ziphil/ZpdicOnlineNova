@@ -115,12 +115,16 @@ export class WordRestController extends InternalRestController {
     const {offset, size} = request.body;
     const parameter = WordParameterCreator.enflesh(request.body.parameter);
     const range = new QueryRange(offset, size);
-    const hitResult = await dictionary.searchWords(parameter, range);
-    const body = {
-      words: await mapWithSizeAsync(hitResult.words, WordCreator.skeletonizeWithExamples),
-      suggestions: hitResult.suggestions.map(SuggestionCreator.skeletonize)
-    };
-    InternalRestController.respond(response, body);
+    try {
+      const hitResult = await dictionary.searchWords(parameter, range);
+      const body = {
+        words: await mapWithSizeAsync(hitResult.words, WordCreator.skeletonizeWithExamples),
+        suggestions: hitResult.suggestions.map(SuggestionCreator.skeletonize)
+      };
+      InternalRestController.respond(response, body);
+    } catch (error) {
+      InternalRestController.respondByCustomError(response, ["searchTimeout"], error);
+    }
   }
 
   @post("/searchRelationWords")
@@ -128,9 +132,13 @@ export class WordRestController extends InternalRestController {
   public async [Symbol()](request: Request<"searchRelationWords">, response: Response<"searchRelationWords">): Promise<void> {
     const {dictionary} = request.middlewareBody as FilledMiddlewareBody<"dictionary">;
     const {pattern} = request.body;
-    const hitWords = await dictionary.searchRelationWords(pattern);
-    const body = hitWords.map(WordCreator.skeletonize);
-    InternalRestController.respond(response, body);
+    try {
+      const hitWords = await dictionary.searchRelationWords(pattern);
+      const body = hitWords.map(WordCreator.skeletonize);
+      InternalRestController.respond(response, body);
+    } catch (error) {
+      InternalRestController.respondByCustomError(response, ["searchTimeout"], error);
+    }
   }
 
   @post("/searchWordsGlobally")
@@ -138,9 +146,13 @@ export class WordRestController extends InternalRestController {
     const {offset, size} = request.body;
     const parameter = NormalWordParameterCreator.enflesh(request.body.parameter);
     const range = new QueryRange(offset, size);
-    const hitResult = await DictionaryModel.searchWordsGlobally(parameter, range);
-    const body = await mapWithSizeAsync(hitResult, ({dictionary, word}) => WordCreator.skeletonizeWithExamplesAndDictionary(word, dictionary));
-    InternalRestController.respond(response, body);
+    try {
+      const hitResult = await DictionaryModel.searchWordsGlobally(parameter, range);
+      const body = await mapWithSizeAsync(hitResult, ({dictionary, word}) => WordCreator.skeletonizeWithExamplesAndDictionary(word, dictionary));
+      InternalRestController.respond(response, body);
+    } catch (error) {
+      InternalRestController.respondByCustomError(response, ["searchTimeout"], error);
+    }
   }
 
 }
