@@ -1082,6 +1082,9 @@ changeAppearanceForm:
       label: "Kolora skemo"
       light: "Luma"
       dark: "Malluma"
+  labelHelper:
+    theme:
+      dark: "La koloroj de la malluma reĝimo ankoraŭ estas alĝustigataj."
 changeDictionaryEnableProposalsForm:
   label:
     word: "Petoj pri vortoj"

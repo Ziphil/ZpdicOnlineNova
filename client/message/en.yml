@@ -1082,6 +1082,9 @@ changeAppearanceForm:
       label: "Color theme"
       light: "Light"
       dark: "Dark"
+  labelHelper:
+    theme:
+      dark: "Colors in dark mode are still being adjusted."
 changeDictionaryEnableProposalsForm:
   label:
     word: "Word requests"

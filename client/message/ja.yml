@@ -1082,6 +1082,9 @@ changeAppearanceForm:
       label: "配色テーマ"
       light: "ライト"
       dark: "ダーク"
+  labelHelper:
+    theme:
+      dark: "ダークモードの色合いは調整中です。"
 changeDictionaryEnableProposalsForm:
   label:
     word: "単語作成依頼"
