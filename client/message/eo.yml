@@ -377,7 +377,7 @@ addWordProposalDialog:
       La komento devas enhavi maksimume 1,000 signojn.
 apiCredentialList:
   label:
-    limit: "{limit, number} {limit, plural, one {peto/minuto} other {petoj/minuto}}"
+    limit: "<number>{limit, number}</number><unit>{limit, plural, one {peto/minuto} other {petoj/minuto}}</unit>"
   table:
     createdDate: "Eldonita je"
     lastUsedDate: "Laste uzita je"

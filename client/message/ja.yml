@@ -377,7 +377,7 @@ addWordProposalDialog:
       コメントは 1,000 文字以内で入力してください。
 apiCredentialList:
   label:
-    limit: "{limit, number} リクエスト/分"
+    limit: "<number>{limit, number}</number><unit>リクエスト/分</unit>"
   table:
     createdDate: "発行日時"
     lastUsedDate: "最終使用日時"

@@ -377,7 +377,7 @@ addWordProposalDialog:
       The comment must be at most 1,000 characters long.
 apiCredentialList:
   label:
-    limit: "{limit, number} {limit, plural, one {request/min} other {requests/min}}"
+    limit: "<number>{limit, number}</number><unit>{limit, plural, one {request/min} other {requests/min}}</unit>"
   table:
     createdDate: "Issued at"
     lastUsedDate: "Last used at"
