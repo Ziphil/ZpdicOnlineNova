@@ -5,26 +5,20 @@
 
 .root {
   @include theme("light") {
-    --border-color: #{leveled-color("gray", 1)};
     --background-color: #{single-color("white")};
-    --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
-    --stain-color: #{alpha(single-color("stain-light"), 0.05)};
   }
   @include theme("dark") {
-    --border-color: #{leveled-color("gray", 8)};
-    --background-color: #{leveled-color("gray", 9)};
-    --box-shadow-color: #{alpha(single-color("black"), 0.2)};
-    --stain-color: #{alpha(single-color("stain-dark"), 0.125)};
+    --background-color: #{single-color("black")};
   }
 }
 
 .root {
   padding-block-start: 8zu;
   padding-inline: space("page-horizontal");
-  border-block-end: solid 1zx var(--border-color);
+  border-block-end: solid 1zx single-color("border");
   background-color: var(--background-color);
   background-image: background-image("noise");
-  box-shadow: shadow-setting("stain") var(--stain-color);
+  box-shadow: shadow-setting("stain") alpha(single-color("stain"), 0.5);
 }
 
 .tab-list {

@@ -5,12 +5,10 @@
 
 body {
   @include theme("light") {
-    --zog-color-primary-text-heading-hover: #{leveled-color("primary", 6)};
-    --zog-color-red-text-heading: #{leveled-color("red", 5)};
+    @include define-leveled-color("primary", "text-heading-hover", leveled-color("primary", 6));
   }
   @include theme("dark") {
-    --zog-color-primary-text-heading-hover: #{leveled-color("primary", 3)};
-    --zog-color-red-text-heading: #{leveled-color("red", 4)};
+    @include define-leveled-color("primary", "text-heading-hover", leveled-color("primary", 2));
   }
 }
 
