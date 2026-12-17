@@ -6,18 +6,20 @@ import {ArticleRestController} from "./article";
 import {DebugRestController} from "./debug";
 import {DictionaryRestController} from "./dictionary";
 import {ExampleRestController} from "./example";
+import {ExampleProposalRestController} from "./example-proposal";
 import {HistoryRestController} from "./history";
 import {InvitationRestController} from "./invitation";
 import {NotificationRestController} from "./notification";
 import {OtherRestController} from "./other";
-import {ProposalRestController} from "./proposal";
 import {ResourceRestController} from "./resource";
 import {UserRestController} from "./user";
 import {WordRestController} from "./word";
+import {WordProposalRestController} from "./word-proposal";
 
 
 export function use(application: Express, agenda: Agenda): void {
-  ProposalRestController.use(application, agenda);
+  WordProposalRestController.use(application, agenda);
+  ExampleProposalRestController.use(application, agenda);
   DictionaryRestController.use(application, agenda);
   ExampleRestController.use(application, agenda);
   ArticleRestController.use(application, agenda);

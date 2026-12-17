@@ -7,6 +7,9 @@
   @include theme("light") {
     --pie-stroke-color: #{single-color("white")};
   }
+  @include theme("dark") {
+    --pie-stroke-color: #{leveled-color("gray", 9)};
+  }
 }
 
 .root {

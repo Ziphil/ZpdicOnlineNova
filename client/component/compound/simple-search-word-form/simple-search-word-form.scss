@@ -13,7 +13,7 @@
 }
 
 .icon {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .select-group {
@@ -26,4 +26,10 @@
     column-gap: 4zu;
     justify-content: center;
   }
+}
+
+.row {
+  column-gap: 4zu;
+  display: flex;
+  justify-content: center;
 }

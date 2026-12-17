@@ -22,6 +22,7 @@ export function useDiscardWord(dictionary: Dictionary, word: Word): () => void {
     await switchResponse(response, async () => {
       await Promise.all([
         invalidateResponses("searchWords", (query) => query.number === dictionary.number),
+        invalidateResponses("fetchWord", (query) => query.number === dictionary.number),
         invalidateResponses("fetchDictionarySizes", (query) => query.number === dictionary.number)
       ]);
       dispatchSuccessToast("discardWord");

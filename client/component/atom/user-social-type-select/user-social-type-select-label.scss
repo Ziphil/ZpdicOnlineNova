@@ -1,5 +1,7 @@
 @charset "utf-8";
 
+@use "zographia/source/component/function.scss" as *;
+
 
 .root {
   display: flex;
@@ -8,8 +10,8 @@
 
 .icon {
   width: 1.1em;
-  margin-inline-end: var(--glob-blank-gap);
-  color: var(--glob-mute-text-color);
+  margin-inline-end: space("blank");
+  color: single-color("text-muted");
   display: inline-block;
   text-align: center;
 }

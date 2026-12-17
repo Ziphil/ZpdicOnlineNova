@@ -11,15 +11,15 @@
     padding-block: 0.5zu;
     padding-inline-start: 0.5zu;
     padding-inline-end: 1.5zu;
-    border-radius: 1000px;
-    border: 1zx solid var(--glob-border-color);  
+    border-radius: border-radius("max");
+    border: 1zx solid single-color("border");  
   }
   &[data-subvariant="simple"] {
   }
 }
 
 .avatar {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
 }
 
 .dummy {

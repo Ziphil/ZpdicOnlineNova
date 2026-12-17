@@ -41,7 +41,7 @@ export const ApplyIncreaseUserLimitDialog = create(
     ...rest
   }: {
     me: UserWithDetail,
-    trigger: ReactElement,
+    trigger: ReactElement<any>,
     className?: string
   }): ReactElement {
 

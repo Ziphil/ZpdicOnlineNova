@@ -8,6 +8,10 @@
     --text-color: #{leveled-color("primary", 7)};
     --hover-text-color: #{leveled-color("primary", 8)};
   }
+  @include theme("dark") {
+    --text-color: #{leveled-color("primary", 2)};
+    --hover-text-color: #{leveled-color("primary", 1)};
+  }
 }
 
 .trigger {
@@ -16,17 +20,21 @@
   &:hover {
     color: var(--hover-text-color);
   }
+  &:focus-visible {
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
+  }
 }
 
 .label {
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: space("blank");
   @include device("mobile") {
     display: none;
   }
 }
 
 .angle {
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: space("blank");
 }
 
 .item {
@@ -37,5 +45,5 @@
 
 .code {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }

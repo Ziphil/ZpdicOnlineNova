@@ -28,9 +28,13 @@ export function cloneQuery<R, S, D>(query: Query<R, D> | Aggregate<Array<S>>): Q
     return query.clone();
   } else {
     const model = getModelOfQuery(query);
-    const clonedQuery = model.aggregate(query.pipeline());
+    const clonedQuery = model.aggregate(query.pipeline()).option(query.options);
     return clonedQuery;
   }
+}
+
+export function isMongoTimeoutError(error: unknown): boolean {
+  return error instanceof Error && error.name === "MongoServerError" && "code" in error && error.code === 50;
 }
 
 export function setMongoCheckRequired(name: keyof typeof SchemaTypes): void {

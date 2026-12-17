@@ -9,6 +9,11 @@
     --area-stroke-color: #{leveled-color("primary", 5)};
     --cursor-stroke-color: #{leveled-color("primary", 3)};
   }
+  @include theme("dark") {
+    --area-fill-color: #{leveled-color("primary", 8)};
+    --area-stroke-color: #{leveled-color("primary", 4)};
+    --cursor-stroke-color: #{leveled-color("primary", 6)};
+  }
 }
 
 .root {
@@ -36,11 +41,11 @@
 
 .axis :global(.recharts-cartesian-axis-line),
 .axis :global(.recharts-cartesian-axis-tick-line) {
-  stroke: var(--glob-mute-text-color);
+  stroke: single-color("text-muted");
 }
 
 .axis :global(.recharts-cartesian-axis-tick-value) {
-  fill: var(--glob-mute-text-color);
+  fill: single-color("text-muted");
 }
 
 .root :global(.recharts-active-dot) circle {

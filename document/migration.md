@@ -357,3 +357,19 @@ db.dictionaries.updateMany({"limits": {$exists: false}}, {$set: {"limits": {}}})
 db.oldDictionaries.updateMany({"limits": {$exists: false}}, {$set: {"limits": {}}});
 db.users.updateMany({"limits": {$exists: false}}, {$set: {"limits": {}}});
 ```
+
+### → ver 3.31.0
+例文の追加依頼機能の追加に備えて、辞書設定の `enableProposal` フィールドの名前を `enableWordProposal` に変更しました。
+Mongo Shell で該当のデータベースを選択した後、以下を実行してください。
+なお、削除済み辞書の復元に備えて、`oldDictionaries` コレクションについても同様の変換を行います。
+```js
+db.dictionaries.updateMany({"settings.enableProposal": {$exists: true}}, {$rename: {"settings.enableProposal": "settings.enableWordProposal"}});
+db.oldDictionaries.updateMany({"settings.enableProposal": {$exists: true}}, {$rename: {"settings.enableProposal": "settings.enableWordProposal"}});
+```
+
+また、例文依頼を受け付けるかどうかを表す辞書設定の `enableExampleProposal` フィールドを追加しました。
+既存の辞書で例文依頼を受け付けるようにするため、Mongo Shell で該当のデータベースを選択した後、以下を実行してください。
+```js
+db.dictionaries.updateMany({"settings.enableExampleProposal": {$exists: false}}, {$set: {"settings.enableExampleProposal": true}});
+db.oldDictionaries.updateMany({"settings.enableExampleProposal": {$exists: false}}, {$set: {"settings.enableExampleProposal": true}});
+```

@@ -4,10 +4,10 @@
 
 
 .heading {
-  @include bold-font;
   margin-block-end: 6zu;
   font-size: 6zu;
-  color: var(--glob-secondary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("secondary", "text-heading");
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -70,6 +70,6 @@
 
 .arrow {
   font-size: 3.5zu;
-  margin-inline: var(--glob-blank-gap);
-  color: var(--glob-mute-text-color);
+  margin-inline: space("blank");
+  color: single-color("text-muted");
 }

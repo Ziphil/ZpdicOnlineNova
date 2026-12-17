@@ -1,14 +1,11 @@
-/* eslint-disable react/jsx-closing-bracket-location */
+//
 
-import {faCommentQuestion} from "@fortawesome/sharp-regular-svg-icons";
-import {ReactElement, useState} from "react";
-import {AdditionalProps, Button, ButtonIconbag, GeneralIcon, useTrans} from "zographia";
-import {AddProposalDialog} from "/client/component/compound/add-proposal-dialog";
-import {ProposalList} from "/client/component/compound/proposal-list";
+import {faNote, faQuotes} from "@fortawesome/sharp-regular-svg-icons";
+import {ReactElement} from "react";
+import {Outlet, useMatch} from "react-router";
+import {AdditionalProps, GeneralIcon, TabIconbag, TabList, useTrans} from "zographia";
+import {LinkTab} from "/client/component/atom/tab";
 import {create} from "/client/component/create";
-import {useDictionary} from "/client/hook/dictionary";
-import {useSuspenseResponse} from "/client/hook/request";
-import {calcOffsetSpec} from "/client/util/misc";
 
 
 export const DictionaryProposalPart = create(
@@ -21,24 +18,35 @@ export const DictionaryProposalPart = create(
 
     const {trans} = useTrans("dictionaryProposalPart");
 
-    const dictionary = useDictionary();
-
-    const [page, setPage] = useState(0);
-    const [[hitProposals, hitSize]] = useSuspenseResponse("fetchProposals", {number: dictionary.number, ...calcOffsetSpec(page, 50)}, {keepPreviousData: true});
+    const match = useMatch("/dictionary/:identifier/requests/:tabPath?");
+    const tabValue = getTabValue(match?.params.tabPath);
 
     return (
       <div styleName="root" {...rest}>
-        <div styleName="list-container">
-          <AddProposalDialog dictionary={dictionary} trigger={(
-            <Button styleName="button" variant="light">
-              <ButtonIconbag><GeneralIcon icon={faCommentQuestion}/></ButtonIconbag>
-              {trans("button.addProposal")}
-            </Button>
-          )}/>
-          <ProposalList dictionary={dictionary} proposals={hitProposals} pageSpec={{size: 50, hitSize, page, onPageSet: setPage}}/>
-        </div>
+        <TabList styleName="tab-list" value={tabValue ?? ""} scheme="primary">
+          <LinkTab value="word" href={`/dictionary/${match?.params.identifier}/requests`}>
+            <TabIconbag><GeneralIcon icon={faNote}/></TabIconbag>
+            {trans("tab.word")}
+          </LinkTab>
+          <LinkTab value="example" href={`/dictionary/${match?.params.identifier}/requests/sentences`}>
+            <TabIconbag><GeneralIcon icon={faQuotes}/></TabIconbag>
+            {trans("tab.example")}
+          </LinkTab>
+        </TabList>
+        <Outlet/>
       </div>
     );
 
   }
 );
+
+
+function getTabValue(tabPath: string | undefined): string | null {
+  if (tabPath === undefined || tabPath === "words") {
+    return "word";
+  } else if (tabPath === "sentences") {
+    return "example";
+  } else {
+    return null;
+  }
+}

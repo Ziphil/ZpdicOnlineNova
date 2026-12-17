@@ -16,6 +16,8 @@ toast:
       The description has been changed.
     changeDictionaryShowNumbers: |-
       The setting has been changed.
+    changeDictionaryEnableProposals: |-
+      The setting has been changed.
     changeDictionaryWordCardTitles: |-
       The setting has been changed.
     changeDictionarySlimeTitles: |-
@@ -32,8 +34,6 @@ toast:
       markdownFeatures: |-
         The setting has been changed.
       enableAdvancedWord: |-
-        The setting has been changed.
-      enableProposal: |-
         The setting has been changed.
       enableDuplicateName: |-
         The setting has been changed.
@@ -75,9 +75,13 @@ toast:
       The article has been edited.
     discardArticle: |-
       The article has been deleted.
-    addProposal: |-
+    addWordProposal: |-
       A new request has been sent.
-    discardProposal: |-
+    discardWordProposal: |-
+      The request has been deleted.
+    addExampleProposal: |-
+      A new request has been sent.
+    discardExampleProposal: |-
       The request has been deleted.
     addResource: |-
       An image has been uploaded.
@@ -229,11 +233,17 @@ toast:
       This invitation does not exist.
     noSuchMember: |-
       The user does not have the permission.
-    emptyProposalName: |-
+    emptyWordProposalName: |-
       The word to request is empty.
-    noSuchProposal: |-
+    noSuchWordProposal: |-
       This request does not exist.
-    invalidProposal: |-
+    invalidWordProposal: |-
+      One of the fields of the request exceeds its limit.
+    emptyExampleProposalTranslation: |-
+      The translation to request is empty.
+    noSuchExampleProposal: |-
+      This request does not exist.
+    invalidExampleProposal: |-
       One of the fields of the request exceeds its limit.
     emptyContactText: |-
       The message is empty.
@@ -337,7 +347,21 @@ wordTypeSelect:
     regular: "Regex"
 
 # compound
-addProposalDialog:
+addExampleProposalDialog:
+  heading: "Request sentence creation"
+  label:
+    translation: "Translation"
+    comment: "Comment"
+  button:
+    confirm: "Confirm"
+  error:
+    translationRequired: >-
+      Enter the translation of the sentence to request.
+    translationTooLong: >-
+      The translation must be at most 500 characters long.
+    commentTooLong: >-
+      The comment must be at most 1,000 characters long.
+addWordProposalDialog:
   heading: "Request word creation"
   label:
     name: "Word"
@@ -353,7 +377,7 @@ addProposalDialog:
       The comment must be at most 1,000 characters long.
 apiCredentialList:
   label:
-    limit: "{limit, number} {limit, plural, one {request/min} other {requests/min}}"
+    limit: "<number>{limit, number}</number><unit>{limit, plural, one {request/min} other {requests/min}}</unit>"
   table:
     createdDate: "Issued at"
     lastUsedDate: "Last used at"
@@ -471,7 +495,7 @@ dictionaryHeader:
     addArticle:
       long: "Create article"
       short: "Article"
-    addProposal: "Request"
+    addWordProposal: "Request"
     download: "Download"
   userCount: "<plus>+</plus>{count, number}"
 dictionaryList:
@@ -659,6 +683,8 @@ exampleList:
     edit: "Edit"
     discard: "Delete"
     share: "Share"
+    create: "Create"
+    proposal: "Request creation"
     info: "Details"
   table:
     updatedDate: "Updated at"
@@ -678,6 +704,17 @@ examplePopover:
   button:
     edit: "Edit"
     detail: "Detail"
+exampleProposalList:
+  empty: "No sentences are requested"
+  button:
+    add: "Create"
+    discard: "Delete"
+  dialog:
+    discard:
+      message: >-
+        This request will be deleted permanently.
+        Are you really sure?
+      confirm: "Delete"
 executeAkrantiainDialog:
   label:
     source: "Source code"
@@ -784,7 +821,7 @@ orderModeSelect:
   custom: "Custom"
   updatedDate: "Update time"
   createdDate: "Creation time"
-proposalList:
+wordProposalList:
   empty: "No words are requested"
   button:
     add: "Create"
@@ -895,6 +932,9 @@ shareMenu:
       Copied the link.
     screenshot: |-
       Saved the screenshot.
+simpleSearchWordForm:
+  button:
+    shuffleResult: "Shuffle results"
 simpleWordList:
   empty:
     normal: "No matching words were found"
@@ -931,6 +971,8 @@ termsAgreementBanner:
       The new <termsLink>terms of service</termsLink> and <privacyLink>privacy policy</privacyLink> have been in effect since {dateString}.
   button:
     agree: "Agree"
+timeoutView:
+  message: "The search was stopped because it took too long\nPlease narrow down your search conditions"
 userHeader:
   tab:
     dictionary: "Dictionaries"
@@ -1040,6 +1082,26 @@ changeAppearanceForm:
       label: "Color theme"
       light: "Light"
       dark: "Dark"
+  labelHelper:
+    theme:
+      dark: "Colors in dark mode are still being adjusted."
+changeDictionaryEnableProposalsForm:
+  label:
+    word: "Word requests"
+    example: "Sentence requests"
+    true: "Accept"
+    false: "Don’t accept"
+  labelHelper:
+    word:
+      true: >-
+        Accept requests for new words from other users.
+      false: >-
+        Hide the request button and prevent other users from requesting new words.
+    example:
+      true: >-
+        Accept requests for new example sentences from other users.
+      false: >-
+        Hide the request button and prevent other users from requesting new example sentences.
 changeDictionaryFontForm:
   label:
     kind:
@@ -1140,9 +1202,6 @@ changeDictionarySettingsForm:
     enableAdvancedWord:
       true: "Enabled"
       false: "Disabled"
-    enableProposal:
-      true: "Accept"
-      false: "Don’t accept"
     enableMarkdown:
       true: "Enabled"
       false: "Disabled"
@@ -1158,11 +1217,6 @@ changeDictionarySettingsForm:
         You can register multiple sections in a word, with each section containing a range of information from translations to related words.
       false: >-
         Each word can only have one section.
-    enableProposal:
-      true: >-
-        Accept requests for new words from other users.
-      false: >-
-        Hide the request button and prevent other users from requesting new words.
     enableDuplicateName:
       true: >-
         When you enter a spelling in the word editor, it will tell you whether the dictionary already has a word with the same spelling.
@@ -1366,6 +1420,10 @@ dictionaryExamplePart:
     offer: "Today’s sentence"
   button:
     addExample: "Create sentence"
+    addExampleProposal: "Request"
+dictionaryExampleProposalPart:
+  button:
+    addExampleProposal: "Create request"
 dictionaryInformationPart:
   heading:
     history: "Word count history"
@@ -1382,10 +1440,14 @@ dictionaryMainPart:
   button:
     addWord: "Create word"
     addWordFromTemplate: "Create word from template"
-    addProposal: "Request"
-dictionaryProposalPart:
+    addWordProposal: "Request"
+dictionaryWordProposalPart:
   button:
-    addProposal: "Create request"
+    addWordProposal: "Create request"
+dictionaryProposalPart:
+  tab:
+    word: "Words"
+    example: "Sentences"
 dictionaryResourcePart:
   explanation: >-
     You can use the uploaded images in the description of the dictionary and the content of words.
@@ -1471,7 +1533,7 @@ dictionarySettingGeneralPart:
     paramName: "Identifier for URL"
     explanation: "Description"
     visibility: "Visibility"
-    enableProposal: "Requests"
+    enableProposals: "Requests"
     discard: "Delete"
   description:
     paramName: >-
@@ -1482,8 +1544,6 @@ dictionarySettingGeneralPart:
     visibility: >-
       If you set this to ‘Unlisted’, this dictionary will not appear in dictionary lists.
       However, anyone who knows the URL of the dictionary page can still access it directly.
-    enableProposal: >-
-      You can set whether to accept requests for new words from other users.
   callout:
     discard: >-
       Deleting this dictionary will also delete all the relevant data, including words and example sentences.

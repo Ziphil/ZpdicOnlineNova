@@ -23,7 +23,7 @@ export const ShareMenu = create(
     sharedText: string,
     sharedUrl?: string,
     markdownText?: string,
-    screenshotTarget?: RefObject<HTMLElement>,
+    screenshotTarget?: RefObject<HTMLElement | null>,
     screenshotFileName?: string,
     trigger: ReactElement,
     className?: string

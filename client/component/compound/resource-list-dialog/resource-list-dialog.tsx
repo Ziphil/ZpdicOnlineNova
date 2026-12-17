@@ -1,6 +1,7 @@
 //
 
 import {faCheck, faInfoCircle} from "@fortawesome/sharp-regular-svg-icons";
+import {keepPreviousData} from "@tanstack/react-query";
 import {Fragment, ReactElement, cloneElement, useCallback, useState} from "react";
 import {
   Button,
@@ -31,14 +32,14 @@ export const ResourceListDialog = create(
     ...rest
   }: {
     dictionary: DictionaryWithExecutors,
-    trigger: ReactElement,
+    trigger: ReactElement<any>,
     className?: string
   }): ReactElement {
 
     const {trans} = useTrans("resourceListDialog");
 
     const number = dictionary.number;
-    const [[resources] = []] = useResponse("fetchResources", {number}, {keepPreviousData: true});
+    const [[resources] = []] = useResponse("fetchResources", {number}, {placeholderData: keepPreviousData});
 
     const request = useRequest();
 

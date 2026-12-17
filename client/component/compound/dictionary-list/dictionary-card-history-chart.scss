@@ -8,6 +8,10 @@
     --area-fill-color: #{leveled-color("gray", 1)};
     --area-stroke-color: #{leveled-color("gray", 5)};
   }
+  @include theme("dark") {
+    --area-fill-color: #{leveled-color("gray", 8)};
+    --area-stroke-color: #{leveled-color("gray", 4)};
+  }
 }
 
 .root {

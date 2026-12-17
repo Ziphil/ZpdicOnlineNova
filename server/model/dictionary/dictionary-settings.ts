@@ -51,7 +51,10 @@ export class DictionarySettingsSchema {
   public enableAdvancedWord?: boolean;
 
   @prop()
-  public enableProposal?: boolean;
+  public enableWordProposal?: boolean;
+
+  @prop()
+  public enableExampleProposal?: boolean;
 
   @prop({required: true})
   public enableDuplicateName!: boolean;
@@ -79,7 +82,8 @@ export class DictionarySettingsSchema {
       exampleTitle: "例文",
       markdownFeatures: [],
       enableAdvancedWord: false,
-      enableProposal: true,
+      enableWordProposal: true,
+      enableExampleProposal: true,
       enableDuplicateName: true,
       showVariationPronunciation: true,
       showOrdinarySpelling: false,

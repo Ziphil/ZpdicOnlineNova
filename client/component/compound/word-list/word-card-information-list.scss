@@ -11,10 +11,10 @@
 }
 
 .heading {
-  @include bold-font;
   margin-block-end: 2zu;
   font-size: 3.5zu;
-  color: var(--glob-small-heading-text-color);
+  font-weight: bold;
+  color: single-color("text-label");
 }
 
 .text {

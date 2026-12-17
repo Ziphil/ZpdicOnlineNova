@@ -25,13 +25,13 @@
 
 .number {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: flex;
   align-items: center;
 }
 
 .number-icon {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
 }
 
 .title-container {
@@ -41,15 +41,15 @@
 }
 
 .title {
-  @include bold-font;
   font-size: 6zu;
-  color: var(--glob-primary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("primary", "text-heading");
   overflow-wrap: break-word;
 }
 
 .date {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .collapsible {

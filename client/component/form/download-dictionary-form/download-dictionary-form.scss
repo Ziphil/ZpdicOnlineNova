@@ -6,9 +6,15 @@
 .root {
   @include theme("light") {
     --border-color: #{leveled-color("gray", 1)};
-    --box-shadow-color: #{leveled-color("gray", 5, 0.2)};
+    --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
     --success-icon-color: #{leveled-color("blue", 5)};
     --error-icon-color: #{leveled-color("red", 5)};
+  }
+  @include theme("dark") {
+    --border-color: #{leveled-color("gray", 8)};
+    --box-shadow-color: #{alpha(single-color("black"), 0.2)};
+    --success-icon-color: #{leveled-color("blue", 4)};
+    --error-icon-color: #{leveled-color("red", 4)};
   }
 }
 
@@ -16,9 +22,9 @@
   width: 100%;
   max-width: 120zu;
   padding: 6zu;
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   border: solid 1zx var(--border-color);
-  box-shadow: var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: shadow-setting("box") var(--box-shadow-color);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -35,7 +41,7 @@
 .icon {
   font-size: 10zu;
   &[data-status="processing"] {
-    color: var(--glob-mute-text-color);
+    color: single-color("text-muted");
   }
   &[data-status="success"] {
     color: var(--success-icon-color);

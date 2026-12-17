@@ -6,7 +6,11 @@
 .root {
   @include theme("light") {
     --border-color: #{leveled-color("gray", 1)};
-    --box-shadow-color: #{leveled-color("gray", 5, 0.2)};
+    --box-shadow-color: #{alpha(leveled-color("gray", 5), 0.2)};
+  }
+  @include theme("dark") {
+    --border-color: #{leveled-color("gray", 8)};
+    --box-shadow-color: #{alpha(single-color("black"), 0.2)};
   }
 }
 
@@ -14,9 +18,9 @@
   width: 100%;
   max-width: 120zu;
   padding: 6zu;
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   border: solid 1zx var(--border-color);
-  box-shadow: var(--glob-box-shadow-setting) var(--box-shadow-color);
+  box-shadow: shadow-setting("box") var(--box-shadow-color);
   box-sizing: border-box;
 }
 
@@ -47,7 +51,7 @@
   column-gap: 2zu;
   font-size: 3zu;
   letter-spacing: 0.1em;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: flex;
   align-items: center;
   text-transform: uppercase;

@@ -40,7 +40,7 @@ export const EditExampleDialog = create(
   }: {
     dictionary: DictionaryWithExecutors,
     initialData: EditExampleInitialData | null,
-    trigger: ReactElement | Ref<(initialData: EditExampleInitialData | null, event: MouseEvent<HTMLButtonElement>) => void>,
+    trigger: ReactElement<any> | Ref<(initialData: EditExampleInitialData | null, event: MouseEvent<HTMLButtonElement>) => void>,
     formRef?: RefObject<UseFormReturn<EditExampleFormValue>>,
     className?: string
   }): ReactElement {

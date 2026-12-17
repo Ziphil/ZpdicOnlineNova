@@ -39,7 +39,7 @@ export const EditWordDialog = create(
   }: {
     dictionary: DictionaryWithExecutors,
     initialData: EditWordInitialData | null,
-    trigger: ReactElement | Ref<(initialData: EditWordInitialData | null, event: MouseEvent<HTMLButtonElement>) => void>,
+    trigger: ReactElement<any> | Ref<(initialData: EditWordInitialData | null, event: MouseEvent<HTMLButtonElement>) => void>,
     formRef?: RefObject<UseFormReturn<EditWordFormValue>>,
     className?: string
   }): ReactElement {
@@ -65,7 +65,7 @@ export const EditWordDialog = create(
         const addWordPageUrl = addWordPageUrlBase + `/${(initialData?.forceAdd || value.number === null) ? "new" : value.number}?value=${rison.encode(value)}`;
         window.open(addWordPageUrl);
       } else {
-        formSpec.form.reset();
+        formSpec.form.reset(getEditWordFormValue(initialData));
         setOpen(true);
       }
     }, [addWordPageUrlBase, initialData, formSpec.form]);

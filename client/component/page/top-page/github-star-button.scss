@@ -8,8 +8,17 @@
     --text-color: #{leveled-color("gray", 7)};
     --link-text-color: #{leveled-color("secondary", 5)};
     --link-hover-text-color: #{leveled-color("secondary", 6)};
-    --border-color: var(--glob-border-color);
+    --border-color: #{single-color("border")};
     --background-color: #{single-color("background-light")};
+    --github-icon-color: #1B1F24;
+  }
+  @include theme("dark") {
+    --text-color: #{leveled-color("gray", 2)};
+    --link-text-color: #{leveled-color("secondary", 4)};
+    --link-hover-text-color: #{leveled-color("secondary", 3)};
+    --border-color: #{single-color("border")};
+    --background-color: #{single-color("background-dark")};
+    --github-icon-color: #{single-color("text-dark")};
   }
 }
 
@@ -31,7 +40,7 @@
 
 .github-icon {
   font-size: 10zu;
-  color: #1B1F24;
+  color: var(--github-icon-color);
 }
 
 .balloon {
@@ -40,7 +49,7 @@
   column-gap: 1zu;
   font-size: 6zu;
   border: solid 1zx var(--border-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   display: flex;
   position: relative;
 }
@@ -51,7 +60,7 @@
   width: 2zu;
   height: 2zu;
   background-color: var(--background-color);
-  border-start-start-radius: var(--glob-border-radius);
+  border-start-start-radius: border-radius("normal");
   border-block-start: solid 1zx var(--border-color);
   border-inline-start: solid 1zx var(--border-color);
   position: absolute;

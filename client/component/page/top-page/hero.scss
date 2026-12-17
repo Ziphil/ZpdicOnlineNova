@@ -8,11 +8,21 @@
     --logo-text-color: #{leveled-color("primary", 1)};
     --catch-text-color: #{leveled-color("primary", 2)};
     --button-border-color: #{leveled-color("secondary", 9)};
-    --button-box-shadow-color: #{leveled-color("secondary", 9, 0.3)};
+    --button-box-shadow-color: #{alpha(leveled-color("secondary", 9), 0.3)};
     --link-text-color: #{leveled-color("secondary", 1)};
     --link-hover-text-color: #{leveled-color("secondary", 2)};
-    --decoration-text-color: #{leveled-color("primary", 9, 0.3)};
+    --decoration-text-color: #{alpha(leveled-color("primary", 9), 0.3)};
     --background-color: #{leveled-color("primary", 8)};
+  }
+  @include theme("dark") {
+    --logo-text-color: #{leveled-color("primary", 1)};
+    --catch-text-color: #{leveled-color("primary", 2)};
+    --button-border-color: #{leveled-color("secondary", 9)};
+    --button-box-shadow-color: #{alpha(leveled-color("secondary", 9), 0.3)};
+    --link-text-color: #{leveled-color("secondary", 1)};
+    --link-hover-text-color: #{leveled-color("secondary", 2)};
+    --decoration-text-color: #{alpha(single-color("black"), 0.3)};
+    --background-color: #{leveled-color("primary", 9)};
   }
   @include device("desktop") {
     --logo-font-size: 32zu;
@@ -28,7 +38,7 @@
   padding-block: 16zu;
   padding-inline: 10zu;
   background-color: var(--background-color);
-  background-image: var(--glob-noise-background-image);
+  background-image: background-image("noise");
   display: flex;
   flex-direction: column;
   align-items: center;

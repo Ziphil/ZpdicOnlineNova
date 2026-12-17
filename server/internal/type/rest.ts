@@ -21,6 +21,7 @@ import type {
   ExampleOffer,
   ExampleOfferParameter,
   ExampleParameter,
+  ExampleProposal,
   ExampleWithDictionary,
   History,
   Invitation,
@@ -29,7 +30,6 @@ import type {
   NormalWordParameter,
   Notification,
   ObjectId,
-  Proposal,
   Relation,
   Suggestion,
   User,
@@ -37,6 +37,7 @@ import type {
   UserWithDetail,
   Word,
   WordParameter,
+  WordProposal,
   WordSpellingFrequencies,
   WordWithDictionary,
   WordWithExamples
@@ -188,24 +189,45 @@ type ServerSpecs = {
       error: CustomError<"noSuchDictionary" | "noSuchArticle" | "dictionarySaving">
     }
   },
-  addProposal: {
+  addWordProposal: {
     request: WithRecaptcha<{number: number, name: string, comment?: string}>,
     response: {
-      success: Proposal,
-      error: CustomError<"noSuchDictionary" | "emptyProposalName" | "invalidProposal">
+      success: WordProposal,
+      error: CustomError<"noSuchDictionary" | "emptyWordProposalName" | "invalidWordProposal">
     }
   },
-  discardProposal: {
+  discardWordProposal: {
     request: {number: number, id: ObjectId},
     response: {
-      success: Proposal,
-      error: CustomError<"noSuchDictionary" | "noSuchProposal">
+      success: WordProposal,
+      error: CustomError<"noSuchDictionary" | "noSuchWordProposal">
     }
   },
-  fetchProposals: {
+  fetchWordProposals: {
     request: {number: number, offset?: number, size?: number},
     response: {
-      success: WithSize<Proposal>,
+      success: WithSize<WordProposal>,
+      error: CustomError<"noSuchDictionary">
+    }
+  },
+  addExampleProposal: {
+    request: WithRecaptcha<{number: number, translation: string, comment?: string}>,
+    response: {
+      success: ExampleProposal,
+      error: CustomError<"noSuchDictionary" | "emptyExampleProposalTranslation" | "invalidExampleProposal">
+    }
+  },
+  discardExampleProposal: {
+    request: {number: number, id: ObjectId},
+    response: {
+      success: ExampleProposal,
+      error: CustomError<"noSuchDictionary" | "noSuchExampleProposal">
+    }
+  },
+  fetchExampleProposals: {
+    request: {number: number, offset?: number, size?: number},
+    response: {
+      success: WithSize<ExampleProposal>,
       error: CustomError<"noSuchDictionary">
     }
   },
@@ -220,21 +242,21 @@ type ServerSpecs = {
     request: {number: number, parameter: WordParameter, offset?: number, size?: number},
     response: {
       success: {words: WithSize<WordWithExamples>, suggestions: Array<Suggestion>},
-      error: CustomError<"noSuchDictionary">
+      error: CustomError<"noSuchDictionary" | "searchTimeout">
     }
   },
   searchWordsGlobally: {
     request: {parameter: NormalWordParameter, offset?: number, size?: number},
     response: {
       success: WithSize<WordWithDictionary>,
-      error: never
+      error: CustomError<"searchTimeout">
     }
   },
   searchRelationWords: {
     request: {number: number, pattern: string},
     response: {
       success: Array<Word>,
-      error: CustomError<"noSuchDictionary">
+      error: CustomError<"noSuchDictionary" | "searchTimeout">
     }
   },
   queueDownloadDictionary: {

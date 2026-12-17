@@ -4,14 +4,14 @@
 
 
 .root {
-  margin-inline: var(--glob-page-horizontal-padding);
+  margin-inline: space("page-horizontal");
   padding-block: 3zu;
-  color: var(--glob-mute-text-color);
-  border-block-start: solid 1zx var(--glob-border-color);
+  color: single-color("text-muted");
+  border-block-start: solid 1zx single-color("border");
   display: flex;
   flex: 0 0 auto;
   @include device("desktop") {
-    column-gap: var(--glob-page-horizontal-padding);
+    column-gap: space("page-horizontal");
     flex-direction: row;
     justify-content: space-between;
   }
@@ -37,16 +37,16 @@
 }
 
 .title {
-  @include bold-font;
   font-size: 4.5zu;
+  font-weight: bold;
 }
 
 .version {
   padding-block: 0.5zu;
   padding-inline: 1zu;
   font-size: 3zu;
-  border-radius: var(--glob-border-radius);
-  border: solid 1zx var(--glob-border-color);
+  border-radius: border-radius("normal");
+  border: solid 1zx single-color("border");
 }
 
 .copyright {

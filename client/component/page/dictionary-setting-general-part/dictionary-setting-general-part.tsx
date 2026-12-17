@@ -5,10 +5,10 @@ import {ReactElement} from "react";
 import {useOutletContext} from "react-router";
 import {AdditionalProps, Callout, CalloutBody, CalloutIconContainer, GeneralIcon, MultiLineText, data, useTrans} from "zographia";
 import {create} from "/client/component/create";
+import {ChangeDictionaryEnableProposalsForm} from "/client/component/form/change-dictionary-enable-proposals-form";
 import {ChangeDictionaryExplanationForm} from "/client/component/form/change-dictionary-explanation-form";
 import {ChangeDictionaryNameForm} from "/client/component/form/change-dictionary-name-form";
 import {ChangeDictionaryParamNameForm} from "/client/component/form/change-dictionary-param-name-form";
-import {ChangeDictionarySettingsForm} from "/client/component/form/change-dictionary-settings-form";
 import {ChangeDictionaryVisibilityForm} from "/client/component/form/change-dictionary-visibility-form";
 import {DiscardDictionaryButton} from "/client/component/form/discard-dictionary-button";
 import {DictionaryWithExecutors} from "/server/internal/skeleton";
@@ -51,8 +51,8 @@ export const DictionarySettingGeneralPart = create(
           <ChangeDictionaryVisibilityForm dictionary={dictionary}/>
         </section>
         <section styleName="section">
-          <h3 styleName="heading">{trans("heading.enableProposal")}</h3>
-          <ChangeDictionarySettingsForm dictionary={dictionary} propertyName="enableProposal"/>
+          <h3 styleName="heading">{trans("heading.enableProposals")}</h3>
+          <ChangeDictionaryEnableProposalsForm dictionary={dictionary}/>
         </section>
         <section styleName="section">
           <h3 styleName="heading" {...data({danger: true})}>{trans("heading.discard")}</h3>

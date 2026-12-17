@@ -5,20 +5,20 @@
 
 .root {
   @include theme("light") {
-    --border-color: #{leveled-color("gray", 1)};
     --background-color: #{single-color("white")};
-    --box-shadow-color: #{leveled-color("gray", 5, 0.2)};
-    --stain-color: #{single-color("stain-light", 0.05)};
+  }
+  @include theme("dark") {
+    --background-color: #{single-color("black")};
   }
 }
 
 .root {
   padding-block-start: 8zu;
-  padding-inline: var(--glob-page-horizontal-padding);
-  border-block-end: solid 1zx var(--border-color);
+  padding-inline: space("page-horizontal");
+  border-block-end: solid 1zx single-color("border");
   background-color: var(--background-color);
-  background-image: var(--glob-noise-background-image);
-  box-shadow: var(--glob-stain-shadow-setting) var(--stain-color);
+  background-image: background-image("noise");
+  box-shadow: shadow-setting("stain") alpha(single-color("stain"), 0.5);
 }
 
 .tab-list {
@@ -28,7 +28,7 @@
 
 .badge {
   margin-block-start: -0.25zu;
-  margin-inline-start: var(--glob-blank-gap);
+  margin-inline-start: space("blank");
   translate: 0zu -0.25zu;
 }
 

@@ -8,6 +8,6 @@
 }
 
 .icon {
-  margin-inline-end: var(--glob-blank-gap);
-  color: var(--glob-mute-text-color);
+  margin-inline-end: space("blank");
+  color: single-color("text-muted");
 }

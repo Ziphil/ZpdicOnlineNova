@@ -1,6 +1,6 @@
 //
 
-import {SetStateAction, useCallback, useMemo} from "react";
+import {SetStateAction, useCallback, useMemo, useTransition} from "react";
 import {SetURLSearchParams, useSearchParams as useRawSearch} from "react-router";
 import {resolveStateAction} from "/client/util/misc";
 
@@ -10,13 +10,18 @@ export function useSearch(): [Search, SetSearch] {
   return [search, setSearch];
 }
 
-export function useSearchQuery<Q>({serializeQuery, deserializeQuery}: SearchQueryConverter<Q>): [Q, SetSearchQuery<Q>] {
+/** 検索クエリを URL のクエリ文字列として管理します。
+ * 第 3 要素は、クエリを変更してから新しいデータが表示されるまでの間だけ true になります。*/
+export function useSearchQuery<Q>({serializeQuery, deserializeQuery}: SearchQueryConverter<Q>): [Q, SetSearchQuery<Q>, boolean] {
   const [search, setSearch] = useSearch();
+  const [pending, startTransition] = useTransition();
   const query = useMemo(() => deserializeQuery(search), [search, deserializeQuery]);
   const setQuery = useCallback(function (query: SetStateAction<Q>, options?: SetSearchQueryOptions): void {
-    setSearch((prevSearch) => serializeQuery(resolveStateAction(query, deserializeQuery(prevSearch))), options);
+    startTransition(() => {
+      setSearch((prevSearch) => serializeQuery(resolveStateAction(query, deserializeQuery(prevSearch))), options);
+    });
   }, [setSearch, serializeQuery, deserializeQuery]);
-  return [query, setQuery];
+  return [query, setQuery, pending];
 }
 
 export type Search = URLSearchParams;

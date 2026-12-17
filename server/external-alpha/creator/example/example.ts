@@ -22,7 +22,7 @@ export namespace ExampleCreator {
       sentence: raw.sentence,
       translation: raw.translation,
       supplement: raw.supplement ?? "",
-      offer: raw.offer ?? null
+      offer: (raw.offer) ? {catalog: raw.offer.catalog, number: raw.offer.number} : null
     } satisfies Example$Out;
     return skeleton;
   }

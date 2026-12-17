@@ -16,6 +16,8 @@ toast:
       La priskribo ŝanĝitas.
     changeDictionaryShowNumbers: |-
       La agordo ŝanĝitas.
+    changeDictionaryEnableProposals: |-
+      La agordo ŝanĝitas.
     changeDictionaryWordCardTitles: |-
       La agordo ŝanĝitas.
     changeDictionarySlimeTitles: |-
@@ -32,8 +34,6 @@ toast:
       markdownFeatures: |-
         La agordo ŝanĝitas.
       enableAdvancedWord: |-
-        La agordo ŝanĝitas.
-      enableProposal: |-
         La agordo ŝanĝitas.
       enableDuplicateName: |-
         La agordo ŝanĝitas.
@@ -75,9 +75,13 @@ toast:
       La artikolo redaktitas.
     discardArticle: |-
       La artikolo forigitas.
-    addProposal: |-
+    addWordProposal: |-
       Nova peto kreitas.
-    discardProposal: |-
+    discardWordProposal: |-
+      La peto forigitas.
+    addExampleProposal: |-
+      Nova peto kreitas.
+    discardExampleProposal: |-
       La peto forigitas.
     addResource: |-
       La bildo alŝutitas.
@@ -229,11 +233,17 @@ toast:
       Ne ekzistas tiu invito.
     noSuchMember: |-
       La uzanto ne havas la permeson.
-    emptyProposalName: |-
+    emptyWordProposalName: |-
       La vorto por peti estas malplena.
-    noSuchProposal: |-
+    noSuchWordProposal: |-
       Ne ekzistas tiu peto.
-    invalidProposal: |-
+    invalidWordProposal: |-
+      Iu kampo de la peto superas sian limon.
+    emptyExampleProposalTranslation: |-
+      La traduko por peti estas malplena.
+    noSuchExampleProposal: |-
+      Ne ekzistas tiu peto.
+    invalidExampleProposal: |-
       Iu kampo de la peto superas sian limon.
     emptyContactText: |-
       La mesaĝo estas malplena.
@@ -337,7 +347,21 @@ wordTypeSelect:
     regular: "Regesp"
 
 # compound
-addProposalDialog:
+addExampleProposalDialog:
+  heading: "Peti kreadon de frazo"
+  label:
+    translation: "Traduko"
+    comment: "Komento"
+  button:
+    confirm: "Konfirmi"
+  error:
+    translationRequired: >-
+      Enigu la tradukon de la frazo kies kreadon vi petas.
+    translationTooLong: >-
+      La traduko devas enhavi maksimume 500 signojn.
+    commentTooLong: >-
+      La komento devas enhavi maksimume 1,000 signojn.
+addWordProposalDialog:
   heading: "Peti kreadon de vorto"
   label:
     name: "Vorto"
@@ -353,7 +377,7 @@ addProposalDialog:
       La komento devas enhavi maksimume 1,000 signojn.
 apiCredentialList:
   label:
-    limit: "{limit, number} {limit, plural, one {peto/minuto} other {petoj/minuto}}"
+    limit: "<number>{limit, number}</number><unit>{limit, plural, one {peto/minuto} other {petoj/minuto}}</unit>"
   table:
     createdDate: "Eldonita je"
     lastUsedDate: "Laste uzita je"
@@ -471,7 +495,7 @@ dictionaryHeader:
     addArticle: 
       long: "Krei artikolon"
       short: "Artikolo"
-    addProposal: "Peti"
+    addWordProposal: "Peti"
     download: "Elŝuti"
   userCount: "<plus>+</plus>{count, number}"
 dictionaryList:
@@ -659,6 +683,8 @@ exampleList:
     edit: "Redakti"
     discard: "Forigi"
     share: "Kunhavigi"
+    create: "Krei"
+    proposal: "Peti kreadon"
     info: "Detaloj"
   table:
     updatedDate: "Ĝisdatigita je"
@@ -678,6 +704,17 @@ examplePopover:
   button:
     edit: "Redakti"
     detail: "Detalo"
+exampleProposalList:
+  empty: "Neniuj frazoj estas petitaj"
+  button:
+    add: "Krei"
+    discard: "Forigi"
+  dialog:
+    discard:
+      message: >-
+        Tiu peto estos forigita konstante.
+        Ĉu vi vere certas?
+      confirm: "Forigi"
 executeAkrantiainDialog:
   label:
     source: "Fontkodo"
@@ -784,7 +821,7 @@ orderModeSelect:
   custom: "Propra ordo"
   updatedDate: "Ĝisdatigado"
   createdDate: "Kreado"
-proposalList:
+wordProposalList:
   empty: "Neniuj vortoj estas petitaj"
   button:
     add: "Krei"
@@ -895,6 +932,9 @@ shareMenu:
       La ligilo estas kopiita.
     screenshot: |-
       La ekrankopio estas konservita.
+simpleSearchWordForm:
+  button:
+    shuffleResult: "Miksi rezultojn"
 simpleWordList:
   empty:
     normal: "Neniuj kongruaj vortoj estis trovitaj"
@@ -931,6 +971,8 @@ termsAgreementBanner:
       La nova <termsLink>uzkondiĉoj</termsLink> kaj <privacyLink>privateca politiko</privacyLink> validas ekde {dateString}.
   button:
     agree: "Konsenti"
+timeoutView:
+  message: "La serĉo estis ĉesigita ĉar ĝi daŭris tro longe\nBonvolu malvastigi la serĉkondiĉojn"
 userHeader:
   tab:
     dictionary: "Vortaroj"
@@ -1040,6 +1082,26 @@ changeAppearanceForm:
       label: "Kolora skemo"
       light: "Luma"
       dark: "Malluma"
+  labelHelper:
+    theme:
+      dark: "La koloroj de la malluma reĝimo ankoraŭ estas alĝustigataj."
+changeDictionaryEnableProposalsForm:
+  label:
+    word: "Petoj pri vortoj"
+    example: "Petoj pri frazoj"
+    true: "Akcepti"
+    false: "Ne akcepti"
+  labelHelper:
+    word:
+      true: >-
+        Akcepti petojn pri novaj vortoj de aliaj uzantoj.
+      false: >-
+        Kaŝi la butonon kaj malhelpi aliajn uzantojn peti novajn vortojn.
+    example:
+      true: >-
+        Akcepti petojn pri novaj ekzemplaj frazoj de aliaj uzantoj.
+      false: >-
+        Kaŝi la butonon kaj malhelpi aliajn uzantojn peti novajn ekzemplajn frazojn.
 changeDictionaryFontForm:
   label:
     kind:
@@ -1140,9 +1202,6 @@ changeDictionarySettingsForm:
     enableAdvancedWord:
       true: "Ebligita"
       false: "Malebligita"
-    enableProposal:
-      true: "Akcepti"
-      false: "Ne akcepti"
     enableMarkdown:
       true: "Ebligita"
       false: "Malebligita"
@@ -1158,11 +1217,6 @@ changeDictionarySettingsForm:
         Vi povos registri plurajn sekciojn en vorto, ĉiu el kiu enhavas informojn de tradukaĵoj ĝis rilataj vortoj.
       false: >-
         Ĉiu vorto povos nur havi unu sekcion.
-    enableProposal:
-      true: >-
-        Akcepti petojn pri novaj vortoj de aliaj uzantoj.
-      false: >-
-        Kaŝi la butonon kaj malhelpi aliajn uzantojn peti novajn vortojn.
     enableDuplicateName:
       true: >-
         Kiam vi enigas literumon en la redaktilo de vorto, ĝi diros al vi ĉu la vortaro jam havas vorto kun la sama literumo.
@@ -1366,6 +1420,10 @@ dictionaryExamplePart:
     offer: "Hodiaŭa frazo"
   button:
     addExample: "Krei frazon"
+    addExampleProposal: "Peti"
+dictionaryExampleProposalPart:
+  button:
+    addExampleProposal: "Krei peton"
 dictionaryInformationPart:
   heading:
     history: "Historio de nombro da vortoj"
@@ -1382,10 +1440,14 @@ dictionaryMainPart:
   button:
     addWord: "Krei vorton"
     addWordFromTemplate: "Krei vorton de ŝablono"
-    addProposal: "Peti"
-dictionaryProposalPart:
+    addWordProposal: "Peti"
+dictionaryWordProposalPart:
   button:
-    addProposal: "Krei peton"
+    addWordProposal: "Krei peton"
+dictionaryProposalPart:
+  tab:
+    word: "Vortoj"
+    example: "Frazoj"
 dictionaryResourcePart:
   explanation: >-
     Vi povas uzi la alŝutitajn bildojn en la priskribo de la vortaro kaj la enhavoj de vortoj.
@@ -1471,7 +1533,7 @@ dictionarySettingGeneralPart:
     paramName: "Identigilo por retadreso"
     explanation: "Priskribo"
     visibility: "Videbleco"
-    enableProposal: "Petoj"
+    enableProposals: "Petoj"
     discard: "Forigi"
   description:
     paramName: >-
@@ -1482,8 +1544,6 @@ dictionarySettingGeneralPart:
     visibility: >-
       Se vi agordos tiun al “Nelistigita”, la vortaro ne aperos en listoj de vortaroj.
       Tamen ĉiu kiu scias la retadreson de la paĝo de la vortaro povas ankoraŭ rekte aliri ĝin.
-    enableProposal: >-
-      Vi povas agordi ĉu akcepti petojn de aliaj uzantoj por krei novajn vortojn.
   callout:
     discard: >-
       Forigi tiun vortaron ankaŭ forigos ĉiujn rilatajn datumojn, inkluzive de vortoj kaj ekzemplaj frazoj.

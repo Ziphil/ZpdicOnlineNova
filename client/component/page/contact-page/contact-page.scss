@@ -4,10 +4,10 @@
 
 
 .heading {
-  @include bold-font;
   margin-block-end: 4zu; 
   font-size: 6zu;
-  color: var(--glob-secondary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("secondary", "text-heading");
 }
 
 .explanation {

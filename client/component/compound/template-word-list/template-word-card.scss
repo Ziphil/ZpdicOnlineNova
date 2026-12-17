@@ -4,9 +4,9 @@
 
 
 .title {
-  @include bold-font;
   font-size: 5zu;
-  color: var(--glob-primary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("primary", "text-heading");
   align-self: flex-start;
 }
 

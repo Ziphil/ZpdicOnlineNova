@@ -43,7 +43,7 @@ export const ApplyIncreaseDictionaryLimitDialog = create(
     ...rest
   }: {
     dictionary: Dictionary,
-    trigger: ReactElement,
+    trigger: ReactElement<any>,
     className?: string
   }): ReactElement {
 

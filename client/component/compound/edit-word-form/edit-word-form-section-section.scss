@@ -11,11 +11,11 @@
 }
 
 .heading {
-  @include bold-font;
   padding-block-start: 1zu;
   padding-inline-end: 2zu;
-  color: var(--glob-mute-text-color);
-  border-inline-end: double 3zx var(--glob-border-color);
+  font-weight: bold;
+  color: single-color("text-muted");
+  border-inline-end: double 3zx single-color("border");
   flex: 0 0 auto;
 }
 
@@ -39,13 +39,14 @@
 .button {
   font-size: 3.5zu;
   color: var(--button-text-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   transition: 0.1s color;
   &:hover {
     color: var(--hover-button-text-color);
   }
   &:focus-visible {
-    outline: solid 2zx var(--focus-color);
+    outline: solid 2zx single-color("ring");
+    outline-offset: 1zx;
   }
   &:disabled {
     display: none;

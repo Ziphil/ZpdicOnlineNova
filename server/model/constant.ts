@@ -43,8 +43,12 @@ export const DICTIONARY_LIMITS = {
   templateWord: {
     titleLength: 100
   },
-  proposal: {
+  wordProposal: {
     termLength: 200,
+    commentLength: 1000
+  },
+  exampleProposal: {
+    translationLength: 500,
     commentLength: 1000
   }
 } as const;
@@ -97,4 +101,8 @@ export const DEFAULT_USER_LIMITS = {
 
 export const SERVER_LIMITS = {
   uploadFileSize: 32 * 1024 * 1024
+} as const;
+
+export const SEARCH_TIMEOUTS = {
+  word: 5000
 } as const;

@@ -27,7 +27,7 @@ export const SearchWordAdvancedDialog = create(
     onParameterSet,
     ...rest
   }: {
-    trigger: ReactElement,
+    trigger: ReactElement<any>,
     parameter: WordParameter,
     onParameterSet?: Dispatch<SetStateAction<WordParameter>>,
     className?: string

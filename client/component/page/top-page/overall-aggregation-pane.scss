@@ -8,6 +8,10 @@
     --text-color: #{leveled-color("primary", 1)};
     --background-color: #{leveled-color("primary", 9)};
   }
+  @include theme("dark") {
+    --text-color: #{leveled-color("primary", 1)};
+    --background-color: #{single-color("black")};
+  }
 }
 
 .root {
@@ -15,7 +19,7 @@
   padding-inline: 10zu;
   color: var(--text-color);
   background-color: var(--background-color);
-  background-image: var(--glob-noise-background-image);
+  background-image: background-image("noise");
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -52,8 +56,8 @@
 }
 
 .count {
-  @include bold-font;
   font-size: 10zu;
+  font-weight: bold;
   letter-spacing: 0.1em;
   text-indent: 0.1em;
   @include device("mobile") {

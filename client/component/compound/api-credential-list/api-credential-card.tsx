@@ -21,7 +21,7 @@ export const ApiCredentialCard = create(
     className?: string
   } & AdditionalProps): ReactElement {
 
-    const {trans, transDate} = useTrans("apiCredentialList");
+    const {trans, transNode, transDate} = useTrans("apiCredentialList");
     const {dispatchInfoToast} = useToast();
 
     const discardCredential = useDiscardApiCredential(credential);
@@ -56,7 +56,11 @@ export const ApiCredentialCard = create(
             </pre>
           )}
           <div styleName="limit">
-            {trans("label.limit", {limit: credential.limit})}
+            {transNode("label.limit", {
+              limit: credential.limit,
+              number: (parts) => <span styleName="number">{parts}</span>,
+              unit: (parts) => <span styleName="unit">{parts}</span>
+            })}
           </div>
           <dl styleName="table">
             <dt styleName="table-label">{trans("table.createdDate")}</dt>

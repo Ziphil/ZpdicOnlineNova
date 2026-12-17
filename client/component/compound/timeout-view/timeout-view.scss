@@ -1,0 +1,9 @@
+@charset "utf-8";
+
+@use "zographia/source/component/function.scss" as *;
+
+
+.message {
+  text-align: center;
+  white-space: pre-line;
+}

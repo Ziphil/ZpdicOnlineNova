@@ -11,7 +11,7 @@
 
 .root-loading {
   font-size: 6zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: flex;
   align-items: center;
   justify-content: center;

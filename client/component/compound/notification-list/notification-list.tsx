@@ -21,7 +21,7 @@ export const NotificationList = create(
   } & AdditionalProps): ReactElement {
 
     const [page, setPage] = useState(0);
-    const [[hitNotifications, hitSize]] = useSuspenseResponse("fetchNotifications", calcOffsetSpec(page, size), {keepPreviousData: true});
+    const [[hitNotifications, hitSize]] = useSuspenseResponse("fetchNotifications", calcOffsetSpec(page, size));
 
     return (
       <List styleName="root" items={hitNotifications} pageSpec={{size, hitSize, page, onPageSet: setPage}} {...rest}>

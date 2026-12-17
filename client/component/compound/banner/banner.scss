@@ -9,6 +9,11 @@
     --border-color: #{leveled-color("red", 3)};
     --icon-color: #{leveled-color("red", 5)};
   }
+  @include theme("dark") {
+    --background-color: #{leveled-color("red", 9)};
+    --border-color: #{leveled-color("red", 6)};
+    --icon-color: #{leveled-color("red", 4)};
+  }
 }
 
 .root {

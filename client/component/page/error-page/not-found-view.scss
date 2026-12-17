@@ -9,6 +9,11 @@
     --text-color: #{leveled-color("primary", 5)};
     --error-background-color: #{leveled-color("gray", 1)};
   }
+  @include theme("dark") {
+    --icon-color: #{leveled-color("primary", 2)};
+    --text-color: #{leveled-color("primary", 4)};
+    --error-background-color: #{leveled-color("gray", 8)};
+  }
 }
 
 .root {
@@ -23,8 +28,8 @@
 }
 
 .code {
-  @include bold-font;
   font-size: 16zu;
+  font-weight: bold;
   color: var(--text-color);
   display: flex;
   justify-content: flex-end;
@@ -32,8 +37,8 @@
 }
 
 .heading {
-  @include bold-font;
   font-size: 6zu;
+  font-weight: bold;
   color: var(--text-color);
   white-space: pre-wrap;
   font-variant-caps: small-caps;
@@ -58,16 +63,16 @@
   width: 100%;
   max-height: 48zu;
   margin-block-start: 6zu;
-  padding-block: calc(2zu - extrusion(var(--glob-line-height-narrow)));
+  padding-block: calc(2zu - extrusion(line-height("narrow")));
   padding-inline: 2zu;
   font-size: 3.5zu;
-  font-family: var(--glob-font-family-monospace);
+  font-family: font-family("monospace");
   font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
   white-space: pre;
   text-autospace: no-autospace;
-  line-height: var(--glob-line-height-narrow);
+  line-height: line-height("narrow");
   background-color: var(--error-background-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   box-sizing: border-box;
   overflow: auto;
 }

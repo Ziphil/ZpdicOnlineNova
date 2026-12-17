@@ -10,6 +10,10 @@ import {QueryLike} from "/server/util/query";
 
 export abstract class WordParameter {
 
+  /** この検索パラメータで単語を検索するためのクエリを返します。
+   * `QueryRange` で件数とともに取得する際に DB への問い合わせを 1 回で済ませたい場合 (シャッフル時など) は、`Promise` を返すことがあります。
+   * 呼び出し側は、このメソッドを呼んだ時点で DB への問い合わせが始まり得るので、呼び出したら速やかに結果を待ってください。
+   * 実装側は、`Promise` の代わりに `Aggregate` を返すと `then` されるたびに再実行されるので、必ず `exec()` してから返してください。*/
   public abstract createQuery(dictionaries: Array<Dictionary>): QueryLike<Array<Word>, Word>;
 
   /** この検索パラメータからサジェストされる単語を検索するためのクエリを返します。

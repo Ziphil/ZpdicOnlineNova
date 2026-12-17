@@ -8,13 +8,17 @@
     --border-color: #{leveled-color("gray", 1)};
     --background-color: #{single-color("background-light")};
   }
+  @include theme("dark") {
+    --border-color: #{leveled-color("gray", 8)};
+    --background-color: #{single-color("background-dark")};
+  }
 }
 
 .heading {
-  @include bold-font;
   margin-block-end: 3zu;
   font-size: 5zu;
-  color: var(--glob-primary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("primary", "text-heading");
 }
 
 .list {
@@ -31,8 +35,8 @@
   min-height: 8zu;
   padding-block: 3zu;
   padding-inline: 3zu;
-  color: var(--glob-mute-text-color);
-  border-radius: var(--glob-border-radius);
+  color: single-color("text-muted");
+  border-radius: border-radius("normal");
   border: solid 1zx var(--border-color);
   display: flex;
   flex-direction: column;

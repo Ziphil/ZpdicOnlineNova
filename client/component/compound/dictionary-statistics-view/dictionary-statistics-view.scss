@@ -20,10 +20,10 @@
 }
 
 .heading {
-  @include bold-font;
   margin-block-end: 2zu;
   font-size: 3.5zu;
-  color: var(--glob-small-heading-text-color);
+  font-weight: bold;
+  color: single-color("text-label");
 }
 
 .value-container {
@@ -49,8 +49,8 @@
 }
 
 .unit {
-  margin-inline-start: var(--glob-blank-gap);
-  color: var(--glob-mute-text-color);
+  margin-inline-start: space("blank");
+  color: single-color("text-muted");
   .value:not([data-size="large"]) & {
     font-size: 3.5zu;
   }

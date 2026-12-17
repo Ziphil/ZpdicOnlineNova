@@ -1,7 +1,7 @@
 //
 
 import {ComponentProps, HTMLAttributes, ReactElement, createElement, useCallback, useMemo} from "react";
-import {uriTransformer as defaultTransformUri} from "react-markdown";
+import {defaultUrlTransform as defaultTransformUri} from "react-markdown";
 import remarkSupsub from "remark-supersub";
 import type {Pluggable} from "unified";
 import {AdditionalProps, Markdown as ZographiaMarkdown} from "zographia";

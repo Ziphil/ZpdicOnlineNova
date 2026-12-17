@@ -11,10 +11,10 @@
 }
 
 .heading {
-  @include bold-font;
   margin-block-end: 2zu;
   font-size: 3.5zu;
-  color: var(--glob-small-heading-text-color);
+  font-weight: bold;
+  color: single-color("text-label");
 }
 
 .list {
@@ -24,13 +24,13 @@
 }
 
 .item {
-  column-gap: var(--glob-blank-gap);
+  column-gap: space("blank");
   display: flex;
   align-items: baseline;
 }
 
 .icon {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   flex: 0 0 auto;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .separator {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   &::before {
     content: " — ";
   }
@@ -62,5 +62,5 @@
 
 .ignored {
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }

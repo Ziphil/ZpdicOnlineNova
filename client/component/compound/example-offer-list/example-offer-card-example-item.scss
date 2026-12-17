@@ -4,13 +4,13 @@
 
 
 .root {
-  column-gap: var(--glob-blank-gap);
+  column-gap: space("blank");
   display: flex;
   align-items: baseline;
 }
 
 .icon {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   flex: 0 0 auto;
 }
 

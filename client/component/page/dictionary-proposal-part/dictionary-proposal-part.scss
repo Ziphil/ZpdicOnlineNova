@@ -3,12 +3,12 @@
 @use "zographia/source/component/function.scss" as *;
 
 
-.list-container {
-  row-gap: 3zu;
+.root {
   display: flex;
   flex-direction: column;
 }
 
-.button {
-  align-self: flex-start;
+.tab-list {
+  margin-block-start: 4zu;
+  margin-block-end: 10zu;
 }

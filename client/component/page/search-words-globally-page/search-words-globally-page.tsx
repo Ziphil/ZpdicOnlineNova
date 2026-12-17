@@ -7,8 +7,9 @@ import {Header} from "/client/component/compound/header";
 import {MainContainer, Page} from "/client/component/compound/page";
 import {SimpleSearchWordForm} from "/client/component/compound/simple-search-word-form";
 import {SimpleWordList} from "/client/component/compound/simple-word-list";
+import {TimeoutView} from "/client/component/compound/timeout-view";
 import {create} from "/client/component/create";
-import {useSuspenseResponse} from "/client/hook/request";
+import {useSuspenseResponseWithError} from "/client/hook/request";
 import {Search, useSearchQuery} from "/client/hook/search";
 import {calcOffsetSpec} from "/client/util/misc";
 import {NormalWordParameter} from "/server/internal/skeleton";
@@ -24,11 +25,14 @@ export const SearchWordsGloballyPage = create(
 
     const {trans, transNumber} = useTrans("searchWordsGloballyPage");
 
-    const [query, setQuery] = useSearchQuery({serializeQuery, deserializeQuery});
-    const [[hitWords, hitSize], {isFetching}] = useSuspenseResponse("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, {keepPreviousData: true});
+    const [query, setQuery, pending] = useSearchQuery({serializeQuery, deserializeQuery});
+    const [hitResult] = useSuspenseResponseWithError("searchWordsGlobally", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, ["searchTimeout"]);
+    const hitSize = hitResult?.[1] ?? null;
+
+    const showHitSizeCap = query.parameter.options.shuffleSeed !== null && hitSize !== null && hitSize >= 50;
 
     const handleParameterCommit = useCallback(function (parameter: NormalWordParameter): void {
-      setQuery({parameter, page: 0}, {replace: true});
+      setQuery({parameter, page: 0});
     }, [setQuery]);
 
     const handlePageSet = useCallback(function (page: number): void {
@@ -49,14 +53,18 @@ export const SearchWordsGloballyPage = create(
             <div styleName="content">
               <div styleName="header">
                 <div styleName="size">
-                  {(isFetching) ? <LoadingIcon/> : transNumber(hitSize)}
+                  {(pending) ? <LoadingIcon/> : (hitSize === null) ? null : (showHitSizeCap) ? <>{transNumber(50)}+</> : transNumber(hitSize)}
                 </div>
               </div>
-              <SimpleWordList
-                words={hitWords}
-                emptyType={(query.parameter.text.length > 0) ? "normal" : "noText"}
-                pageSpec={{size: 50, hitSize, page: query.page, onPageSet: handlePageSet}}
-              />
+              {(hitResult !== undefined) ? (
+                <SimpleWordList
+                  words={hitResult[0]}
+                  emptyType={(query.parameter.text.length > 0) ? "normal" : "noText"}
+                  pageSpec={{size: 50, hitSize: hitResult[1], page: query.page, onPageSet: handlePageSet}}
+                />
+              ) : (
+                <TimeoutView/>
+              )}
             </div>
           </div>
         </MainContainer>

@@ -7,6 +7,9 @@
   @include theme("light") {
     --block-background-color: #{leveled-color("gray", 0)};
   }
+  @include theme("dark") {
+    --block-background-color: #{leveled-color("gray", 9)};
+  }
 }
 
 .root {
@@ -73,12 +76,12 @@
 }
 
 .label-icon {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
 }
 
 .label-helper {
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .button {
@@ -87,10 +90,10 @@
 }
 
 .dialog-heading {
-  @include bold-font;
   margin-block-end: 6zu;
   font-size: 6zu;
-  color: var(--glob-secondary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("secondary", "text-heading");
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -113,11 +116,11 @@
 .code {
   padding-inline: 0.5zu;
   font-size: 3zu;
-  font-family: var(--glob-font-family-monospace);
+  font-family: font-family("monospace");
   font-feature-settings: "palt" 0, "pkna" 0, "lnum" 0, "kern" 0 !important;
   white-space: pre;
   text-autospace: no-autospace;
   background-color: var(--block-background-color);
-  border-radius: var(--glob-border-radius);
+  border-radius: border-radius("normal");
   display: inline;
 }

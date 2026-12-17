@@ -6,7 +6,7 @@
 .sub {
   margin-block-start: 3zu;
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .button {

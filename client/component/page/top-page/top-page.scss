@@ -12,7 +12,7 @@
 .main-outer {
   margin-block-start: 12zu;
   margin-block-end: 16zu;
-  padding-inline: var(--glob-page-horizontal-padding);
+  padding-inline: space("page-horizontal");
   flex: 1 1 auto;
 }
 
@@ -47,23 +47,23 @@
 }
 
 .heading {
-  @include bold-font;
   margin-block-end: 4zu; 
   font-size: 6zu;
-  color: var(--glob-secondary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("secondary", "text-heading");
 }
 
 .subheading {
-  @include bold-font;
   margin-block-end: 3zu; 
   font-size: 5zu;
-  color: var(--glob-primary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("primary", "text-heading");
 }
 
 .description {
   margin-block-end: 4zu;
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .message {
@@ -80,5 +80,5 @@
 }
 
 .separator {
-  border-block-start: 1px solid var(--glob-border-color);
+  border-block-start: 1px solid single-color("border");
 }

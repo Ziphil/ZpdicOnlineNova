@@ -12,7 +12,7 @@
 .explanation {
   margin-block-end: 4zu;
   font-size: 3.5zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .list-container {

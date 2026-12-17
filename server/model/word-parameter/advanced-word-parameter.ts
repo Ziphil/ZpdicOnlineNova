@@ -1,6 +1,7 @@
 //
 
 import {Query} from "mongoose";
+import {SEARCH_TIMEOUTS} from "/server/model/constant";
 import {Dictionary} from "/server/model/dictionary/dictionary";
 import {Word, WordModel} from "/server/model/word/word";
 import {WORD_MODES, WordMode, WordParameter, WordType} from "/server/model/word-parameter/word-parameter";
@@ -19,7 +20,7 @@ export class AdvancedWordParameter extends WordParameter {
 
   public createQuery(dictionaries: Array<Dictionary>): Query<Array<Word>, Word> {
     const filters = this.elements.map((element) => element.createQuery(dictionaries).getFilter());
-    const query = WordModel.find().and(filters);
+    const query = WordModel.find().and(filters).maxTimeMS(SEARCH_TIMEOUTS.word);
     return query;
   }
 

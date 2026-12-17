@@ -11,7 +11,7 @@
 
 .loading {
   font-size: 12zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
   display: flex;
   flex-direction: column;
   align-items: center;

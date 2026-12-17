@@ -22,18 +22,18 @@
 }
 
 .name {
-  @include bold-font;
   font-size: 5zu;
-  color: var(--glob-primary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("primary", "text-heading");
   align-self: flex-start;
   &:hover {
-    color: var(--glob-primary-heading-hover-text-color);
+    color: leveled-color("primary", "text-heading-hover");
   }
 }
 
 .date {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .explanation {
@@ -44,7 +44,7 @@
 }
 
 .avatar {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
 }
 
 .footer {

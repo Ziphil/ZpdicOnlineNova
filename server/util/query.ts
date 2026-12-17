@@ -84,10 +84,12 @@ export class QueryRange {
     if ("skip" in query && "limit" in query) {
       const model = getModelOfQuery(query);
       if (query instanceof Query) {
-        const promise = model.countDocuments(query.getFilter()) ?? 0;
+        const timeout = query.getOptions().maxTimeMS;
+        const countQuery = model.countDocuments(query.getFilter());
+        const promise = (timeout !== undefined) ? countQuery.maxTimeMS(timeout) : countQuery;
         return promise;
       } else if (query instanceof Aggregate) {
-        const promise = model.aggregate(query.pipeline()).count("count").then((object) => object[0]?.count ?? 0);
+        const promise = model.aggregate(query.pipeline()).option(query.options).count("count").then((object) => object[0]?.count ?? 0);
         return promise;
       } else {
         throw new Error("cannot happen");

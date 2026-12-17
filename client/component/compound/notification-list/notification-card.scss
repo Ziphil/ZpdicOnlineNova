@@ -23,7 +23,7 @@
 
 .icon {
   font-size: 8zu;
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   flex: 0 0 auto;
 }
 
@@ -35,14 +35,14 @@
 }
 
 .title {
-  @include bold-font;
   font-size: 6zu;
-  color: var(--glob-primary-heading-text-color);
+  font-weight: bold;
+  color: leveled-color("primary", "text-heading");
 }
 
 .date {
   font-size: 3zu;
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }
 
 .tag {

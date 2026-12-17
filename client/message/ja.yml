@@ -16,6 +16,8 @@ toast:
       説明を変更しました。
     changeDictionaryShowNumbers: |-
       設定を変更しました。
+    changeDictionaryEnableProposals: |-
+      設定を変更しました。
     changeDictionaryWordCardTitles: |-
       設定を変更しました。
     changeDictionarySlimeTitles: |-
@@ -32,8 +34,6 @@ toast:
       markdownFeatures: |-
         設定を変更しました。
       enableAdvancedWord: |-
-        設定を変更しました。
-      enableProposal: |-
         設定を変更しました。
       enableDuplicateName: |-
         設定を変更しました。
@@ -75,10 +75,14 @@ toast:
       記事を編集しました。
     discardArticle: |-
       記事を削除しました。
-    addProposal: |-
-      造語依頼を行いました。
-    discardProposal: |-
-      造語依頼を削除しました。
+    addWordProposal: |-
+      単語作成依頼を行いました。
+    discardWordProposal: |-
+      単語作成依頼を削除しました。
+    addExampleProposal: |-
+      例文作成依頼を行いました。
+    discardExampleProposal: |-
+      例文作成依頼を削除しました。
     addResource: |-
       画像をアップロードしました。
     discardResource: |-
@@ -229,12 +233,18 @@ toast:
       この招待は存在しません。
     noSuchMember: |-
       そのユーザーは権限を保有していません。
-    emptyProposalName: |-
-      造語依頼する単語が空です。
-    noSuchProposal: |-
-      その造語依頼は存在しません。
-    invalidProposal: |-
-      造語依頼のいずれかの項目が上限を超えています。
+    emptyWordProposalName: |-
+      単語作成依頼する単語が空です。
+    noSuchWordProposal: |-
+      その単語作成依頼は存在しません。
+    invalidWordProposal: |-
+      単語作成依頼のいずれかの項目が上限を超えています。
+    emptyExampleProposalTranslation: |-
+      例文作成依頼する訳文が空です。
+    noSuchExampleProposal: |-
+      その例文作成依頼は存在しません。
+    invalidExampleProposal: |-
+      例文作成依頼のいずれかの項目が上限を超えています。
     emptyContactText: |-
       お問い合わせ内容が空です。
     administratorNotFound: |-
@@ -337,8 +347,22 @@ wordTypeSelect:
     regular: "正規"
 
 # compound
-addProposalDialog:
-  heading: "造語依頼"
+addExampleProposalDialog:
+  heading: "例文作成依頼"
+  label:
+    translation: "訳文"
+    comment: "コメント"
+  button:
+    confirm: "決定"
+  error:
+    translationRequired: >-
+      訳文を入力してください。
+    translationTooLong: >-
+      訳文は 500 文字以内で入力してください。
+    commentTooLong: >-
+      コメントは 1,000 文字以内で入力してください。
+addWordProposalDialog:
+  heading: "単語作成依頼"
   label:
     name: "単語"
     comment: "コメント"
@@ -353,7 +377,7 @@ addProposalDialog:
       コメントは 1,000 文字以内で入力してください。
 apiCredentialList:
   label:
-    limit: "{limit, number} リクエスト/分"
+    limit: "<number>{limit, number}</number><unit>リクエスト/分</unit>"
   table:
     createdDate: "発行日時"
     lastUsedDate: "最終使用日時"
@@ -457,7 +481,7 @@ dictionaryHeader:
     article: "記事"
     resource: "画像"
     information: "詳細情報"
-    proposal: "造語依頼"
+    proposal: "依頼"
     setting: "設定"
   table:
     updatedDate: "更新日時"
@@ -472,7 +496,7 @@ dictionaryHeader:
     addArticle: 
       long: "記事を作成"
       short: "記事"
-    addProposal: "造語依頼"
+    addWordProposal: "単語作成依頼"
     download: "ダウンロード"
   userCount: "<plus>+</plus>{count, number}"
 dictionaryList:
@@ -660,6 +684,8 @@ exampleList:
     edit: "編集"
     discard: "削除"
     share: "共有"
+    create: "作成"
+    proposal: "作成依頼"
     info: "詳細"
   table:
     updatedDate: "更新日時"
@@ -679,6 +705,17 @@ examplePopover:
   button:
     edit: "編集"
     detail: "詳細"
+exampleProposalList:
+  empty: "例文作成依頼はされていません"
+  button:
+    add: "作成"
+    discard: "削除"
+  dialog:
+    discard:
+      message: >-
+        この例文作成依頼を削除します。
+        本当によろしいですか?
+      confirm: "削除"
 executeAkrantiainDialog:
   label:
     source: "ソースコード"
@@ -785,15 +822,15 @@ orderModeSelect:
   custom: "独自順"
   updatedDate: "更新日時"
   createdDate: "作成日時"
-proposalList:
-  empty: "造語依頼はされていません"
+wordProposalList:
+  empty: "単語作成依頼はされていません"
   button:
-    add: "造語"
+    add: "作成"
     discard: "削除"
   dialog:
     discard:
       message: >-
-        この造語依頼を削除します。
+        この単語作成依頼を削除します。
         本当によろしいですか?
       confirm: "削除"
 registerForm:
@@ -895,6 +932,9 @@ shareMenu:
       リンクをコピーしました。
     screenshot: |-
       スクリーンショットを保存しました。
+simpleSearchWordForm:
+  button:
+    shuffleResult: "検索結果をシャッフル"
 simpleWordList:
   empty:
     normal: "該当する単語は見つかりませんでした"
@@ -931,6 +971,8 @@ termsAgreementBanner:
       新しい<termsLink>利用規約</termsLink>と<privacyLink>プライバシーポリシー</privacyLink>が {dateString} から適用されています。
   button:
     agree: "同意する"
+timeoutView:
+  message: "検索に時間がかかりすぎたため中断しました\n検索条件を絞ってお試しください"
 userHeader:
   tab:
     dictionary: "辞書"
@@ -962,7 +1004,7 @@ wordList:
     share: "共有"
     select: "この版に戻す"
     create: "作成"
-    proposal: "造語依頼"
+    proposal: "作成依頼"
     info: "詳細"
   exampleListButton:
     hide: "例文を隠す"
@@ -1040,6 +1082,26 @@ changeAppearanceForm:
       label: "配色テーマ"
       light: "ライト"
       dark: "ダーク"
+  labelHelper:
+    theme:
+      dark: "ダークモードの色合いは調整中です。"
+changeDictionaryEnableProposalsForm:
+  label:
+    word: "単語作成依頼"
+    example: "例文作成依頼"
+    true: "受け付ける"
+    false: "受け付けない"
+  labelHelper:
+    word:
+      true: >-
+        他のユーザーからの単語作成依頼を受け付けます。
+      false: >-
+        単語作成依頼ボタンを非表示にして、他のユーザーが単語作成依頼できないようにします。
+    example:
+      true: >-
+        他のユーザーからの例文作成依頼を受け付けます。
+      false: >-
+        例文作成依頼ボタンを非表示にして、他のユーザーが例文作成依頼できないようにします。
 changeDictionaryFontForm:
   label:
     kind:
@@ -1139,9 +1201,6 @@ changeDictionarySettingsForm:
     enableAdvancedWord:
       true: "有効"
       false: "無効"
-    enableProposal:
-      true: "受け付ける"
-      false: "受け付けない"
     enableMarkdown:
       true: "有効"
       false: "無効"
@@ -1157,11 +1216,6 @@ changeDictionarySettingsForm:
         訳語から関連語までを 1 つのセクションとして、単語データに複数のセクションを登録できるようになります。
       false: >-
         単語データには 1 つのセクションのみを登録できます。
-    enableProposal:
-      true: >-
-        他のユーザーからの造語依頼を受け付けます。
-      false: >-
-        造語依頼ボタンを非表示にして、他のユーザーが造語依頼できないようにします。
     enableDuplicateName:
       true: >-
         単語編集画面で綴りを入力した際に、同じ綴りの単語がすでに存在しているかが表示されるようになります。
@@ -1368,6 +1422,10 @@ dictionaryExamplePart:
     offer: "今日の例文"
   button:
     addExample: "例文を作成"
+    addExampleProposal: "作成依頼"
+dictionaryExampleProposalPart:
+  button:
+    addExampleProposal: "例文作成依頼"
 dictionaryInformationPart:
   heading:
     history: "単語数推移"
@@ -1384,10 +1442,14 @@ dictionaryMainPart:
   button:
     addWord: "単語を作成"
     addWordFromTemplate: "テンプレートから単語を作成"
-    addProposal: "造語依頼"
-dictionaryProposalPart:
+    addWordProposal: "作成依頼"
+dictionaryWordProposalPart:
   button:
-    addProposal: "造語依頼"
+    addWordProposal: "単語作成依頼"
+dictionaryProposalPart:
+  tab:
+    word: "単語"
+    example: "例文"
 dictionaryResourcePart:
   explanation: >-
     アップロードした画像は、辞書の説明欄や単語の内容欄で使用することができます。
@@ -1474,7 +1536,7 @@ dictionarySettingGeneralPart:
     paramName: "URL 用識別子"
     explanation: "説明"
     visibility: "公開範囲"
-    enableProposal: "造語依頼"
+    enableProposals: "依頼"
     discard: "削除"
   description:
     paramName: >-
@@ -1485,8 +1547,6 @@ dictionarySettingGeneralPart:
     visibility: >-
       これを「限定公開」に設定すると、この辞書が辞書一覧に表示されなくなります。
       ただし、辞書ページの URL を知っている人は直接アクセスすることができます。
-    enableProposal: >-
-      他のユーザーからの造語依頼を受け付けるかどうかを設定できます。
   callout:
     discard: >-
       この辞書を削除すると、単語や例文などの関連するデータも全て削除されます。

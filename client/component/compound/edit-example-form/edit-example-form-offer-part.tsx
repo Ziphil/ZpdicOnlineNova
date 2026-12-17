@@ -1,5 +1,6 @@
 //
 
+import {keepPreviousData} from "@tanstack/react-query";
 import {ReactElement, useCallback, useState} from "react";
 import {AdditionalProps} from "zographia";
 import {ExampleOfferList} from "/client/component/compound/example-offer-list";
@@ -28,7 +29,7 @@ export const EditExampleFormOfferPart = create(
     const {form} = formSpec;
 
     const [query, setQuery] = useState<ExampleOfferQuery>({parameter: NormalExampleOfferParameter.DAILY, page: 0});
-    const [[offers, hitSize] = []] = useResponse("searchExampleOffers", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, {keepPreviousData: true});
+    const [[offers, hitSize] = []] = useResponse("searchExampleOffers", {parameter: query.parameter, ...calcOffsetSpec(query.page, 50)}, {placeholderData: keepPreviousData});
 
     const handleParameterCommit = useCallback(function (parameter: ExampleOfferParameter): void {
       setQuery({parameter, page: 0});

@@ -6,19 +6,19 @@
 .root {
   column-gap: 3zu;
   padding-block-end: 3zu;
-  border-block-end: dashed 1zx var(--glob-border-color);
+  border-block-end: dashed 1zx single-color("border");
   display: flex;
   align-items: center;
   flex: 0 0 auto;
 }
 
 .number {
-  color: var(--glob-primary-heading-text-color);
+  color: leveled-color("primary", "text-heading");
   display: flex;
 }
 
 .number-icon {
-  margin-inline-end: var(--glob-blank-gap);
+  margin-inline-end: space("blank");
 }
 
 .main {
@@ -32,5 +32,5 @@
 }
 
 .date {
-  color: var(--glob-mute-text-color);
+  color: single-color("text-muted");
 }

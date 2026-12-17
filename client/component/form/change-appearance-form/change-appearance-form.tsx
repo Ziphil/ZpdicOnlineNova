@@ -11,12 +11,13 @@ import {
   ControlContainer,
   ControlLabel,
   GeneralIcon,
+  MultiLineText,
   Radio,
   useTrans
 } from "zographia";
 import {ControlErrorMessage} from "/client/component/atom/control-container";
 import {create} from "/client/component/create";
-import {APPEARANCE_FONTS, APPEARANCE_SCHEMES, THEMES} from "/client/constant/appearance";
+import {APPEARANCE_FONTS} from "/client/constant/appearance";
 import {useChangeAppearance} from "./change-appearance-form-hook";
 
 
@@ -38,16 +39,31 @@ export const ChangeAppearanceForm = create(
         <ControlContainer label={false}>
           <ControlLabel>{trans("label.theme.label")}</ControlLabel>
           <div styleName="card-group">
-            {APPEARANCE_SCHEMES.map((scheme) => THEMES.map((theme) => (
-              <CheckableCard styleName="card" key={`${scheme}-${theme}`}>
-                <Radio value={`${scheme}-${theme}`} {...register("theme")}/>
-                <CheckableCardBody styleName="card-body">
-                  <div styleName="label">
-                    <div styleName="label-main">{trans(`label.scheme.${scheme}`)} · {trans(`label.theme.${theme}`)}</div>
-                  </div>
-                </CheckableCardBody>
-              </CheckableCard>
-            )))}
+            <CheckableCard styleName="card">
+              <Radio value="normal-light" {...register("theme")}/>
+              <CheckableCardBody styleName="card-body">
+                <div styleName="label">
+                  <div styleName="label-main">{trans("label.theme.light")} · {trans("label.scheme.normal")}</div>
+                </div>
+              </CheckableCardBody>
+            </CheckableCard>
+            <CheckableCard styleName="card">
+              <Radio value="dimmed-light" {...register("theme")}/>
+              <CheckableCardBody styleName="card-body">
+                <div styleName="label">
+                  <div styleName="label-main">{trans("label.theme.light")} · {trans("label.scheme.dimmed")}</div>
+                </div>
+              </CheckableCardBody>
+            </CheckableCard>
+            <CheckableCard styleName="card">
+              <Radio value="normal-dark" {...register("theme")}/>
+              <CheckableCardBody styleName="card-body">
+                <div styleName="label">
+                  <div styleName="label-main">{trans("label.theme.dark")}</div>
+                  <MultiLineText styleName="label-helper" lineHeight="narrow">{trans("labelHelper.theme.dark")}</MultiLineText>
+                </div>
+              </CheckableCardBody>
+            </CheckableCard>
           </div>
           <ControlErrorMessage name="theme" form={form} trans={trans}/>
         </ControlContainer>
