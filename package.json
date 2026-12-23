@@ -73,7 +73,7 @@
     "@hookform/resolvers": "^3.3.4",
     "@tanstack/react-query": "^5.108.4",
     "@typegoose/typegoose": "^13.4.0",
-    "agenda": "^5.0.0",
+    "agenda": "^6.2.9",
     "akrantiain": "^1.2.1",
     "bcrypt": "^6.0.0",
     "bocu-stream": "^1.0.0",
